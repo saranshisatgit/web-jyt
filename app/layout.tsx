@@ -1,4 +1,5 @@
 import '@/styles/globals.css'
+import { THEME_INIT_SCRIPT } from '@/lib/theme'
 import type { Metadata } from 'next'
 import { Rethink_Sans, JetBrains_Mono, Instrument_Serif } from 'next/font/google'
 import { headers } from 'next/headers'
@@ -69,8 +70,11 @@ export default async function RootLayout({
       <html
         lang={locale}
         className={`${rethinkSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+        suppressHydrationWarning
       >
         <head>
+          {/* #2722 — apply a saved dark theme before first paint (no white flash) */}
+          <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
           <link
             rel="alternate"
             type="application/rss+xml"

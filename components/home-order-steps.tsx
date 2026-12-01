@@ -1,5 +1,18 @@
+import type { CSSProperties } from 'react'
 import { POSTERS, type SupplyLinePoster } from '@/data/melbourne-posters'
 import { HohScope, Section, Kicker, Heading, NumberedSteps, type IllustrationName } from '@/components/house-of-hands'
+
+// Retint the House-of-Hands tokens to the home page's black-and-white
+// canvas (the kit defaults to warm paper + teal). Inline custom properties
+// beat the `.hoh` scope's own values.
+const SILVER = {
+  '--hoh-paper': '#ffffff',
+  '--hoh-paper-2': '#f4f4f4',
+  '--hoh-rule': '#dcdcdc',
+  '--hoh-teal': '#0a0a0a',
+  '--hoh-teal-deep': '#0a0a0a',
+  '--hoh-teal-pale': '#ededed',
+} as CSSProperties
 
 // The supply-line poster's "How an order runs on Luna" block, on the home page.
 // One source: edit the steps in data/melbourne-posters.ts and both update.
@@ -10,7 +23,7 @@ const illustrationOf = (icon: string) =>
 
 export function HomeOrderSteps() {
   return (
-    <HohScope>
+    <HohScope className="hoh-mono" style={SILVER}>
       <Section tone="paper2" id="order">
         <Kicker>{HOW.kicker}</Kicker>
         <Heading lead="How an order runs" accent="on Luna" />

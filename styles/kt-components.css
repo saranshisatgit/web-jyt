@@ -537,8 +537,11 @@
 .kt-foot-grid a { text-decoration: none; color: var(--ink); font-size: 14px; }
 .kt-foot-grid a:hover { color: var(--accent-deep); }
 
-/* Building column — a touch of structure: the About entry toggles the
-   Purpose / Stakeholders / Grievance sub-menu. */
+/* Building column — a touch of structure: the About entry sits above a
+   sub-menu that is always open (Purpose / Stakeholders / Grievance), indented
+   under a hairline so it reads as a child of About. The rules are scoped to
+   .kt-foot-grid so they out-specify the generic `.kt-foot-grid ul` above —
+   otherwise that rule strips the indent and keeps the list in the column. */
 .kt-foot-col--building {
   display: flex;
   flex-direction: column;
@@ -555,29 +558,19 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  cursor: pointer;
   text-decoration: none;
 }
-.kt-foot-about-caret {
-  width: 8px;
-  height: 5px;
-  flex: 0 0 auto;
-  transition: transform 0.15s ease;
-}
-.kt-foot-about[aria-expanded="true"] .kt-foot-about-caret { transform: rotate(180deg); }
-.kt-foot-submenu {
+.kt-foot-grid .kt-foot-submenu {
   list-style: none;
-  margin: 0;
-  padding: 0;
-  display: none;
+  margin: 2px 0 0;
+  padding: 0 0 0 12px;
+  display: flex;
   flex-direction: column;
   gap: 6px;
-  padding-left: 18px;
+  border-left: 1px solid var(--rule-soft);
 }
-.kt-foot-about:hover + .kt-foot-submenu,
-.kt-foot-about[aria-expanded="true"] + .kt-foot-submenu {
-  display: flex;
-}
+.kt-foot-grid .kt-foot-submenu a { font-size: 13px; color: var(--ink-soft); }
+.kt-foot-grid .kt-foot-submenu a:hover { color: var(--accent-deep); }
 .kt-foot-bottom {
   margin-top: 56px;
   padding-top: 24px;

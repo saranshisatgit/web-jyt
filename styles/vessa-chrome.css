@@ -13,7 +13,10 @@
   transition: transform .3s cubic-bezier(.4, 0, .2, 1);
   will-change: transform;
 }
+/* #2722 — hidden means hidden: without this the bar's drop shadow stayed
+   on screen as a thin grey edge after it slid away. */
 .vc-header.is-hidden { transform: translateY(-100%); }
+.vc-header.is-hidden::before { box-shadow: none; }
 /* Content column matches the page's own wrap (vessa-home `.vh .wrap`):
    centered, max-width min(78rem, 100vw - 3rem) — so brand, nav and
    actions line up with the hero/sections below. */
@@ -21,27 +24,27 @@
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
   max-width: min(78rem, calc(100vw - 3rem)); margin: 0 auto; width: 100%;
   padding: 12px clamp(1.25rem, 4vw, 4rem);
-  border-bottom: 1px solid var(--border);
   background: transparent;
   position: relative;
-  transition: box-shadow .25s ease;
 }
 /* The glass backdrop lives on its own composited layer (::before +
    translate3d) so the blur doesn't re-rasterise — and visibly flicker —
-   every frame while the page scrolls underneath the sticky bar. */
-.vc-header-inner::before {
+   every frame while the page scrolls underneath the sticky bar.
+   #2722 — on the HEADER, not the inner column: on the inner one the glass,
+   rule and shadow were only content-wide, so the scrolled bar read as a
+   floating white card instead of a full-width bar. */
+.vc-header::before {
   content: "";
   position: absolute; inset: 0; z-index: -1;
   background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
   transform: translate3d(0, 0, 0);
-  transition: background .25s ease;
+  transition: background .25s ease, box-shadow .25s ease;
 }
-.vc-header.scrolled .vc-header-inner {
-  box-shadow: 0 10px 30px -16px rgba(16, 18, 22, 0.28);
-}
-.vc-header.scrolled .vc-header-inner::before {
+.vc-header.scrolled::before {
   background: color-mix(in srgb, var(--bg) 96%, transparent);
+  box-shadow: 0 10px 30px -16px rgba(16, 18, 22, 0.28);
 }
 .vc-brand { display: inline-flex; align-items: center; gap: 9px;
   font-weight: 600; letter-spacing: -0.02em; font-size: 15px;
@@ -70,8 +73,13 @@
 .vc-caret { margin-left: 6px; opacity: 0.45; transition: transform .22s ease, opacity .18s ease; }
 .vc-nav a:hover .vc-caret, .vc-nav a.open .vc-caret { opacity: 0.85; }
 .vc-nav a.open .vc-caret { transform: rotate(180deg); }
-.vc-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px;
+/* justify-self: end — the actions shrink to their buttons, so the divider
+   sits right beside them instead of floating mid-bar next to the nav. */
+.vc-actions { display: flex; justify-content: flex-end; justify-self: end; align-items: center; gap: 8px;
   padding-left: 12px; border-left: 1px solid var(--border); }
+/* #2722 — round buttons in the bar (Sign in, Get a demo), matching the pill */
+.vc-actions a, .vc-actions button { border-radius: 999px !important; }
+.vc-actions a[class*="bg-ui-button-inverted"], .vc-actions a[class*="bg-ui-button-neutral"] { padding-left: 14px; padding-right: 14px; }
 
 /* solutions mega menu — full-width panel that drops from the bar */
 .vc-mega { position: absolute; top: 100%; left: 0; right: 0; z-index: 1;
@@ -113,6 +121,8 @@
   .vc-mega-visual { display: none; }
   /* actions that would crowd the bar next to the hamburger on phones */
   .vc-hide-mobile { display: none; }
+  /* no nav to separate from on phones, so no divider */
+  .vc-actions { border-left: 0; padding-left: 0; }
 }
 
 /* ---------------------------------------------------------------------
@@ -156,12 +166,12 @@
 .kt-editions-cta [class*="bg-ui-button-inverted"],
 .kt-callout.dark [class*="bg-ui-button-inverted"] {
   background: #ffffff;
-  color: #101216;
+  color: #0a0a0a; /* white button on a dark panel: dark text in BOTH themes */
 }
 .kt-editions-cta [class*="bg-ui-button-inverted"]:hover,
 .kt-callout.dark [class*="bg-ui-button-inverted"]:hover {
-  background: #e5e8ec;
-  color: #101216;
+  background: #e5e5e5;
+  color: #0a0a0a;
 }
 .kt-editions-cta [class*="bg-ui-button-neutral"],
 .kt-callout.dark [class*="bg-ui-button-neutral"] {
@@ -182,22 +192,22 @@
 .kt-footer--vessa .kt-foot-grid h4 {
   font-family: var(--font-sans);
   font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
-  color: #101216;
+  color: var(--ink);
 }
-.kt-footer--vessa .kt-foot-grid a, .kt-footer--vessa .kt-foot-ateliers-list a { color: #101216; }
-.kt-footer--vessa .kt-foot-grid a:hover, .kt-footer--vessa .kt-foot-ateliers-list a:hover { color: #101216; text-decoration: underline; }
-.kt-footer--vessa .kt-foot-ateliers-domain, .kt-footer--vessa p.muted { color: #101216; }
+.kt-footer--vessa .kt-foot-grid a, .kt-footer--vessa .kt-foot-ateliers-list a { color: var(--ink); }
+.kt-footer--vessa .kt-foot-grid a:hover, .kt-footer--vessa .kt-foot-ateliers-list a:hover { color: var(--ink); text-decoration: underline; }
+.kt-footer--vessa .kt-foot-ateliers-domain, .kt-footer--vessa p.muted { color: var(--ink); }
 .kt-footer--vessa .kt-foot-bottom {
   font-family: var(--font-sans);
   font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
-  color: #101216;
+  color: var(--ink);
 }
 .kt-footer--vessa .kt-foot-badge {
   background: var(--bg); border: 1px solid #d3d7de;
-  font-family: var(--font-sans); font-size: 13px; color: #101216;
+  font-family: var(--font-sans); font-size: 13px; color: var(--ink);
 }
 .kt-footer--vessa .kt-foot-affil .kt-eyebrow,
-.kt-footer--vessa .kt-foot-ateliers .kt-eyebrow { font-family: var(--font-sans); color: #101216; }
+.kt-footer--vessa .kt-foot-ateliers .kt-eyebrow { font-family: var(--font-sans); color: var(--ink); }
 
 /* Building column — typography lift: serif heading, tighter links, and a
    hairline-dashed feel so the column stands out from its siblings. */

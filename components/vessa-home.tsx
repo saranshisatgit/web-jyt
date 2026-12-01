@@ -9,11 +9,15 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 
 import Link from 'next/link'
 import { useQuery } from '@tanstack/react-query'
 import { Button } from '@medusajs/ui'
-import { ArrowRight, TriangleRightMini, CheckCircleMiniSolid } from '@medusajs/icons'
+import {
+  ArrowRight,
+  TriangleRightMini,
+  CheckCircleMiniSolid,
+} from '@medusajs/icons'
 import { VessaNavbar, type VessaNavItem } from '@/components/vessa-navbar'
 import { MobileNavDrawer, type NavTreeItem } from '@/components/mobile-nav-drawer'
-import { MoonPhase } from '@/components/moon-phase'
-import { HomeOrderSteps } from '@/components/home-order-steps'
+import { ProblemPains } from '@/components/problem-pains'
+import { AteliersStrip } from '@/components/ateliers-strip'
 import homeBlocks from '@/data/home-blocks.json'
 
 /**
@@ -43,11 +47,14 @@ function useHeroVideos() {
 
 // Section content — straight from the JSON blocks.
 const HERO = homeBlocks.hero
+// Hero headline: "Design the next" + a word that cycles beneath it + "and sell."
+const HERO_WORDS = ['garment', 'fabric', 'dream', 'fashion', 'handloom']
+const PROBLEM = homeBlocks.problem
 const TRACE_BLOCK = homeBlocks.trace
 const TRACE = TRACE_BLOCK.items
 const HOW = homeBlocks.how
 const SURFACES = HOW.surfaces
-const BENTO = homeBlocks.bento
+const FEATURES = homeBlocks.features
 const BRANDS_BLOCK = homeBlocks.brands
 const BRANDS = BRANDS_BLOCK.testimonials
 const PRICING = homeBlocks.pricing
@@ -105,19 +112,11 @@ function CaptureForm() {
   )
 }
 
-// Journey steps — the sketch → shipment strip, from the JSON blocks.
-const STEPS = homeBlocks.journey
-// Poster-style art for the four rail steps (House of Hands illustrations).
-const STEP_ART = ['designer', 'dashboard', 'team-desk', 'delivery'].map((n) => `/booklet/illustrations/${n}.svg`)
 
 // /vessa navbar CTAs live in the shared VessaNavbar's right slot.
 
 export function VessaHome() {
   const [active, setActive] = useState(0)
-  const [traceIdx, setTraceIdx] = useState(0)
-  const traceHover = useRef(false)
-  const [journeyIdx, setJourneyIdx] = useState(0)
-  const journeyHover = useRef(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
   // navbar items for the home landing — Solutions scrolls to the how-it-works
@@ -148,22 +147,6 @@ export function VessaHome() {
     { href: '/login', label: 'Sign in' },
   ]
 
-  // auto-cycle the who/where/how trace terms (pauses on hover)
-  useEffect(() => {
-    const id = setInterval(() => {
-      if (!traceHover.current) setTraceIdx((i) => (i + 1) % TRACE.length)
-    }, 3200)
-    return () => clearInterval(id)
-  }, [])
-
-  // auto-cycle the journey steps in the bento (pauses on hover)
-  useEffect(() => {
-    const id = setInterval(() => {
-      if (!journeyHover.current) setJourneyIdx((i) => (i + 1) % STEPS.length)
-    }, 2600)
-    return () => clearInterval(id)
-  }, [])
-
   // Hero video (same /api/hero-media feed the current home page plays).
   const { data: heroMedia } = useHeroVideos()
   const videos = heroMedia?.videos ?? []
@@ -176,6 +159,13 @@ export function VessaHome() {
     if (videos.length > 1) setIdx((i) => (i + 1) % videos.length)
   }
   const sourceType = (current?.mime_type || 'video/mp4').replace(/video\/(x-)?m4v$/i, 'video/mp4')
+
+  // Rotating hero word — garments → fabric → dreams → fashion → handloom.
+  const [wordIdx, setWordIdx] = useState(0)
+  useEffect(() => {
+    const t = setInterval(() => setWordIdx((i) => (i + 1) % HERO_WORDS.length), 2200)
+    return () => clearInterval(t)
+  }, [])
 
   // pixelated dither texture, injected once (client-only)
   useEffect(() => {
@@ -197,9 +187,8 @@ export function VessaHome() {
   const s = SURFACES[active]
 
   return (
-    <div className="vh">
+    <div className={hasVideo ? 'vh is-video-hero' : 'vh'}>
       <div className="top-glow" aria-hidden />
-      <MoonPhase />
 
       {/* header — the shared vessa chrome (bar + Solutions mega menu) */}
       <VessaNavbar
@@ -257,8 +246,18 @@ export function VessaHome() {
                 <span className="live" aria-hidden />
                 {HERO.pill}
               </span>
-              <h1 className="hero-title">{HERO.title}</h1>
-              <p className="hero-sub" dangerouslySetInnerHTML={{ __html: HERO.subtitleHtml }} />
+              <h1 className="hero-title">
+                Design the next
+                <span className="hero-words" aria-hidden="true">
+                  {HERO_WORDS.map((word, i) => (
+                    <span key={word} className={i === wordIdx ? 'hero-word is-active' : 'hero-word'}>
+                      {word}
+                    </span>
+                  ))}
+                </span>
+                <span className="hero-tail">and sell.</span>
+                <span className="vh-sr">Design the next garment, fabric, dream, fashion and handloom — and sell.</span>
+              </h1>
               <div className="hero-cta">
                 <Button asChild variant="primary" size="large">
                   <Link href={HERO.ctaPrimary.href}>{HERO.ctaPrimary.label}</Link>
@@ -282,65 +281,89 @@ export function VessaHome() {
           </div>
         </section>
 
-        {/* trace — who / where / how (also the /#makers anchor the footer links to) */}
-        <section className="section trace wrap hairline" id="makers">
-          <div className="trace-grid">
-            <div className="trace-copy">
-              <div className="eyebrow">{TRACE_BLOCK.eyebrow}</div>
-              <h2 className="h2">{TRACE_BLOCK.title}</h2>
-              <p className="lead">{TRACE_BLOCK.lead}</p>
-              <div className="trace-list" onMouseLeave={() => { traceHover.current = false }}>
-                {TRACE.map((item, i) => (
-                  <button
-                    key={item.term}
-                    type="button"
-                    className={`trace-item${i === traceIdx ? ' active' : ''}`}
-                    onMouseEnter={() => { traceHover.current = true; setTraceIdx(i) }}
-                    onFocus={() => { traceHover.current = true; setTraceIdx(i) }}
-                    onBlur={() => { traceHover.current = false }}
-                  >
-                    <span className="trace-item-n">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="trace-item-body">
-                      <span className="trace-item-head">
-                        <span className="trace-item-term">{item.term}</span>
-                        <span className="trace-item-badge">{item.badge}</span>
-                      </span>
-                      <span className="trace-item-line">{item.line}</span>
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="trace-demo" style={{ '--trace-rot': `${traceIdx * 120}deg` } as CSSProperties} aria-hidden>
-              <div className="trace-glow" />
-              <div className="mock">
-                <div className="mock-bar">
-                  <i /><i /><i />
-                  <span className="mock-bar-badge">{TRACE[traceIdx].badge}</span>
+        {/* the problem: the pains, asked big, then the way out */}
+        <section className="section wrap hairline problem" id="problem">
+          {/* faint warp and weft, drifting; a shuttle of light passes across */}
+          <div className="problem-weave" aria-hidden />
+          <div className="eyebrow">{PROBLEM.eyebrow}</div>
+          <h2 className="problem-title">
+            {PROBLEM.title} <span className="problem-twist">{PROBLEM.titleTwist}</span>
+          </h2>
+          <ProblemPains pains={PROBLEM.pains} exampleLabel={PROBLEM.exampleLabel} />
+
+          <div className="problem-turn">
+            <div className="eyebrow">{PROBLEM.turnEyebrow}</div>
+            <p className="problem-turn-line">{PROBLEM.turn}</p>
+          </div>
+
+          <div className="problem-answers">
+            {PROBLEM.answers.map((a, i) => (
+              <article className="problem-answer" key={a.title}>
+                <span className="problem-n">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{a.title}</h3>
+                <p>{a.line}</p>
+              </article>
+            ))}
+          </div>
+          <p className="problem-close">{PROBLEM.close}</p>
+        </section>
+
+        {/* the live partner stores, by domain, right after the problem */}
+        <AteliersStrip label={FEATURES.ateliersLabel} />
+
+        {/* features: the four headline features, then make (textiles) and sell (store) */}
+        <section className="section wrap hairline features" id="features">
+          <div className="sec-head">
+            <div className="eyebrow">{FEATURES.eyebrow}</div>
+            <h2 className="h2 features-title">{FEATURES.title}</h2>
+            <p className="lead">{FEATURES.lead}</p>
+          </div>
+          <div className="features-spotlight">
+            {FEATURES.spotlight.map((f) => {
+              return (
+                <article className="feature-card" key={f.key}>
+                  <div className="feature-art" aria-hidden>
+                    <img src={`/booklet/illustrations/${f.art}.svg`} alt="" loading="lazy" />
+                  </div>
+                  <div className="feature-body">
+                    <h3>{f.title}</h3>
+                    <p>{f.line}</p>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+          <div className="features-groups">
+            {FEATURES.groups.map((g) => (
+              <div className="features-group" key={g.label}>
+                <div className="features-group-head">
+                  <img className="features-group-art" src={`/booklet/illustrations/${g.art}.svg`} alt="" loading="lazy" />
+                  <div className="features-group-label">{g.label}</div>
                 </div>
-                <div className="mock-body">
-                  {TRACE[traceIdx].rows.map(([k, v]) => (
-                    <div className="row" key={k}>
-                      <span className="k">{k}</span>
-                      <span className="v">{v}</span>
-                    </div>
+                <ul>
+                  {g.items.map((it) => (
+                    <li key={it.title}>
+                      <h4>{it.title}</h4>
+                      <p>{it.line}</p>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
-              <p className="trace-demo-detail">{TRACE[traceIdx].detail}</p>
-            </div>
+            ))}
           </div>
         </section>
 
-        {/* how it works (tabs) */}
-        <HomeOrderSteps />
-
+        {/* surfaces (tabs) */}
         <section className="section wrap hairline" id="how">
           {/* footer links to /#how-it-works — same section, legacy anchor */}
           <span id="how-it-works" aria-hidden />
           <div className="eyebrow">{HOW.eyebrow}</div>
           <h2 className="h2">{HOW.title}</h2>
           <p className="lead">{HOW.lead}</p>
+          <Link className="features-more" href="/how-an-order-runs">
+            See how an order runs, from a brief to a piece ready to sell
+            <ArrowRight aria-hidden />
+          </Link>
 
           <div className="tabbar" role="tablist" aria-label="Surfaces">
             {SURFACES.map((surf, i) => (
@@ -386,89 +409,42 @@ export function VessaHome() {
           </div>
         </section>
 
-        {/* bento */}
-        <section className="section wrap-wide hairline" id="compare">
-          <div className="wrap center">
-            <div className="eyebrow">{BENTO.eyebrow}</div>
-            <h2 className="h2 center">{BENTO.title}</h2>
-            <p className="lead" style={{ marginLeft: 'auto', marginRight: 'auto' }}>
-              {BENTO.lead}
-            </p>
-          </div>
 
-          <div className="bento-grid">
-            {BENTO.cells.map((cell) => (
-              <div className={`cell${cell.demo === 'journey' ? ' cell--wide' : ''}`} key={cell.demo}>
-                <div className="cell-demo">
-                  {cell.demo === 'journey' && (
-                    <div className="jstage" data-block="journey">
-                      {/* fanned deck: --d is each card's depth, 0 = the current step on top */}
-                      <div className="jdeck" aria-hidden>
-                        {STEPS.map((st, i) => {
-                          const d = (i - journeyIdx + STEPS.length) % STEPS.length
-                          return (
-                            <article className="jcard" data-d={d} style={{ '--d': d } as CSSProperties} key={st.n}>
-                              <img className="jcard-art" src={STEP_ART[i]} alt="" />
-                              <div className="jcard-n">{String(i + 1).padStart(2, '0')}</div>
-                              <h4 className="jcard-t">{st.t.replace(/\.$/, '')}</h4>
-                              <p className="jcard-b">{st.b}</p>
-                            </article>
-                          )
-                        })}
-                      </div>
-                      <ol className="jlist">
-                        {STEPS.map((st, i) => (
-                          <li
-                            className={`jli${i === journeyIdx ? ' active' : ''}${i < journeyIdx ? ' done' : ''}`}
-                            key={st.n}
-                            onMouseEnter={() => { journeyHover.current = true; setJourneyIdx(i) }}
-                            onMouseLeave={() => { journeyHover.current = false }}
-                            onClick={() => setJourneyIdx(i)}
-                          >
-                            <span className="jli-n">{String(i + 1).padStart(2, '0')}</span>
-                            <span className="jli-t">{st.t.replace(/\.$/, '')}</span>
-                            <p className="jli-b">{st.b}</p>
-                            <span className="jli-bar"><i /></span>
-                          </li>
-                        ))}
-                      </ol>
+        {/* provenance — who / where / how, as a static card row */}
+        <section className="section wrap hairline" id="makers">
+          <div className="sec-head">
+            <div className="eyebrow">{TRACE_BLOCK.eyebrow}</div>
+            <h2 className="h2">{TRACE_BLOCK.title}</h2>
+            <p className="lead">{TRACE_BLOCK.lead}</p>
+          </div>
+          <div className="trace-cards">
+            {TRACE.map((item, i) => (
+              <article className="trace-card" key={item.term}>
+                <div className="trace-card-visual" aria-hidden>
+                  <div className="mock">
+                    <div className="mock-bar">
+                      <i /><i /><i />
+                      <span className="mock-bar-badge">{item.badge}</span>
                     </div>
-                  )}
-                  {cell.demo === 'passport' && cell.passport && (
-                    <div className="passport" aria-hidden>
-                      <div className="passport-head">
-                        <span>{cell.passport.id}</span>
-                        <span className="chip ok">{cell.passport.badge}</span>
-                      </div>
-                      <div className="passport-body">
-                        {cell.passport.rows.map(([k, v]) => (
-                          <div className="pv" key={k}>
-                            <span>{k}</span>
-                            <span>{v}</span>
-                          </div>
-                        ))}
-                      </div>
+                    <div className="mock-body">
+                      {item.rows.map(([k, v]) => (
+                        <div className="row" key={k}>
+                          <span className="k">{k}</span>
+                          <span className="v">{v}</span>
+                        </div>
+                      ))}
                     </div>
-                  )}
-                  {cell.demo && cell.demo !== 'journey' && cell.demo !== 'passport' && (
-                    <div className="mock" aria-hidden style={{ maxWidth: 420 }}>
-                      <div className="mock-bar"><i /><i /><i /></div>
-                      <div className="mock-body">
-                        {(cell.rows ?? []).map(([k, tone, v]) => (
-                          <div className="row" key={k}>
-                            <span className="k">{k}</span>
-                            <span className={tone === 'ok' ? 'chip ok' : tone === 'warn' ? 'chip warn' : 'v'}>{v}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                  </div>
                 </div>
-                <div className="cell-copy">
-                  <h3>{cell.title}</h3>
-                  <p>{cell.desc}</p>
+                <div className="trace-card-body">
+                  <div className="trace-card-meta">
+                    <span className="trace-card-n">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="trace-card-badge">{item.badge}</span>
+                  </div>
+                  <h3>{item.term}</h3>
+                  <p>{item.line}</p>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </section>
@@ -520,6 +496,7 @@ export function VessaHome() {
         {/* capture */}
         <section className="section capture wrap hairline" id="waitlist">
           <div className="center">
+            <img className="capture-art" src="/booklet/illustrations/unboxing.svg" alt="" aria-hidden loading="lazy" />
             <div className="eyebrow">{CAPTURE.eyebrow}</div>
             <h2 className="h2 center">{CAPTURE.title}</h2>
             <p className="lead" style={{ marginLeft: 'auto', marginRight: 'auto' }}>

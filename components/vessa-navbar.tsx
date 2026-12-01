@@ -1,5 +1,6 @@
 'use client'
 
+import { ThemeToggle } from '@/components/theme-toggle'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { useBrand } from '@/app/context/brand-context'
@@ -58,7 +59,12 @@ export function VessaNavbar({ items, right }: { items: VessaNavItem[]; right?: R
     const onScroll = () => {
       const y = window.scrollY
       const delta = y - lastY.current
-      setScrolled((prev) => (y > 32 ? true : y <= 8 ? false : prev))
+      // #2722 — over a full-screen video hero the bar stays transparent for
+      // the WHOLE hero and only turns solid (the floating pill) once the
+      // hero has scrolled past. Everywhere else: solid after 32px, as before.
+      const hero = document.querySelector<HTMLElement>('.vh.is-video-hero .hero')
+      const solidAt = hero ? Math.max(32, hero.offsetTop + hero.offsetHeight - 72) : 32
+      setScrolled((prev) => (y > solidAt ? true : y <= Math.max(8, solidAt - 24) ? false : prev))
       if (y <= 8) {
         setHidden(false)
       } else if (delta > 4 && y > 64) {
@@ -142,7 +148,10 @@ export function VessaNavbar({ items, right }: { items: VessaNavItem[]; right?: R
             )
           )}
         </nav>
-        <div className="vc-actions">{right}</div>
+        <div className="vc-actions">
+          <ThemeToggle />
+          {right}
+        </div>
       </div>
 
       {/* mega menu — full-width panel under the bar, content per trigger */}

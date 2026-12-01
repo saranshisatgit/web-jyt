@@ -28,7 +28,6 @@ function SiteFooter() {
   const websites = data?.websites ?? []
   const currentLocation = LOCALES.find((l) => l.code === locale) ?? LOCALES[0]
   const [open, setOpen] = useState(false)
-  const [openAbout, setOpenAbout] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
   // Sky rises up behind the footer as it scrolls into view.
@@ -112,7 +111,7 @@ function SiteFooter() {
             <h4>{t("footer.makers")}</h4>
             <ul>
               <li><Link href="/#makers">{t("footer.meetTheMakers")}</Link></li>
-              <li><Link href="/#how-it-works">{t("footer.howItWorks")}</Link></li>
+              <li><Link href="/how-an-order-runs">{t("footer.howItWorks")}</Link></li>
               <li><Link href="/blog">{t("nav.journal")}</Link></li>
             </ul>
           </div>
@@ -120,17 +119,7 @@ function SiteFooter() {
             <h4>{t("footer.building")}</h4>
             <ul>
               <li>
-                <button
-                  type="button"
-                  className="kt-foot-about"
-                  aria-expanded={openAbout}
-                  onClick={() => setOpenAbout((v) => !v)}
-                >
-                  {t("nav.about")}
-                  <svg width="8" height="5" viewBox="0 0 8 5" aria-hidden className="kt-foot-about-caret">
-                    <path d="M1 1L4 4L7 1" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
+                <Link href="/about" className="kt-foot-about">{t("nav.about")}</Link>
                 <ul className="kt-foot-submenu">
                   <li><Link href="/purpose">{t("nav.purpose")}</Link></li>
                   <li><Link href="/stakeholders">{t("nav.stakeholders")}</Link></li>

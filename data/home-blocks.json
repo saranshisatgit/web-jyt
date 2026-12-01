@@ -126,6 +126,137 @@
       { "value": "EU · IN · AU", "label": "live now" }
     ]
   },
+  "problem": {
+    "eyebrow": "Sound familiar?",
+    "title": "Your store sells cloth.",
+    "titleTwist": "Your platform thinks it sells phone cases.",
+    "pains": [
+      {
+        "line": "Fabric by the metre, bolted on with plugins that break.",
+        "example": "A buyer orders 2.5 metres of handloom cotton. The plugin can only sell whole units, so it rounds to 3, and by evening the stock count no longer matches the shelf."
+      },
+      {
+        "line": "One piece, five pairs of hands, and no record of any of them.",
+        "example": "A shawl is woven in one village, dyed in a second and embroidered in a third. The listing just says “Made in India”."
+      },
+      {
+        "line": "The money split between makers on a spreadsheet.",
+        "example": "A painted scarf sells. The weaver, the dyer and the painter each wait while someone works out their share by hand."
+      },
+      {
+        "line": "Handloom that looks exactly like power loom online.",
+        "example": "A sari that took three weeks on a handloom sits next to a machine copy at a third of the price, and in the photos they look the same."
+      },
+      {
+        "line": "Support that has never heard of a dye lot.",
+        "example": "You ask why a 12 metre pack shows up as 12 separate items. The reply is a help article about T-shirt sizes."
+      }
+    ],
+    "turnEyebrow": "Built for textiles",
+    "turn": "We are replacing the extractive, fee-heavy e-commerce model with an Artisanal Operating System that restores autonomy and financial equity to makers.",
+    "answers": [
+      {
+        "title": "Sold the way cloth is sold",
+        "line": "By the metre, in packs and lengths, by colour. Built in, not bolted on."
+      },
+      {
+        "title": "Every hand on the record",
+        "line": "Weaver, dyer, tailor and embroiderer each run their own stage, in order, on one piece."
+      },
+      {
+        "title": "Fair splits, worked out",
+        "line": "Each maker's payout and profit share is recorded against the work they did, and they can see it."
+      },
+      {
+        "title": "Provenance you can show",
+        "line": "The loom, the hands and the material travel with each piece, all the way to the buyer."
+      },
+      {
+        "title": "Support that knows cloth",
+        "line": "From the team that builds the platform and works with weavers and dyers every day."
+      }
+    ],
+    "close": "Sell anywhere, keep a fair share, and skip the corporate overhead.",
+    "exampleLabel": "For example"
+  },
+  "features": {
+    "ateliersLabel": "Ateliers already selling on Luna",
+    "eyebrow": "Features",
+    "title": "Make your range. Run your store.",
+    "lead": "One system for the textiles you produce and the shop you sell them in.",
+    "spotlight": [
+      {
+        "key": "chat",
+        "art": "support-chat",
+        "title": "Chat your way",
+        "line": "Every partner gets an assistant in chat. Accept a job, send photos of a stage, ask what is owed, in their own words."
+      },
+      {
+        "key": "own",
+        "art": "dashboard",
+        "title": "Own the product",
+        "line": "Run it on your own premises or on ours. Your data, your store and your customers stay yours."
+      },
+      {
+        "key": "plugins",
+        "art": "team-desk",
+        "title": "Plugins without the bill",
+        "line": "Build as many plugins as you need. No app store, and no monthly fee for each one."
+      },
+      {
+        "key": "payments",
+        "art": "payment",
+        "title": "Payments connected",
+        "line": "Cards, UPI and cash on delivery at checkout, and payouts to every maker from the same place."
+      }
+    ],
+    "groups": [
+      {
+        "label": "Make your range",
+        "art": "designer",
+        "items": [
+          {
+            "title": "Designs to tech packs",
+            "line": "A sketch or a photo becomes a design with materials, sizes and costing."
+          },
+          {
+            "title": "Production across workshops",
+            "line": "Weaving, dyeing, stitching and embroidery as stages, each with its own partner."
+          },
+          {
+            "title": "Material that moves",
+            "line": "Cloth and dye lent between workshops, set aside for the job, the rest sent home."
+          },
+          {
+            "title": "A passport for every piece",
+            "line": "Maker, village, loom and material on the product page."
+          }
+        ]
+      },
+      {
+        "label": "Run your store",
+        "art": "online-shop",
+        "items": [
+          {
+            "title": "A storefront on your domain",
+            "line": "Your own shop, with the catalogue synced to Instagram and Facebook."
+          },
+          {
+            "title": "Orders to the doorstep",
+            "line": "Shipping labels, pickups and tracking with the carriers you already use."
+          },
+          {
+            "title": "Invoices and exports",
+            "line": "Tax invoices and HS codes from every order, ready for customs."
+          },
+          {
+            "title": "Made to order",
+            "line": "Deposits, customer approvals and samples for custom pieces."
+          }
+        ]
+      }
+    ]
+  },
   "trace": {
     "eyebrow": "End-to-end tracing",
     "title": "Producing artisanal clothing, traced end to end.",
