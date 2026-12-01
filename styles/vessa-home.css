@@ -87,7 +87,7 @@
 .vh .center { text-align: center; }
 
 .vh .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--vh-accent-deep); margin: 0 0 16px; }
-.vh .h2 { font-size: clamp(1.875rem, 3.4vw, 2.875rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05; margin: 0; max-width: 24ch; }
+.vh .h2 { font-size: clamp(1.875rem, 3.4vw, 2.875rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05; margin: 0; max-width: 24ch; color: var(--vh-accent); }
 .vh .h2.center { margin: 0 auto; }
 .vh .lead { color: var(--vh-ink-soft); font-size: 17px; line-height: 1.6; margin: 18px 0 0; max-width: 46ch; }
 
@@ -111,7 +111,7 @@
 /* light-on-dark while a video is present */
 .vh .hero.has-video { min-height: 82svh; display: flex; flex-direction: column; justify-content: center; }
 .vh .hero.has-video .wrap { width: 100%; }
-.vh .hero.has-video .hero-title { color: #fff; text-shadow: 0 2px 22px rgba(8, 8, 10, 0.5); }
+.vh .hero.has-video .hero-title { color: var(--vh-accent); text-shadow: 0 2px 22px rgba(8, 8, 10, 0.5); }
 .vh .hero.has-video .hero-sub { color: rgba(246, 243, 238, 0.82); }
 .vh .hero.has-video .hero-sub strong { color: #fff; }
 .vh .hero.has-video .hero-note { color: rgba(246, 243, 238, 0.72); }

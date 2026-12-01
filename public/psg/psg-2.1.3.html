@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSG 2.1.3 — Engagement mechanisms, group by group. · Kind Health Tech SIA</title>
+<meta name="description" content="The full inventory of engagement mechanisms, per stakeholder group — each one live now, not planned and not aspirational.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: "PS Times";
+    src: url("../fonts/PSTimesTrial-Regular.otf") format("opentype");
+    font-weight: 400; font-style: normal;
+  }
+  @page { size: A4; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Rethink Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 9.6pt; line-height: 1.55; color: #101216; background: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  @media screen {
+    body { background: #8a8f96; padding: 24px 12px; }
+    .sheet { max-width: 210mm; margin: 0 auto; background: #fff; padding: 20mm 18mm 18mm; box-shadow: 0 6px 30px rgba(0,0,0,.25); }
+  }
+  @media print { .sheet { padding: 0; } }
+
+  h1, h2, h3 { font-family: "PS Times", "Times New Roman", Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
+  .meta {
+    font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 6.8pt;
+    letter-spacing: .12em; text-transform: uppercase; color: #6a6e76;
+  }
+  .meta.accent { color: #425594; }
+
+  /* ---------- cover ---------- */
+  .cover { border-bottom: .35mm solid #101216; padding-bottom: 7mm; margin-bottom: 9mm; }
+  .cover-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm; margin-bottom: 12mm; }
+  .mark { font-family: "PS Times", serif; font-size: 13pt; line-height: 1.1; }
+  .mark span { display: block; font-family: "JetBrains Mono", monospace; font-size: 6.4pt; letter-spacing: .16em; text-transform: uppercase; color: #6a6e76; margin-top: 1.5mm; }
+  .stamp {
+    max-width: 62mm; text-align: right; font-family: "JetBrains Mono", monospace;
+    font-size: 6.2pt; line-height: 1.5; letter-spacing: .1em; text-transform: uppercase; color: #6a6e76;
+  }
+  .kicker { font-family: "JetBrains Mono", monospace; font-size: 7pt; letter-spacing: .16em; text-transform: uppercase; color: #425594; }
+  .cover h1 { font-size: 29pt; line-height: 1.04; letter-spacing: -0.03em; margin: 4mm 0 4mm; text-wrap: balance; }
+  .cover .sub { font-size: 10.5pt; line-height: 1.55; color: #3f434b; max-width: 150mm; }
+  .chips { display: flex; flex-wrap: wrap; gap: 2mm; margin-top: 5mm; }
+  .pill {
+    display: inline-block; border: .3mm solid #b5c0d7; border-radius: 999px;
+    padding: .9mm 2.6mm; font-family: "JetBrains Mono", monospace; font-size: 6.4pt;
+    letter-spacing: .07em; text-transform: uppercase; color: #425594; white-space: nowrap;
+  }
+  .pill.solid { background: #425594; border-color: #425594; color: #fff; }
+  .pill.soft { border-color: #d3d7de; color: #3f434b; }
+  .pill.ref { padding: .7mm 2.2mm; }
+
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 8mm; }
+  .fact { border-top: .35mm solid #101216; padding-top: 2.5mm; }
+  .fact .k { font-family: "JetBrains Mono", monospace; font-size: 6.2pt; letter-spacing: .12em; text-transform: uppercase; color: #6a6e76; }
+  .fact .v { font-family: "PS Times", serif; font-size: 14pt; line-height: 1.1; margin-top: 1mm; }
+
+  /* ---------- sections ---------- */
+  .sec { margin-bottom: 9mm; break-inside: auto; }
+  /* Keep the eyebrow + criteria pill welded to the heading, and the heading
+     to its lede — otherwise a section starts as a lone label at a page foot. */
+  .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 6mm; margin-bottom: 4mm; break-after: avoid; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 2.2mm;
+    font-family: "JetBrains Mono", monospace; font-size: 6.8pt;
+    letter-spacing: .14em; text-transform: uppercase; color: #3f434b;
+  }
+  .dot { width: 1.9mm; height: 1.9mm; border-radius: 50%; background: #4670bc; display: inline-block; flex: none; }
+  .sec h2 { font-size: 18pt; line-height: 1.1; margin-bottom: 3mm; text-wrap: balance; break-after: avoid; }
+  .lede { font-size: 10.4pt; line-height: 1.6; color: #3f434b; max-width: 152mm; margin-bottom: 5mm; break-after: avoid; break-inside: avoid; }
+
+  .grid { display: grid; gap: 4mm; align-items: start; }
+  .c2 { grid-template-columns: 1fr 1fr; }
+  .c3 { grid-template-columns: repeat(3, 1fr); }
+  .card {
+    border: .3mm solid #e5e8ec; border-radius: 2.5mm; padding: 4.5mm 5mm;
+    break-inside: avoid; background: #fff;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 3mm; margin-bottom: 2mm; }
+  .card h3 { font-size: 12.5pt; line-height: 1.2; margin: 2mm 0 2mm; }
+  .card p { font-size: 8.7pt; line-height: 1.5; color: #3f434b; }
+  .card p.body { font-size: 9.4pt; color: #101216; margin: 2mm 0 3mm; }
+  .rule { border: 0; border-top: .3mm solid #e5e8ec; margin: 3.5mm 0 2.5mm; }
+  .dash { list-style: none; }
+  .dash li { position: relative; padding-left: 4mm; font-size: 8.5pt; line-height: 1.45; color: #3f434b; margin-bottom: 1.1mm; }
+  .dash li::before { content: "–"; position: absolute; left: 0; color: #6a6e76; }
+
+  .quote {
+    font-family: "PS Times", serif; font-size: 13pt; line-height: 1.42; letter-spacing: -0.01em;
+    border-left: .8mm solid #4670bc; padding-left: 6mm; margin: 1mm 0 4mm; break-inside: avoid;
+  }
+  .attr { font-family: "JetBrains Mono", monospace; font-size: 6.8pt; letter-spacing: .1em; text-transform: uppercase; color: #6a6e76; }
+
+  /* ---------- dark panel ---------- */
+  .sec.tone-dark {
+    background: #1e2540; color: #f5f6f8; border-radius: 3mm; padding: 7mm 7mm 3mm;
+    break-inside: avoid;
+  }
+  .sec.tone-dark .eyebrow { color: #b5c0d7; }
+  .sec.tone-dark .lede { color: #c6cde0; }
+  .sec.tone-dark h2 { color: #f5f6f8; }
+  .sec.tone-dark .pill { border-color: #34405f; color: #d9e1f5; }
+  .gov { display: grid; grid-template-columns: 1fr 1fr; gap: 0 7mm; }
+  .gov-row { border-top: .3mm solid #34405f; padding: 3mm 0; break-inside: avoid; }
+  .gov-row dt { font-family: "JetBrains Mono", monospace; font-size: 6.4pt; letter-spacing: .12em; text-transform: uppercase; color: #b5c0d7; margin-bottom: 1mm; }
+  .gov-row dd { font-family: "PS Times", serif; font-size: 11pt; line-height: 1.3; }
+
+  /* ---------- criteria table ---------- */
+  .crit { width: 100%; border-collapse: collapse; margin-top: 1mm; break-inside: avoid; }
+  .crit th {
+    text-align: left; font-family: "JetBrains Mono", monospace; font-size: 6.2pt;
+    letter-spacing: .12em; text-transform: uppercase; color: #6a6e76;
+    border-bottom: .35mm solid #101216; padding: 0 3mm 2mm 0; font-weight: 400;
+  }
+  .crit td { border-bottom: .3mm solid #e5e8ec; padding: 2.6mm 3mm 2.6mm 0; vertical-align: top; font-size: 8.6pt; line-height: 1.45; }
+  .crit td.ref { font-family: "JetBrains Mono", monospace; font-size: 7pt; color: #425594; white-space: nowrap; width: 22mm; }
+  .crit td.where { color: #6a6e76; width: 42mm; }
+  .crit tr.current td { background: #f5f6f8; }
+  .crit tr.current td.ref { font-weight: 500; }
+  .crit tr.current td.ref::after { content: " · this document"; font-size: 5.6pt; letter-spacing: .04em; color: #6a6e76; }
+  .note { font-size: 8.4pt; line-height: 1.5; color: #3f434b; margin-top: 4mm; max-width: 150mm; }
+  .url {
+    display: inline-block; margin-top: 3mm; padding: 2mm 4mm; border: .3mm solid #d3d7de;
+    border-radius: 2mm; font-family: "JetBrains Mono", monospace; font-size: 7pt; color: #101216;
+  }
+
+  /* ---------- parts nav ---------- */
+  .parts { margin-top: 8mm; border-top: .35mm solid #101216; padding-top: 3.5mm; break-inside: avoid; }
+  .parts p { margin-top: 2mm; font-size: 7.9pt; line-height: 1.9; color: #3f434b; }
+  .parts .part { white-space: nowrap; }
+  .parts .ref { font-family: "JetBrains Mono", monospace; font-size: 6.8pt; color: #425594; }
+  .parts .f { font-family: "JetBrains Mono", monospace; font-size: 6pt; color: #6a6e76; margin-left: 1.4mm; }
+  .parts .current .f { color: #101216; }
+  .parts .sep { color: #b5c0d7; padding: 0 2.2mm; }
+
+  .avoid { break-inside: avoid; }
+
+  /* ---------- grievance procedure ---------- */
+  .sec h3 { font-size: 13pt; line-height: 1.2; margin: 7mm 0 2mm; break-after: avoid; }
+  .sec h3:first-child { margin-top: 0; }
+  .steps { margin-top: 1mm; }
+  .step {
+    display: flex; gap: 4mm; align-items: flex-start;
+    padding: 3mm 0; border-top: .3mm solid #e5e8ec; break-inside: avoid;
+  }
+  .step .st-top { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; margin-bottom: 1mm; }
+  .step strong { font-family: "PS Times", serif; font-weight: 400; font-size: 11pt; }
+  .step .deadline {
+    font-family: "JetBrains Mono", monospace; font-size: 6.6pt; letter-spacing: .08em;
+    text-transform: uppercase; color: #425594; white-space: nowrap;
+  }
+  .step p { font-size: 8.6pt; line-height: 1.5; color: #3f434b; margin: 0; }
+  .crit.pers td.ref { width: 12mm; }
+  .crit.pers td.who { font-size: 7.8pt; color: #6a6e76; }
+  .crit.pers td.where { width: 66mm; word-break: break-all; }
+  .crit.pers .pname { font-family: "PS Times", serif; font-weight: 400; font-size: 10.5pt; }
+  .card h3.big { font-size: 15pt; }
+  .sec.tone-dark .note { color: #c6cde0; }
+  .sec .chips { margin-top: 4mm; align-items: center; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="cover">
+    <div class="cover-top">
+      <div class="mark">Kind Health Tech SIA<span>B Corp public record</span></div>
+      <div class="stamp">Candidate for certification<br>Not yet a Certified B Corporation</div>
+    </div>
+    <div class="kicker">Purpose &amp; Stakeholder Governance · Part 3 of 3</div>
+    <h1>Engagement mechanisms, group by group.</h1>
+    <p class="sub">The full inventory of engagement mechanisms, per stakeholder group — each one live now, not planned and not aspirational.</p>
+    <div class="chips"><span class="pill">2.1.3 · Mechanisms for every group</span></div>
+    <div class="facts">
+      <div class="fact"><div class="k">Stakeholder groups</div><div class="v">6</div></div><div class="fact"><div class="k">Engagement mechanisms</div><div class="v">23</div></div><div class="fact"><div class="k">Craft hubs</div><div class="v">EU · IN · AU</div></div><div class="fact"><div class="k">Criteria 2.1 satisfied</div><div class="v">3 / 3</div></div>
+    </div>
+  </header>
+
+  <main>
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow"><i class="dot"></i>Engagement mechanisms</span>
+      <span class="pill">2.1.3 · Mechanisms for every group</span>
+    </div>
+    <h2>Every group, represented by mechanisms that exist today.</h2>
+    <p class="lede">The full inventory of engagement mechanisms, per stakeholder group. Each one is live now — not planned, not aspirational.</p>
+    <div class="grid c3 avoid"><article class="card">
+          <span class="pill solid ref">a</span>
+          <h3>Workers of the company</h3>
+          <ul class="dash"><li>Weekly all-hands — direction, open decisions and results reviewed with the whole team</li><li>Direct founder access — every teammate has an open line to the CEO</li><li>Written feedback channels — concerns and suggestions logged and actioned</li></ul>
+        </article><article class="card">
+          <span class="pill solid ref">b</span>
+          <h3>Suppliers</h3>
+          <ul class="dash"><li>Mobile production portal — runs, accept/decline and live progress chat on their phone</li><li>WhatsApp rails — updates and conversation on channels artisans already use</li><li>In-person hub visits — onboarding and atelierside visits in Bagru, Srinagar and Florence</li><li>Payout transparency — published commission, reviewable terms and settlement queries</li><li>Structured feedback — periodic surveys and interviews on tools, terms and rails</li></ul>
+        </article><article class="card">
+          <span class="pill solid ref">c</span>
+          <h3>Customers</h3>
+          <ul class="dash"><li>Contact &amp; demo flow — contact page, waitlist and demo conversations</li><li>Storefront reviews — reviews and testimonials collected at the storefronts</li><li>Social channels — Instagram and Facebook catalogs, DMs as feedback loops</li><li>Custom-order consults — measurements, fabric and fit feed directly into specs</li></ul>
+        </article></div><div class="grid c3 avoid"><article class="card">
+          <span class="pill solid ref">d</span>
+          <h3>Investors</h3>
+          <ul class="dash"><li>Digital investor room — the pre-seed round runs through the shared app at investors.jaalyantra.com</li><li>Public investor page — thesis, traction and raise in the open</li><li>Direct founder line — every investor talks to the CEO, not a proxy</li></ul>
+        </article><article class="card">
+          <span class="pill solid ref">e</span>
+          <h3>Community</h3>
+          <ul class="dash"><li>On-the-ground presence — the team works from the hubs; atelier relationships are the community link</li><li>Local partnerships — Indian Handloom Council, Startup India, Startup Latvia</li><li>Community events — meetups, exhibitions and market visits in the clusters</li></ul>
+        </article><article class="card">
+          <span class="pill solid ref">f</span>
+          <h3>The environment</h3>
+          <ul class="dash"><li>Per-run materials ledger — dye, weave and finish logged with quantities and timestamps</li><li>Verification gates — certifications such as GOTS checked on-platform before a lot can ship; a Digital Product Passport on every piece</li><li>Low-waste logistics — shipments consolidated through hubs; made-to-order means no deadstock</li><li>Water &amp; dye practices — natural indigo vats and fibre washing governed by certification checks</li><li>Electricity consumption — monitored across the company's hubs and facilities</li></ul>
+        </article></div>
+  </section>
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow"><i class="dot"></i>Criteria record</span>
+      
+    </div>
+    <h2>Criterion 2.1.3, mapped.</h2>
+    <p class="lede">Each listed stakeholder — workers, suppliers, customers, investors, community and environment — is represented by one or more mechanisms that are live today, not planned.</p>
+    
+  <table class="crit">
+    <thead><tr><th>Ref</th><th>Requirement</th><th>Where satisfied</th></tr></thead>
+    <tbody>
+      <tr>
+            <td class="ref">2.1.1</td>
+            <td>The company identifies and prioritizes its stakeholders and maps the stakeholders listed in 2.1.3</td>
+            <td class="where">Identified &amp; prioritized</td>
+          </tr><tr>
+            <td class="ref">2.1.2</td>
+            <td>The company engages with its stakeholders and considers their interests in decision-making</td>
+            <td class="where">Engaged in decision-making</td>
+          </tr><tr class="current">
+            <td class="ref">2.1.3</td>
+            <td>The listed stakeholders — workers, suppliers, customers, investors, community, environment — are each represented with one or more engagement mechanisms</td>
+            <td class="where">Engagement mechanisms, (a)–(f)</td>
+          </tr>
+    </tbody>
+  </table>
+  </section>
+  <div class="parts">
+    <div class="meta">The PSG 2.1 record · three parts</div>
+    <p>
+      <span class="part">
+          <span class="ref">2.1.1</span> Mapped &amp; prioritized
+          <span class="f">/psg/psg-2.1.1.pdf</span>
+        </span><span class="sep">·</span><span class="part">
+          <span class="ref">2.1.2</span> Engaged in decisions
+          <span class="f">/psg/psg-2.1.2.pdf</span>
+        </span><span class="sep">·</span><span class="part current">
+          <span class="ref">2.1.3</span> Mechanisms for every group
+          <span class="f">this document</span>
+        </span>
+    </p>
+  </div></main>
+</div>
+</body>
+</html>

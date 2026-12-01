@@ -320,9 +320,20 @@
   font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--hoh-ink-mute);
 }
 
+/* ---------------- Responsive: fewer columns as the viewport narrows ---------------- */
+@media (max-width: 1024px) {
+  /* The 5-card row from the poster becomes 2 across below tablet widths. */
+  .stepsCards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* ---------------- Mobile: everything stacks ---------------- */
 @media (max-width: 720px) {
   .stats, .tiles, .ruled, .range, .pillars, .hubs, .stepsCards { grid-template-columns: 1fr; }
+  .stepsCards { gap: .75rem; }
+  .stepsCards .step { padding: 1rem; }
+  .stepTitle { font-size: 1rem; }
+  .stepText { font-size: .9375rem; }
+  .stepsCards .stepArt { height: 76px; }
   .range { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .chain { grid-template-columns: 1fr; gap: 2rem; }
   .link + .link::before { content: '↓'; left: 50%; top: -1.6rem; transform: translateX(-50%); }

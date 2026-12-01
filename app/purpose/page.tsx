@@ -11,6 +11,7 @@ import {
   SectionHead,
   SectionLede,
   CriteriaMapCard,
+  PdfLink,
   ON_DARK_MUTE,
 } from '@/components/criteria-blocks'
 import { brandFromKey } from '@/lib/brand'
@@ -105,11 +106,12 @@ function PurposeHero() {
               {hero.pills.map((pill) => (
                 <span key={pill} className="kt-pill">
                   <CheckMini
-                    style={{ width: 12, height: 12, color: 'var(--accent-deep)' }}
+                    style={{ width: 12, height: 12, color: 'var(--pill-check, var(--accent-deep))' }}
                   />
                   {pill}
                 </span>
               ))}
+              <PdfLink href="/psg/purpose-1.1.1.pdf">Download the record (PDF)</PdfLink>
             </div>
           </div>
           <aside className="kt-hero-side">

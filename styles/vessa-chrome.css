@@ -14,9 +14,13 @@
   will-change: transform;
 }
 .vc-header.is-hidden { transform: translateY(-100%); }
+/* Content column matches the page's own wrap (vessa-home `.vh .wrap`):
+   centered, max-width min(78rem, 100vw - 3rem) — so brand, nav and
+   actions line up with the hero/sections below. */
 .vc-header-inner {
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-  width: 100%; padding: 10px clamp(1.25rem, 4vw, 4rem);
+  max-width: min(78rem, calc(100vw - 3rem)); margin: 0 auto; width: 100%;
+  padding: 12px clamp(1.25rem, 4vw, 4rem);
   border-bottom: 1px solid var(--border);
   background: transparent;
   position: relative;
@@ -28,7 +32,7 @@
 .vc-header-inner::before {
   content: "";
   position: absolute; inset: 0; z-index: -1;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: blur(10px);
   transform: translate3d(0, 0, 0);
   transition: background .25s ease;
@@ -41,18 +45,22 @@
 }
 .vc-brand { display: inline-flex; align-items: center; gap: 9px;
   font-weight: 600; letter-spacing: -0.02em; font-size: 15px;
-  color: var(--ink); text-decoration: none; }
+  color: var(--ink); text-decoration: none;
+  transition: opacity .18s ease; }
+.vc-brand:hover { opacity: 0.85; }
 /* the brand mark — a tiny real moon (Luna) */
 .vc-brand-moon { width: 22px; height: 22px; border-radius: 50%;
   background: url('/images/moon.jpg') center / cover no-repeat;
-  box-shadow: 0 0 0 1px rgba(16, 18, 22, 0.08), 0 1px 4px rgba(16, 18, 22, 0.18); }
+  box-shadow: 0 0 0 1px rgba(16, 18, 22, 0.08), 0 1px 4px rgba(16, 18, 22, 0.18);
+  transition: transform .18s ease, box-shadow .18s ease; }
+.vc-brand:hover .vc-brand-moon { transform: translateY(-1px) scale(1.04); }
 
 /* nav links — color change + slim accent underline, no block fill */
 .vc-nav { display: flex; gap: 2px; justify-self: center; }
-.vc-nav a { position: relative; padding: 7px 13px; border-radius: 6px;
+.vc-nav a { position: relative; padding: 8px 14px; border-radius: 7px;
   color: var(--ink-soft); font-weight: 500; font-size: 14px; text-decoration: none;
   display: inline-flex; align-items: center; transition: color .18s ease; }
-.vc-nav a::after { content: ""; position: absolute; left: 13px; right: 13px; bottom: 3px;
+.vc-nav a::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px;
   height: 2px; border-radius: 2px; background: var(--brand);
   transform: scaleX(0); transform-origin: center; transition: transform .22s ease; }
 .vc-nav a:hover { color: var(--ink); }
@@ -62,7 +70,8 @@
 .vc-caret { margin-left: 6px; opacity: 0.45; transition: transform .22s ease, opacity .18s ease; }
 .vc-nav a:hover .vc-caret, .vc-nav a.open .vc-caret { opacity: 0.85; }
 .vc-nav a.open .vc-caret { transform: rotate(180deg); }
-.vc-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+.vc-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px;
+  padding-left: 12px; border-left: 1px solid var(--border); }
 
 /* solutions mega menu — full-width panel that drops from the bar */
 .vc-mega { position: absolute; top: 100%; left: 0; right: 0; z-index: 1;
@@ -189,3 +198,30 @@
 }
 .kt-footer--vessa .kt-foot-affil .kt-eyebrow,
 .kt-footer--vessa .kt-foot-ateliers .kt-eyebrow { font-family: var(--font-sans); color: #101216; }
+
+/* Building column — typography lift: serif heading, tighter links, and a
+   hairline-dashed feel so the column stands out from its siblings. */
+.kt-footer--vessa .kt-foot-grid .kt-foot-col--building h4 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+.kt-footer--vessa .kt-foot-grid .kt-foot-col--building a {
+  font-size: 13px;
+}
+.kt-footer--vessa .kt-foot-grid .kt-foot-col--building .kt-foot-about {
+  font-size: 13px;
+}
+.kt-footer--vessa .kt-foot-grid .kt-foot-col--building .kt-foot-submenu {
+  gap: 5px;
+}
+.kt-footer--vessa .kt-foot-grid .kt-foot-col--building .kt-foot-submenu a {
+  font-size: 13px;
+}
+
+@media (max-width: 520px) {
+  .kt-footer--vessa .kt-foot-grid { grid-template-columns: 1fr; gap: 24px; }
+  .kt-footer--vessa .kt-foot-grid .kt-foot-col--building a { font-size: 12.5px; }
+}

@@ -11,6 +11,7 @@ import {
   SectionHead,
   SectionLede,
   CriteriaMapCard,
+  PdfLink,
   RefChip,
   ON_DARK_MUTE,
 } from '@/components/criteria-blocks'
@@ -86,10 +87,11 @@ function GrievanceHero() {
             <div className="flex flex-wrap" style={{ gap: 8, marginTop: 28 }}>
               {hero.pills.map((pill) => (
                 <span key={pill} className="kt-pill">
-                  <CheckMini style={{ width: 12, height: 12, color: 'var(--accent-deep)' }} />
+                  <CheckMini style={{ width: 12, height: 12, color: 'var(--pill-check, var(--accent-deep))' }} />
                   {pill}
                 </span>
               ))}
+              <PdfLink href="/psg/psg-3.1.pdf">Download the procedure (PDF)</PdfLink>
             </div>
           </div>
           <aside className="kt-hero-side">
@@ -370,6 +372,9 @@ function CriteriaRecord({ email }: { email: string }) {
             className="kt-meta"
             style={{ marginTop: 24, display: 'flex', justifyContent: 'center', gap: 28, flexWrap: 'wrap' }}
           >
+            <Link href="/stakeholders/grievance/accountability" style={{ color: 'var(--accent-deep)' }}>
+              Tracking &amp; accountability (PSG 3.2) →
+            </Link>
             <Link href="/stakeholders" style={{ color: 'var(--accent-deep)' }}>
               Stakeholder governance →
             </Link>

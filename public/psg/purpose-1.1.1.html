@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criteria 1.1.1 — Why Kind Health Tech exists · Kind Health Tech SIA</title>
+<meta name="description" content="The public record of our purpose statement — the impact we intend on society and the environment, how it is inseparable from our business model, and the board resolution that adopted it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: "PS Times";
+    src: url("../fonts/PSTimesTrial-Regular.otf") format("opentype");
+    font-weight: 400; font-style: normal;
+  }
+  @page { size: A4; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Rethink Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 9.6pt; line-height: 1.55; color: #101216; background: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  @media screen {
+    body { background: #8a8f96; padding: 24px 12px; }
+    .sheet { max-width: 210mm; margin: 0 auto; background: #fff; padding: 20mm 18mm 18mm; box-shadow: 0 6px 30px rgba(0,0,0,.25); }
+  }
+  @media print { .sheet { padding: 0; } }
+
+  h1, h2, h3 { font-family: "PS Times", "Times New Roman", Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
+  .meta {
+    font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 6.8pt;
+    letter-spacing: .12em; text-transform: uppercase; color: #6a6e76;
+  }
+  .meta.accent { color: #425594; }
+
+  /* ---------- cover ---------- */
+  .cover { border-bottom: .35mm solid #101216; padding-bottom: 7mm; margin-bottom: 9mm; }
+  .cover-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm; margin-bottom: 12mm; }
+  .mark { font-family: "PS Times", serif; font-size: 13pt; line-height: 1.1; }
+  .mark span { display: block; font-family: "JetBrains Mono", monospace; font-size: 6.4pt; letter-spacing: .16em; text-transform: uppercase; color: #6a6e76; margin-top: 1.5mm; }
+  .stamp {
+    max-width: 62mm; text-align: right; font-family: "JetBrains Mono", monospace;
+    font-size: 6.2pt; line-height: 1.5; letter-spacing: .1em; text-transform: uppercase; color: #6a6e76;
+  }
+  .kicker { font-family: "JetBrains Mono", monospace; font-size: 7pt; letter-spacing: .16em; text-transform: uppercase; color: #425594; }
+  .cover h1 { font-size: 29pt; line-height: 1.04; letter-spacing: -0.03em; margin: 4mm 0 4mm; text-wrap: balance; }
+  .cover .sub { font-size: 10.5pt; line-height: 1.55; color: #3f434b; max-width: 150mm; }
+  .chips { display: flex; flex-wrap: wrap; gap: 2mm; margin-top: 5mm; }
+  .pill {
+    display: inline-block; border: .3mm solid #b5c0d7; border-radius: 999px;
+    padding: .9mm 2.6mm; font-family: "JetBrains Mono", monospace; font-size: 6.4pt;
+    letter-spacing: .07em; text-transform: uppercase; color: #425594; white-space: nowrap;
+  }
+  .pill.solid { background: #425594; border-color: #425594; color: #fff; }
+  .pill.soft { border-color: #d3d7de; color: #3f434b; }
+  .pill.ref { padding: .7mm 2.2mm; }
+
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 8mm; }
+  .fact { border-top: .35mm solid #101216; padding-top: 2.5mm; }
+  .fact .k { font-family: "JetBrains Mono", monospace; font-size: 6.2pt; letter-spacing: .12em; text-transform: uppercase; color: #6a6e76; }
+  .fact .v { font-family: "PS Times", serif; font-size: 14pt; line-height: 1.1; margin-top: 1mm; }
+
+  /* ---------- sections ---------- */
+  .sec { margin-bottom: 9mm; break-inside: auto; }
+  /* Keep the eyebrow + criteria pill welded to the heading, and the heading
+     to its lede — otherwise a section starts as a lone label at a page foot. */
+  .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 6mm; margin-bottom: 4mm; break-after: avoid; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 2.2mm;
+    font-family: "JetBrains Mono", monospace; font-size: 6.8pt;
+    letter-spacing: .14em; text-transform: uppercase; color: #3f434b;
+  }
+  .dot { width: 1.9mm; height: 1.9mm; border-radius: 50%; background: #4670bc; display: inline-block; flex: none; }
+  .sec h2 { font-size: 18pt; line-height: 1.1; margin-bottom: 3mm; text-wrap: balance; break-after: avoid; }
+  .lede { font-size: 10.4pt; line-height: 1.6; color: #3f434b; max-width: 152mm; margin-bottom: 5mm; break-after: avoid; break-inside: avoid; }
+
+  .grid { display: grid; gap: 4mm; align-items: start; }
+  .c2 { grid-template-columns: 1fr 1fr; }
+  .c3 { grid-template-columns: repeat(3, 1fr); }
+  .card {
+    border: .3mm solid #e5e8ec; border-radius: 2.5mm; padding: 4.5mm 5mm;
+    break-inside: avoid; background: #fff;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 3mm; margin-bottom: 2mm; }
+  .card h3 { font-size: 12.5pt; line-height: 1.2; margin: 2mm 0 2mm; }
+  .card p { font-size: 8.7pt; line-height: 1.5; color: #3f434b; }
+  .card p.body { font-size: 9.4pt; color: #101216; margin: 2mm 0 3mm; }
+  .rule { border: 0; border-top: .3mm solid #e5e8ec; margin: 3.5mm 0 2.5mm; }
+  .dash { list-style: none; }
+  .dash li { position: relative; padding-left: 4mm; font-size: 8.5pt; line-height: 1.45; color: #3f434b; margin-bottom: 1.1mm; }
+  .dash li::before { content: "–"; position: absolute; left: 0; color: #6a6e76; }
+
+  .quote {
+    font-family: "PS Times", serif; font-size: 13pt; line-height: 1.42; letter-spacing: -0.01em;
+    border-left: .8mm solid #4670bc; padding-left: 6mm; margin: 1mm 0 4mm; break-inside: avoid;
+  }
+  .attr { font-family: "JetBrains Mono", monospace; font-size: 6.8pt; letter-spacing: .1em; text-transform: uppercase; color: #6a6e76; }
+
+  /* ---------- dark panel ---------- */
+  .sec.tone-dark {
+    background: #1e2540; color: #f5f6f8; border-radius: 3mm; padding: 7mm 7mm 3mm;
+    break-inside: avoid;
+  }
+  .sec.tone-dark .eyebrow { color: #b5c0d7; }
+  .sec.tone-dark .lede { color: #c6cde0; }
+  .sec.tone-dark h2 { color: #f5f6f8; }
+  .sec.tone-dark .pill { border-color: #34405f; color: #d9e1f5; }
+  .gov { display: grid; grid-template-columns: 1fr 1fr; gap: 0 7mm; }
+  .gov-row { border-top: .3mm solid #34405f; padding: 3mm 0; break-inside: avoid; }
+  .gov-row dt { font-family: "JetBrains Mono", monospace; font-size: 6.4pt; letter-spacing: .12em; text-transform: uppercase; color: #b5c0d7; margin-bottom: 1mm; }
+  .gov-row dd { font-family: "PS Times", serif; font-size: 11pt; line-height: 1.3; }
+
+  /* ---------- criteria table ---------- */
+  .crit { width: 100%; border-collapse: collapse; margin-top: 1mm; break-inside: avoid; }
+  .crit th {
+    text-align: left; font-family: "JetBrains Mono", monospace; font-size: 6.2pt;
+    letter-spacing: .12em; text-transform: uppercase; color: #6a6e76;
+    border-bottom: .35mm solid #101216; padding: 0 3mm 2mm 0; font-weight: 400;
+  }
+  .crit td { border-bottom: .3mm solid #e5e8ec; padding: 2.6mm 3mm 2.6mm 0; vertical-align: top; font-size: 8.6pt; line-height: 1.45; }
+  .crit td.ref { font-family: "JetBrains Mono", monospace; font-size: 7pt; color: #425594; white-space: nowrap; width: 22mm; }
+  .crit td.where { color: #6a6e76; width: 42mm; }
+  .crit tr.current td { background: #f5f6f8; }
+  .crit tr.current td.ref { font-weight: 500; }
+  .crit tr.current td.ref::after { content: " · this document"; font-size: 5.6pt; letter-spacing: .04em; color: #6a6e76; }
+  .note { font-size: 8.4pt; line-height: 1.5; color: #3f434b; margin-top: 4mm; max-width: 150mm; }
+  .url {
+    display: inline-block; margin-top: 3mm; padding: 2mm 4mm; border: .3mm solid #d3d7de;
+    border-radius: 2mm; font-family: "JetBrains Mono", monospace; font-size: 7pt; color: #101216;
+  }
+
+  /* ---------- parts nav ---------- */
+  .parts { margin-top: 8mm; border-top: .35mm solid #101216; padding-top: 3.5mm; break-inside: avoid; }
+  .parts p { margin-top: 2mm; font-size: 7.9pt; line-height: 1.9; color: #3f434b; }
+  .parts .part { white-space: nowrap; }
+  .parts .ref { font-family: "JetBrains Mono", monospace; font-size: 6.8pt; color: #425594; }
+  .parts .f { font-family: "JetBrains Mono", monospace; font-size: 6pt; color: #6a6e76; margin-left: 1.4mm; }
+  .parts .current .f { color: #101216; }
+  .parts .sep { color: #b5c0d7; padding: 0 2.2mm; }
+
+  .avoid { break-inside: avoid; }
+
+  /* ---------- grievance procedure ---------- */
+  .sec h3 { font-size: 13pt; line-height: 1.2; margin: 7mm 0 2mm; break-after: avoid; }
+  .sec h3:first-child { margin-top: 0; }
+  .steps { margin-top: 1mm; }
+  .step {
+    display: flex; gap: 4mm; align-items: flex-start;
+    padding: 3mm 0; border-top: .3mm solid #e5e8ec; break-inside: avoid;
+  }
+  .step .st-top { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; margin-bottom: 1mm; }
+  .step strong { font-family: "PS Times", serif; font-weight: 400; font-size: 11pt; }
+  .step .deadline {
+    font-family: "JetBrains Mono", monospace; font-size: 6.6pt; letter-spacing: .08em;
+    text-transform: uppercase; color: #425594; white-space: nowrap;
+  }
+  .step p { font-size: 8.6pt; line-height: 1.5; color: #3f434b; margin: 0; }
+  .crit.pers td.ref { width: 12mm; }
+  .crit.pers td.who { font-size: 7.8pt; color: #6a6e76; }
+  .crit.pers td.where { width: 66mm; word-break: break-all; }
+  .crit.pers .pname { font-family: "PS Times", serif; font-weight: 400; font-size: 10.5pt; }
+  .card h3.big { font-size: 15pt; }
+  .sec.tone-dark .note { color: #c6cde0; }
+  .sec .chips { margin-top: 4mm; align-items: center; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="cover">
+    <div class="cover-top">
+      <div class="mark">Kind Health Tech SIA<span>B Corp public record</span></div>
+      <div class="stamp">Candidate for certification<br>Not yet a Certified B Corporation</div>
+    </div>
+    <div class="kicker">Purpose statement</div>
+    <h1>Why Kind Health Tech exists</h1>
+    <p class="sub">The public record of our purpose statement — the impact we intend on society and the environment, how it is inseparable from our business model, and the board resolution that adopted it.</p>
+    <div class="chips"><span class="pill">(a) Specific impact</span><span class="pill">(b) Strategy-integrated</span><span class="pill">(c) Publicly available</span><span class="pill">(d) Board-approved</span></div>
+    <div class="facts">
+      <div class="fact"><div class="k">Artisans onboarded</div><div class="v">150+</div></div><div class="fact"><div class="k">Brands shipping</div><div class="v">3+</div></div><div class="fact"><div class="k">Live hubs</div><div class="v">EU · IN · AU</div></div><div class="fact"><div class="k">Criteria 1.1.1 satisfied</div><div class="v">4 / 4</div></div>
+    </div>
+  </header>
+
+  <main>
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow"><i class="dot"></i>The statement</span>
+      <span class="pill">(a) Specific positive impact</span>
+    </div>
+    <h2>The statement, adopted verbatim.</h2>
+    
+    <blockquote class="quote">Kind Health Tech exists to return the value of handmade textiles to the hands that make them. We build and operate the commerce and production platform through which verified artisans around the world sell their handcrafted work directly to buyers — the maker's name on every piece, a fair and transparent share of every sale, and the heavy work of verification, quality control, logistics, payments and compliance carried by us, not by them. Through this we intend two specific impacts: craft livelihoods that endure because they are profitable, and garments that are traced, honest and low-waste — made in small batches from verified materials, with every claim auditable.</blockquote>
+      <p class="attr">Adopted by resolution of the Board of Directors of Kind Health Tech SIA</p>
+  </section>
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow"><i class="dot"></i>What the purpose commits us to</span>
+      <span class="pill">(a) Specific positive impact</span>
+    </div>
+    <h2>Two impacts, kept specific.</h2>
+    <p class="lede">The purpose is not aspiration — it names who benefits and how. These are the commitments the company holds itself to, and the practices already running on the platform.</p>
+    <div class="grid c2 avoid"><article class="card">
+            <div class="meta">Society · 01</div>
+            <h3>Direct trade, fair share</h3>
+            <p>Artisans sell on storefronts we operate with them. Payout terms are published, settlements arrive in the artisan's own currency, and the layers of middlemen who historically captured their margin are designed out of the rails.</p>
+          </article><article class="card">
+            <div class="meta">Society · 02</div>
+            <h3>The maker's name on every piece</h3>
+            <p>Every garment is linked to the individual who made it — name, role and years on the loom travel with the product. Craft becomes credited, visible work rather than anonymous factory output.</p>
+          </article></div><div class="grid c2 avoid"><article class="card">
+            <div class="meta">Society · 03</div>
+            <h3>Work routed to where craft lives</h3>
+            <p>Production is dispatched to vetted ateliers and handloom clusters — Bagru, Srinagar, Florence — with mobile-first tools, so artisans join global commerce without leaving their village or learning a portal. 150+ artisans onboarded to date.</p>
+          </article><article class="card">
+            <div class="meta">Society · 04</div>
+            <h3>Heritage that pays for itself</h3>
+            <p>Handloom weaving, hand-block printing and natural dyeing survive only if they earn. We route demand to these techniques so the next generation inherits working craft, not museum pieces.</p>
+          </article></div><div class="grid c2 avoid"><article class="card">
+            <div class="meta">Environment · 01</div>
+            <h3>Made to order, not to landfill</h3>
+            <p>Runs are produced in small batches matched to real demand, cutting the overproduction that makes fashion one of the world's most wasteful industries.</p>
+          </article><article class="card">
+            <div class="meta">Environment · 02</div>
+            <h3>Provenance as fact</h3>
+            <p>Materials are traced to the lot, the loom and the village; certifications such as GOTS are verified on the platform; and every piece ships with a Digital Product Passport aligned to the EU ESPR — environmental claims become auditable facts, not storytelling.</p>
+          </article></div><div class="grid c2 avoid"><article class="card">
+            <div class="meta">Environment · 03</div>
+            <h3>Natural materials first</h3>
+            <p>We prioritise natural fibres and dyes — cashmere, silk, natural indigo — and log every dye, weave and finish step with timestamps.</p>
+          </article><article class="card">
+            <div class="meta">Environment · 04</div>
+            <h3>Waste designed out</h3>
+            <p>Digitised inventory and step-level production tracking mean materials are ordered against real need, with reorder alerts firing before waste happens — not after.</p>
+          </article></div>
+  </section>
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow"><i class="dot"></i>Purpose in the business model</span>
+      <span class="pill">(b) Integrated into strategy</span>
+    </div>
+    <h2>The purpose is the product, not a programme.</h2>
+    <p class="lede">Every line of revenue runs through the purpose: the company earns only when verified artisans sell directly. The impact and the business case are the same motion.</p>
+    <div class="grid c2 avoid"><article class="card">
+          <div class="meta accent">01</div>
+          <h3>Verification is the product</h3>
+          <p>Every artisan is vetted before they can sell on the platform, and we carry quality control, logistics, payments and compliance on their behalf.</p>
+          <hr class="rule">
+          <div class="meta">Business relevance</div>
+          <p>Buyers pay because unverified sellers cannot join — the core service the company monetises is the same service that protects makers and customers.</p>
+        </article><article class="card">
+          <div class="meta accent">02</div>
+          <h3>Provenance built into the rails</h3>
+          <p>Maker IDs, lot-level material tracing and Digital Product Passports (EU ESPR) are built into the platform core — not bolted on as marketing.</p>
+          <hr class="rule">
+          <div class="meta">Business relevance</div>
+          <p>Transparency is a feature customers pay for and regulators increasingly require; it turns the artisan's story into a commercial advantage.</p>
+        </article></div><div class="grid c2 avoid"><article class="card">
+          <div class="meta accent">03</div>
+          <h3>Storefronts with the maker's name</h3>
+          <p>We run commerce end to end — storefronts on custom domains, marketplace and social channels, payments, fulfilment — with the maker credited on every product page.</p>
+          <hr class="rule">
+          <div class="meta">Business relevance</div>
+          <p>Revenue grows only when artisans sell directly, so the company's growth metric and its social impact are the same number.</p>
+        </article><article class="card">
+          <div class="meta accent">04</div>
+          <h3>Fair payout rails</h3>
+          <p>Published commission, transparent payout terms and settlement in the artisan's currency are platform features, not charity programmes.</p>
+          <hr class="rule">
+          <div class="meta">Business relevance</div>
+          <p>Artisans stay because the economics are honest — retention is the business case for fairness.</p>
+        </article></div>
+  </section>
+  <section class="sec tone-dark">
+    <div class="sec-head">
+      <span class="eyebrow"><i class="dot"></i>Approval by the board</span>
+      <span class="pill">(d) Approved by the board</span>
+    </div>
+    <h2>Adopted by our highest governing body.</h2>
+    <p class="lede">The purpose statement above was adopted by resolution of the Board of Directors of Kind Health Tech SIA — the company's highest governing body — and binds company strategy to the impacts described on this page.</p>
+    <dl class="gov">
+      <div class="gov-row">
+            <dt>Approving body</dt>
+            <dd>Board of Directors — Kind Health Tech SIA (Latvia)</dd>
+          </div><div class="gov-row">
+            <dt>Resolution date</dt>
+            <dd>8 September 2025</dd>
+          </div><div class="gov-row">
+            <dt>Review cadence</dt>
+            <dd>Reviewed annually by the Board, alongside company strategy</dd>
+          </div><div class="gov-row">
+            <dt>Integration</dt>
+            <dd>Embedded in company objectives, product roadmap and commercial terms</dd>
+          </div>
+    </dl>
+  </section>
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow"><i class="dot"></i>Public record</span>
+      <span class="pill">(c) Publicly available</span>
+    </div>
+    <h2>This page is the public record.</h2>
+    <p class="lede">Every sub-criterion of 1.1.1, mapped to where it is satisfied.</p>
+    
+  <table class="crit">
+    <thead><tr><th>Ref</th><th>Requirement</th><th>Where satisfied</th></tr></thead>
+    <tbody>
+      <tr>
+            <td class="ref">1.1.1 (a)</td>
+            <td>Sets out the specific, positive and meaningful impact the company intends to make on society and the environment</td>
+            <td class="where">The statement · Impact commitments</td>
+          </tr><tr>
+            <td class="ref">1.1.1 (b)</td>
+            <td>Has business relevance and is integrated into the company's strategy</td>
+            <td class="where">Purpose in the business model</td>
+          </tr><tr>
+            <td class="ref">1.1.1 (c)</td>
+            <td>Is publicly available on the company's webpage</td>
+            <td class="where">This page — permalink below</td>
+          </tr><tr>
+            <td class="ref">1.1.1 (d)</td>
+            <td>Is approved by the company's highest governing body</td>
+            <td class="where">Approval by the board</td>
+          </tr>
+    </tbody>
+  </table>
+    <p class="note">This statement is permanently available at the permalink below — no login, no paywall — and is reachable from the About menu, the site footer and the sitemap.</p>
+    <code class="url">https://www.kindhealth.com/purpose</code>
+  </section></main>
+</div>
+</body>
+</html>

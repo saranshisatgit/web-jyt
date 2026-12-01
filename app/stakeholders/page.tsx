@@ -11,6 +11,7 @@ import {
   SectionHead,
   SectionLede,
   CriteriaMapCard,
+  PdfLink,
   RefChip,
   ON_DARK_MUTE,
 } from '@/components/criteria-blocks'
@@ -83,7 +84,7 @@ function StakeholdersHero() {
             <div className="flex flex-wrap" style={{ gap: 8, marginTop: 28 }}>
               {hero.pills.map((pill) => (
                 <span key={pill} className="kt-pill">
-                  <CheckMini style={{ width: 12, height: 12, color: 'var(--accent-deep)' }} />
+                  <CheckMini style={{ width: 12, height: 12, color: 'var(--pill-check, var(--accent-deep))' }} />
                   {pill}
                 </span>
               ))}
@@ -124,12 +125,13 @@ function StakeholdersHero() {
 function StakeholderMap() {
   const { map } = stakeholders
   return (
-    <section className="kt-section">
+    <section id="2-1-1" className="kt-section">
       <div className="container">
         <SectionHead
           eyebrow={map.eyebrow}
           criteriaPill={map.criteriaPill}
           title={map.title}
+          action={<PdfLink href="/psg/psg-2.1.1.pdf">Part 1 (PDF)</PdfLink>}
         />
         <SectionLede text={map.lead} />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" style={{ marginTop: 48 }}>
@@ -176,13 +178,14 @@ function StakeholderMap() {
 function EngagedDecisions() {
   const { decisions } = stakeholders
   return (
-    <section className="kt-section" style={{ background: 'var(--ink-dark-bg)', padding: '96px 0' }}>
+    <section id="2-1-2" className="kt-section" style={{ background: 'var(--ink-dark-bg)', padding: '96px 0' }}>
       <div className="container">
         <SectionHead
           eyebrow={decisions.eyebrow}
           criteriaPill={decisions.criteriaPill}
           title={decisions.title}
           onDark
+          action={<PdfLink href="/psg/psg-2.1.2.pdf">Part 2 (PDF)</PdfLink>}
         />
         <SectionLede text={decisions.lead} onDark />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6" style={{ marginTop: 48 }}>
@@ -218,12 +221,13 @@ function EngagedDecisions() {
 function EngagementMechanisms() {
   const { mechanisms } = stakeholders
   return (
-    <section className="kt-section">
+    <section id="2-1-3" className="kt-section">
       <div className="container">
         <SectionHead
           eyebrow={mechanisms.eyebrow}
           criteriaPill={mechanisms.criteriaPill}
           title={mechanisms.title}
+          action={<PdfLink href="/psg/psg-2.1.3.pdf">Part 3 (PDF)</PdfLink>}
         />
         <SectionLede text={mechanisms.lead} />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" style={{ marginTop: 48 }}>
@@ -278,6 +282,9 @@ function CriteriaRecord({ email }: { email: string }) {
             </Link>
             <Link href="/stakeholders/grievance" style={{ color: 'var(--accent-deep)' }}>
               Raise a grievance →
+            </Link>
+            <Link href="/stakeholders/grievance/accountability" style={{ color: 'var(--accent-deep)' }}>
+              Grievance tracking →
             </Link>
             <Link href="/company" style={{ color: 'var(--accent-deep)' }}>
               Company &amp; registration →

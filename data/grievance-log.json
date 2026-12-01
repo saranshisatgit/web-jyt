@@ -1,0 +1,108 @@
+{
+  "_note": "Content for /stakeholders/grievance/accountability — the public record of grievance tracking and accountability, published in fulfilment of B Corp Certification requirements (Purpose & Stakeholder Governance 3.2 — Criteria 3.2.1, 3.2.2, 3.2.3). Route (b) of 3.2.3 applies: no grievances have been filed since the procedure went live, so this record demonstrates the tracking procedure itself. Officers confirmed by the company: Saransh Sharma (Grievance Officer, Director — decisions and resolution) and Anurag Garg (Responsible Officer — ledger, deadlines, summaries). The ticket model described here is specified for the backend in docs/psg-3.2-ticketing.md; until it ships, the forms API + officer ledger are the system of record. First annual summary: January 2027, covering procedure live → 31 December 2026.",
+  "hero": {
+    "eyebrow": "Grievance tracking & accountability",
+    "title": "Every grievance, tracked to closure.",
+    "subtitle": "The public record of how Kind Health Tech SIA tracks grievances and assigns accountability for resolving them, under B Corp PSG 3.2 — the tracking system behind the procedure, the officers responsible for it, and the annual summaries that keep both honest.",
+    "pills": ["3.2.1 · Tracked & summarised annually", "3.2.2 · Officers with defined duties", "3.2.3 · Effectiveness, demonstrated"],
+    "side": [
+      { "label": "Grievances filed to date", "value": "0" },
+      { "label": "Responsible officers", "value": "2", "animatedValue": { "start": 0, "end": 2 } },
+      { "label": "Ledger reviews", "value": "Quarterly" },
+      { "label": "Criteria 3.2 satisfied", "value": "3 / 3" }
+    ]
+  },
+  "tracking": {
+    "criteriaTag": "Criteria 3.2.1",
+    "eyebrow": "The tracking system",
+    "criteriaPill": "3.2.1 · Tracked & summarised",
+    "title": "Every grievance becomes a ticket the day it lands.",
+    "lead": "The procedure promises deadlines; the ledger is how we keep them. From the moment a submission arrives, it carries a reference number, a status, a subject and an owner — until the day it is closed.",
+    "flow": [
+      { "n": "01", "title": "Intake", "body": "Every channel — the six persona forms, mail, post — lands in one intake. The platform forms API stores the submission and issues the reference number the complainant keeps." },
+      { "n": "02", "title": "Ticket", "body": "A ticket is opened in the grievance ledger against that reference: stakeholder group, subject, date received, officer assigned." },
+      { "n": "03", "title": "Status", "body": "Every ticket carries its status and dates — received, acknowledged, accepted or declined, in resolution, closed — against the deadlines published in the procedure." },
+      { "n": "04", "title": "Review", "body": "The ledger is reconciled against intake quarterly by the Board, and annually as part of the purpose review." }
+    ],
+    "statusesLabel": "Ticket statuses",
+    "statuses": ["Received", "Acknowledged", "Accepted", "Declined", "In resolution", "Closed"],
+    "subjectsLabel": "Subjects tracked",
+    "subjects": [
+      "Payment or payout",
+      "Working conditions or safety",
+      "Retaliation",
+      "Product or claim accuracy",
+      "Environmental practice",
+      "Governance or reporting",
+      "Community impact",
+      "Other"
+    ],
+    "summary": {
+      "title": "Annual summaries",
+      "lead": "Whether the count is zero or not, a summary of every grievance — its status and its subject — is prepared by the officers and published on this page every year.",
+      "schedule": [
+        { "period": "Procedure live → 31 December 2026", "publication": "January 2027" },
+        { "period": "Calendar 2027", "publication": "January 2028" },
+        { "period": "Each year thereafter", "publication": "January of the following year" }
+      ],
+      "note": "Where a grievance has been resolved, the summary records it anonymised: subject, dates and outcome — the evidence criterion 3.2.3 asks for."
+    }
+  },
+  "officers": {
+    "criteriaTag": "Criteria 3.2.2",
+    "eyebrow": "Accountability",
+    "criteriaPill": "3.2.2 · Officers with defined duties",
+    "title": "Two officers, written duties, no self-adjudication.",
+    "lead": "Responsibility for grievances is assigned by name, with the duties written down — one officer decides and resolves, one officer tracks and reports.",
+    "people": [
+      {
+        "ref": "01",
+        "name": "Saransh Sharma",
+        "role": "Grievance Officer · Director (Founder & CEO)",
+        "duties": [
+          "Decides whether a grievance is accepted or declined — in writing, within 10 business days",
+          "Facilitates the resolution: remediation, mediation or policy change",
+          "Escalates conflicts of interest, appeals and purpose-touching matters to the Board",
+          "Never adjudicates a grievance about himself — those go straight to the Board"
+        ]
+      },
+      {
+        "ref": "02",
+        "name": "Anurag Garg",
+        "role": "Responsible Officer · Grievance tracking & reporting",
+        "duties": [
+          "Opens a ledger ticket for every submission, against its reference number",
+          "Monitors the published deadlines for every open ticket and chases the officer",
+          "Maintains the ledger as the system of record for status and subject",
+          "Prepares the quarterly Board review pack and the annual summary published on this page"
+        ]
+      }
+    ],
+    "firewall": "A grievance about either officer — or the founder — is assigned directly to the Board. Neither officer reviews a matter in which they are named."
+  },
+  "effectiveness": {
+    "criteriaTag": "Criteria 3.2.3",
+    "eyebrow": "Effectiveness",
+    "criteriaPill": "3.2.3 · Demonstrated",
+    "title": "None filed to date. The machinery is still live.",
+    "lead": "Criterion 3.2.3 asks for evidence that a grievance has been resolved and closed — or, where none have been filed, demonstration that the right procedure, including tracking, is in place. To date, none have been filed.",
+    "statement": {
+      "title": "Status to date",
+      "body": "No grievances have been filed since the procedure went live. This page, together with the published procedure, is the demonstration required: intake that issues a reference, a ledger that tracks status and subject against each reference, two named officers accountable for both, quarterly Board review, and a summary published annually whether the count is zero or not."
+    },
+    "whenFiled": {
+      "title": "The day one is filed",
+      "items": [
+        "A ticket opens the same day, against the reference the complainant received",
+        "It moves through the published statuses and deadlines — acknowledged in 5, decision in 10, resolution target 30",
+        "On closure the outcome is recorded in the ledger, and the next annual summary publishes it anonymised"
+      ]
+    }
+  },
+  "criteriaMap": [
+    { "ref": "3.2.1", "requirement": "The company monitors and tracks grievances and prepares annual summaries of the status and subject of any grievances", "where": "The tracking system · Annual summaries" },
+    { "ref": "3.2.2", "requirement": "The company has an employee with well-defined responsibilities for managing grievances", "where": "Officers with defined duties" },
+    { "ref": "3.2.3", "requirement": "The company demonstrates the effectiveness of the grievance procedure — evidence of a resolved and closed grievance, or demonstration of the appropriate procedure (inclusive of tracking) where no grievances have been filed", "where": "Effectiveness, demonstrated" }
+  ],
+  "footnote": "Published in fulfilment of B Corp Certification requirements — Purpose & Stakeholder Governance 3.2 (Criteria 3.2.1–3.2.3). Kind Health Tech is a candidate for certification, not yet a Certified B Corporation."
+}

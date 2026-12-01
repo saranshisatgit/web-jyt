@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSG 3.1 — Raise it safely. We will answer. · Kind Health Tech SIA</title>
+<meta name="description" content="The public grievance procedure of Kind Health Tech SIA under B Corp PSG 3.1 — how any stakeholder can raise a grievance, exactly what happens next, and the protections that make raising one safe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: "PS Times";
+    src: url("../fonts/PSTimesTrial-Regular.otf") format("opentype");
+    font-weight: 400; font-style: normal;
+  }
+  @page { size: A4; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Rethink Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 9.6pt; line-height: 1.55; color: #101216; background: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  @media screen {
+    body { background: #8a8f96; padding: 24px 12px; }
+    .sheet { max-width: 210mm; margin: 0 auto; background: #fff; padding: 20mm 18mm 18mm; box-shadow: 0 6px 30px rgba(0,0,0,.25); }
+  }
+  @media print { .sheet { padding: 0; } }
+
+  h1, h2, h3 { font-family: "PS Times", "Times New Roman", Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
+  .meta {
+    font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 6.8pt;
+    letter-spacing: .12em; text-transform: uppercase; color: #6a6e76;
+  }
+  .meta.accent { color: #425594; }
+
+  /* ---------- cover ---------- */
+  .cover { border-bottom: .35mm solid #101216; padding-bottom: 7mm; margin-bottom: 9mm; }
+  .cover-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm; margin-bottom: 12mm; }
+  .mark { font-family: "PS Times", serif; font-size: 13pt; line-height: 1.1; }
+  .mark span { display: block; font-family: "JetBrains Mono", monospace; font-size: 6.4pt; letter-spacing: .16em; text-transform: uppercase; color: #6a6e76; margin-top: 1.5mm; }
+  .stamp {
+    max-width: 62mm; text-align: right; font-family: "JetBrains Mono", monospace;
+    font-size: 6.2pt; line-height: 1.5; letter-spacing: .1em; text-transform: uppercase; color: #6a6e76;
+  }
+  .kicker { font-family: "JetBrains Mono", monospace; font-size: 7pt; letter-spacing: .16em; text-transform: uppercase; color: #425594; }
+  .cover h1 { font-size: 29pt; line-height: 1.04; letter-spacing: -0.03em; margin: 4mm 0 4mm; text-wrap: balance; }
+  .cover .sub { font-size: 10.5pt; line-height: 1.55; color: #3f434b; max-width: 150mm; }
+  .chips { display: flex; flex-wrap: wrap; gap: 2mm; margin-top: 5mm; }
+  .pill {
+    display: inline-block; border: .3mm solid #b5c0d7; border-radius: 999px;
+    padding: .9mm 2.6mm; font-family: "JetBrains Mono", monospace; font-size: 6.4pt;
+    letter-spacing: .07em; text-transform: uppercase; color: #425594; white-space: nowrap;
+  }
+  .pill.solid { background: #425594; border-color: #425594; color: #fff; }
+  .pill.soft { border-color: #d3d7de; color: #3f434b; }
+  .pill.ref { padding: .7mm 2.2mm; }
+
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 8mm; }
+  .fact { border-top: .35mm solid #101216; padding-top: 2.5mm; }
+  .fact .k { font-family: "JetBrains Mono", monospace; font-size: 6.2pt; letter-spacing: .12em; text-transform: uppercase; color: #6a6e76; }
+  .fact .v { font-family: "PS Times", serif; font-size: 14pt; line-height: 1.1; margin-top: 1mm; }
+
+  /* ---------- sections ---------- */
+  .sec { margin-bottom: 9mm; break-inside: auto; }
+  /* Keep the eyebrow + criteria pill welded to the heading, and the heading
+     to its lede — otherwise a section starts as a lone label at a page foot. */
+  .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 6mm; margin-bottom: 4mm; break-after: avoid; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 2.2mm;
+    font-family: "JetBrains Mono", monospace; font-size: 6.8pt;
+    letter-spacing: .14em; text-transform: uppercase; color: #3f434b;
+  }
+  .dot { width: 1.9mm; height: 1.9mm; border-radius: 50%; background: #4670bc; display: inline-block; flex: none; }
+  .sec h2 { font-size: 18pt; line-height: 1.1; margin-bottom: 3mm; text-wrap: balance; break-after: avoid; }
+  .lede { font-size: 10.4pt; line-height: 1.6; color: #3f434b; max-width: 152mm; margin-bottom: 5mm; break-after: avoid; break-inside: avoid; }
+
+  .grid { display: grid; gap: 4mm; align-items: start; }
+  .c2 { grid-template-columns: 1fr 1fr; }
+  .c3 { grid-template-columns: repeat(3, 1fr); }
+  .card {
+    border: .3mm solid #e5e8ec; border-radius: 2.5mm; padding: 4.5mm 5mm;
+    break-inside: avoid; background: #fff;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 3mm; margin-bottom: 2mm; }
+  .card h3 { font-size: 12.5pt; line-height: 1.2; margin: 2mm 0 2mm; }
+  .card p { font-size: 8.7pt; line-height: 1.5; color: #3f434b; }
+  .card p.body { font-size: 9.4pt; color: #101216; margin: 2mm 0 3mm; }
+  .rule { border: 0; border-top: .3mm solid #e5e8ec; margin: 3.5mm 0 2.5mm; }
+  .dash { list-style: none; }
+  .dash li { position: relative; padding-left: 4mm; font-size: 8.5pt; line-height: 1.45; color: #3f434b; margin-bottom: 1.1mm; }
+  .dash li::before { content: "–"; position: absolute; left: 0; color: #6a6e76; }
+
+  .quote {
+    font-family: "PS Times", serif; font-size: 13pt; line-height: 1.42; letter-spacing: -0.01em;
+    border-left: .8mm solid #4670bc; padding-left: 6mm; margin: 1mm 0 4mm; break-inside: avoid;
+  }
+  .attr { font-family: "JetBrains Mono", monospace; font-size: 6.8pt; letter-spacing: .1em; text-transform: uppercase; color: #6a6e76; }
+
+  /* ---------- dark panel ---------- */
+  .sec.tone-dark {
+    background: #1e2540; color: #f5f6f8; border-radius: 3mm; padding: 7mm 7mm 3mm;
+    break-inside: avoid;
+  }
+  .sec.tone-dark .eyebrow { color: #b5c0d7; }
+  .sec.tone-dark .lede { color: #c6cde0; }
+  .sec.tone-dark h2 { color: #f5f6f8; }
+  .sec.tone-dark .pill { border-color: #34405f; color: #d9e1f5; }
+  .gov { display: grid; grid-template-columns: 1fr 1fr; gap: 0 7mm; }
+  .gov-row { border-top: .3mm solid #34405f; padding: 3mm 0; break-inside: avoid; }
+  .gov-row dt { font-family: "JetBrains Mono", monospace; font-size: 6.4pt; letter-spacing: .12em; text-transform: uppercase; color: #b5c0d7; margin-bottom: 1mm; }
+  .gov-row dd { font-family: "PS Times", serif; font-size: 11pt; line-height: 1.3; }
+
+  /* ---------- criteria table ---------- */
+  .crit { width: 100%; border-collapse: collapse; margin-top: 1mm; break-inside: avoid; }
+  .crit th {
+    text-align: left; font-family: "JetBrains Mono", monospace; font-size: 6.2pt;
+    letter-spacing: .12em; text-transform: uppercase; color: #6a6e76;
+    border-bottom: .35mm solid #101216; padding: 0 3mm 2mm 0; font-weight: 400;
+  }
+  .crit td { border-bottom: .3mm solid #e5e8ec; padding: 2.6mm 3mm 2.6mm 0; vertical-align: top; font-size: 8.6pt; line-height: 1.45; }
+  .crit td.ref { font-family: "JetBrains Mono", monospace; font-size: 7pt; color: #425594; white-space: nowrap; width: 22mm; }
+  .crit td.where { color: #6a6e76; width: 42mm; }
+  .crit tr.current td { background: #f5f6f8; }
+  .crit tr.current td.ref { font-weight: 500; }
+  .crit tr.current td.ref::after { content: " · this document"; font-size: 5.6pt; letter-spacing: .04em; color: #6a6e76; }
+  .note { font-size: 8.4pt; line-height: 1.5; color: #3f434b; margin-top: 4mm; max-width: 150mm; }
+  .url {
+    display: inline-block; margin-top: 3mm; padding: 2mm 4mm; border: .3mm solid #d3d7de;
+    border-radius: 2mm; font-family: "JetBrains Mono", monospace; font-size: 7pt; color: #101216;
+  }
+
+  /* ---------- parts nav ---------- */
+  .parts { margin-top: 8mm; border-top: .35mm solid #101216; padding-top: 3.5mm; break-inside: avoid; }
+  .parts p { margin-top: 2mm; font-size: 7.9pt; line-height: 1.9; color: #3f434b; }
+  .parts .part { white-space: nowrap; }
+  .parts .ref { font-family: "JetBrains Mono", monospace; font-size: 6.8pt; color: #425594; }
+  .parts .f { font-family: "JetBrains Mono", monospace; font-size: 6pt; color: #6a6e76; margin-left: 1.4mm; }
+  .parts .current .f { color: #101216; }
+  .parts .sep { color: #b5c0d7; padding: 0 2.2mm; }
+
+  .avoid { break-inside: avoid; }
+
+  /* ---------- grievance procedure ---------- */
+  .sec h3 { font-size: 13pt; line-height: 1.2; margin: 7mm 0 2mm; break-after: avoid; }
+  .sec h3:first-child { margin-top: 0; }
+  .steps { margin-top: 1mm; }
+  .step {
+    display: flex; gap: 4mm; align-items: flex-start;
+    padding: 3mm 0; border-top: .3mm solid #e5e8ec; break-inside: avoid;
+  }
+  .step .st-top { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; margin-bottom: 1mm; }
+  .step strong { font-family: "PS Times", serif; font-weight: 400; font-size: 11pt; }
+  .step .deadline {
+    font-family: "JetBrains Mono", monospace; font-size: 6.6pt; letter-spacing: .08em;
+    text-transform: uppercase; color: #425594; white-space: nowrap;
+  }
+  .step p { font-size: 8.6pt; line-height: 1.5; color: #3f434b; margin: 0; }
+  .crit.pers td.ref { width: 12mm; }
+  .crit.pers td.who { font-size: 7.8pt; color: #6a6e76; }
+  .crit.pers td.where { width: 66mm; word-break: break-all; }
+  .crit.pers .pname { font-family: "PS Times", serif; font-weight: 400; font-size: 10.5pt; }
+  .card h3.big { font-size: 15pt; }
+  .sec.tone-dark .note { color: #c6cde0; }
+  .sec .chips { margin-top: 4mm; align-items: center; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="cover">
+    <div class="cover-top">
+      <div class="mark">Kind Health Tech SIA<span>B Corp public record</span></div>
+      <div class="stamp">Candidate for certification<br>Not yet a Certified B Corporation</div>
+    </div>
+    <div class="kicker">Purpose &amp; Stakeholder Governance · Grievance procedure</div>
+    <h1>Raise it safely. We will answer.</h1>
+    <p class="sub">The public grievance procedure of Kind Health Tech SIA under B Corp PSG 3.1 — how any stakeholder can raise a grievance, exactly what happens next, and the protections that make raising one safe.</p>
+    <div class="chips"><span class="pill">3.1.1 · Form on this page</span><span class="pill">3.1.2 · Grounds, steps, deadlines</span><span class="pill">3.1.3 · Zero retaliation</span><span class="pill">3.1.4 · Answered, always</span></div>
+    <div class="facts">
+      <div class="fact"><div class="k">Business days to acknowledge</div><div class="v">5</div></div><div class="fact"><div class="k">Business days to accept / decline</div><div class="v">10</div></div><div class="fact"><div class="k">Business days to resolve (target)</div><div class="v">30</div></div><div class="fact"><div class="k">Criteria 3.1 satisfied</div><div class="v">4 / 4</div></div>
+    </div>
+  </header>
+
+  <main>
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow"><i class="dot"></i>How to raise one</span>
+      <span class="pill">3.1.1 · Easily accessible</span>
+    </div>
+    <h2>Six ways in — one per stakeholder group.</h2>
+    <p class="lede">Each stakeholder group has its own grievance form, pre-tagged so the matter lands on the right review track. Prefer mail or post? Those work too.</p>
+    <p class="note">The live form for every stakeholder group is on the site —
+      <code class="url">https://www.kindhealth.com/stakeholders/grievance</code> — one route per group, pre-tagged so the
+      matter lands on the right review track:</p>
+      <table class="crit pers">
+        <thead><tr><th>Ref</th><th>Raise as</th><th>Form</th></tr></thead>
+        <tbody><tr>
+  <td class="ref">a</td>
+  <td><strong class="pname">Workers</strong><br><span class="who">Anyone who works for Kind Health Tech — employee or contractor, in any location.</span></td>
+  <td class="where">/stakeholders/grievance/workers</td>
+</tr><tr>
+  <td class="ref">b</td>
+  <td><strong class="pname">Suppliers</strong><br><span class="who">Artisans, ateliers and material suppliers on the platform.</span></td>
+  <td class="where">/stakeholders/grievance/suppliers</td>
+</tr><tr>
+  <td class="ref">c</td>
+  <td><strong class="pname">Customers</strong><br><span class="who">Buyers and brands who purchase through the platform's storefronts.</span></td>
+  <td class="where">/stakeholders/grievance/customers</td>
+</tr><tr>
+  <td class="ref">d</td>
+  <td><strong class="pname">Investors</strong><br><span class="who">Current and prospective backers of the company.</span></td>
+  <td class="where">/stakeholders/grievance/investors</td>
+</tr><tr>
+  <td class="ref">e</td>
+  <td><strong class="pname">Community</strong><br><span class="who">Anyone in the places we operate — Bagru, Srinagar, Florence, Sydney, Riga, Dharamshala.</span></td>
+  <td class="where">/stakeholders/grievance/community</td>
+</tr><tr>
+  <td class="ref">f</td>
+  <td><strong class="pname">The environment</strong><br><span class="who">Anyone who witnesses an environmental breach in our operations or our partners'.</span></td>
+  <td class="where">/stakeholders/grievance/environment</td>
+</tr></tbody>
+      </table>
+      <div class="grid c3 avoid"><article class="card">
+            <div class="meta accent">Mail</div>
+            <p style="margin-top: 1.5mm">grievances@kindhealth.com</p>
+          </article><article class="card">
+            <div class="meta accent">Post</div>
+            <p style="margin-top: 1.5mm">Kind Health Tech SIA, Registered office, Riga, Latvia — mark it 'Grievance'</p>
+          </article><article class="card">
+            <div class="meta accent">Officer</div>
+            <p style="margin-top: 1.5mm">Saransh Sharma, Director (Founder &amp; CEO) — escalates to the Board where he has a conflict of interest</p>
+          </article></div>
+  </section>
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow"><i class="dot"></i>The procedure</span>
+      <span class="pill">3.1.2 · Grounds, steps, deadlines</span>
+    </div>
+    <h2>What we accept, and what happens next.</h2>
+    
+    <h3>Grounds for accepting a grievance</h3>
+      <p class="note">We accept a grievance when the matter meets these tests. You do not need proof to raise one — a clear account is enough to start.</p>
+      <ul class="dash"><li>It touches our purpose commitments or a stakeholder interest documented on this site</li><li>It concerns our conduct, the conduct of an atelier or partner acting for us, or claims made on our platform</li><li>It is something within our influence to review, remediate or change</li></ul>
+      <h3>Process steps and targeted deadlines</h3>
+      <div class="steps"><div class="step">
+  <span class="pill solid ref">01</span>
+  <div class="st">
+    <div class="st-top"><strong>Acknowledged</strong><span class="deadline">5 business days</span></div>
+    <p>Receipt is confirmed and a reference number is issued. Anonymous grievances are logged with the same reference discipline.</p>
+  </div>
+</div><div class="step">
+  <span class="pill solid ref">02</span>
+  <div class="st">
+    <div class="st-top"><strong>Assessed</strong><span class="deadline">10 business days</span></div>
+    <p>The grievance officer checks the matter against the grounds and accepts or declines it. A decline always comes with written reasons.</p>
+  </div>
+</div><div class="step">
+  <span class="pill solid ref">03</span>
+  <div class="st">
+    <div class="st-top"><strong>Resolved</strong><span class="deadline">30 business days (target)</span></div>
+    <p>The officer facilitates a resolution — remediation, mediation or a policy fix — with a status update at least every 10 business days while it stays open.</p>
+  </div>
+</div><div class="step">
+  <span class="pill solid ref">04</span>
+  <div class="st">
+    <div class="st-top"><strong>Closed &amp; confirmed</strong><span class="deadline">At resolution</span></div>
+    <p>You receive the outcome in writing, the reason for it, and confirmation that the grievance is closed.</p>
+  </div>
+</div><div class="step">
+  <span class="pill solid ref">05</span>
+  <div class="st">
+    <div class="st-top"><strong>Appeal</strong><span class="deadline">15 business days</span></div>
+    <p>If you disagree with the outcome, the Board reviews it at its next meeting. The officer never adjudicates a grievance about himself.</p>
+  </div>
+</div></div>
+      <h3>How a resolution is facilitated</h3>
+      <p class="note">Resolutions are chosen to fix the harm, not to close the ticket.</p>
+      <ul class="dash"><li>Direct remediation — corrections, repayments, contract or listing fixes</li><li>Mediation — between the complainant and the affected party, where both must agree the fix</li><li>Policy change — where the grievance points at a rule, the rule gets reviewed</li><li>Board escalation — conflicts of interest, appeals, and anything touching the purpose go to the Board</li></ul>
+      <p class="note">Every grievance is logged. The log is reviewed quarterly by the Board and annually as part of the purpose review.</p>
+  </section>
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow"><i class="dot"></i>Protection from retaliation</span>
+      <span class="pill">3.1.3 · Zero retaliation</span>
+    </div>
+    <h2>Raising a grievance must never cost you anything.</h2>
+    <p class="lede">These controls apply from the moment a grievance is raised — through the form, by mail, or by post.</p>
+    <div class="grid c2 avoid"><article class="card">
+          <h3>Zero tolerance</h3>
+          <p>Retaliation is itself a grievable offense and triggers an immediate Board-level review.</p>
+        </article><article class="card">
+          <h3>Anonymous by design</h3>
+          <p>The form works without a name or email; postal submissions need no return address.</p>
+        </article></div><div class="grid c2 avoid"><article class="card">
+          <h3>Need-to-know identity</h3>
+          <p>Where you identify yourself, only the grievance officer sees who you are.</p>
+        </article><article class="card">
+          <h3>No consequences</h3>
+          <p>No impact on payouts, orders, contracts, listing or standing for raising a grievance in good faith.</p>
+        </article></div><div class="grid c2 avoid"><article class="card">
+          <h3>Officer with a firewall</h3>
+          <p>Grievances about the officer — or the founder — go straight to the Board.</p>
+        </article></div>
+  </section>
+  <section class="sec tone-dark">
+    <div class="sec-head">
+      <span class="eyebrow"><i class="dot"></i>Our response commitment</span>
+      <span class="pill">3.1.4 · Answered, always</span>
+    </div>
+    <h2>Every grievance gets an answer.</h2>
+    
+    <div class="grid c2 avoid">
+        <article class="card">
+          <h3>If accepted — communicated at every step</h3>
+          <ul class="dash"><li>Acknowledgment with your reference number</li><li>The acceptance decision, in writing</li><li>A status update at least every 10 business days while the grievance is open</li><li>The outcome and the reason for it, with confirmation the grievance is closed</li></ul>
+        </article>
+        <article class="card">
+          <h3>If not accepted — explained, in writing</h3>
+          <p>If we do not accept the issue as a grievance, you receive the reasons in writing within the same 10-business-day deadline — together with the route to have the Board look again.</p>
+        </article>
+      </div>
+  </section>
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow"><i class="dot"></i>Criteria record</span>
+      
+    </div>
+    <h2>Every criterion of 3.1, mapped.</h2>
+    <p class="lede">All four criteria are satisfied within this document; the live form — the heart of 3.1.1 — is on the site at the permalink below.</p>
+    
+  <table class="crit">
+    <thead><tr><th>Ref</th><th>Requirement</th><th>Where satisfied</th></tr></thead>
+    <tbody>
+      <tr>
+            <td class="ref">3.1.1</td>
+            <td>The company publishes a grievance form on its webpage or has another easily accessible way for stakeholders to raise a grievance</td>
+            <td class="where">Persona forms (a)–(f), below</td>
+          </tr><tr>
+            <td class="ref">3.1.2</td>
+            <td>The grievance procedure explains grounds for accepting a grievance, process steps and targeted deadlines, and how a resolution is facilitated</td>
+            <td class="where">The procedure</td>
+          </tr><tr>
+            <td class="ref">3.1.3</td>
+            <td>The company describes the processes and controls protecting stakeholders who raise grievances from any form of retaliation</td>
+            <td class="where">Protection from retaliation</td>
+          </tr><tr>
+            <td class="ref">3.1.4</td>
+            <td>The company responds to grievances by communicating each step and outcome to the complainant, or explains why it was not accepted</td>
+            <td class="where">Our response commitment</td>
+          </tr>
+    </tbody>
+  </table>
+  </section>
+  <div class="parts">
+    <div class="meta">The B Corp public record</div>
+    <p>
+      <span class="part"><span class="ref">1.1.1</span> Purpose statement <span class="f">/psg/purpose-1.1.1.pdf</span></span><span class="sep">·</span><span class="part"><span class="ref">2.1.1</span> Mapped &amp; prioritized <span class="f">/psg/psg-2.1.1.pdf</span></span><span class="sep">·</span><span class="part"><span class="ref">2.1.2</span> Engaged in decisions <span class="f">/psg/psg-2.1.2.pdf</span></span><span class="sep">·</span><span class="part"><span class="ref">2.1.3</span> Mechanisms for every group <span class="f">/psg/psg-2.1.3.pdf</span></span><span class="sep">·</span><span class="part current"><span class="ref">3.1</span> Grievance procedure <span class="f">this document</span></span><span class="sep">·</span><span class="part"><span class="ref">3.2</span> Grievance tracking <span class="f">/psg/psg-3.2.pdf</span></span>
+    </p>
+  </div></main>
+</div>
+</body>
+</html>
