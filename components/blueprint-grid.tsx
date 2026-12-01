@@ -20,7 +20,7 @@ export function BlueprintGrid() {
 
   // The vessa-style home (now the site's front page) and /vessa paint their
   // own clean canvas — no graph-paper rails.
-  if (pathname === '/' || pathname?.startsWith('/vessa')) return null
+  if (pathname === '/') return null
   // A signing link reads as a paper document; rails would cross the text.
   if (pathname?.startsWith('/agreement')) return null
   // The Melbourne stand posters are print sheets; rails would print across them.
