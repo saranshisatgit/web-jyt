@@ -708,7 +708,7 @@ html[data-theme="dark"] { background-color: #0a0a0a; }
 .vh .plate .eyebrow { color: rgba(255, 255, 255, 0.72); }
 .vh .plate h2 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.02; margin: 0 0 18px; text-wrap: balance; }
 .vh .plate p { color: color-mix(in oklab, #fff 70%, transparent); margin: 0 auto 28px; max-width: 42ch; font-size: 17px; }
-.vh .plate .hero-cta { margin-top: 4px; }
+.vh .plate .hero-cta { margin-top: 4px; justify-content: center; }
 /* the plate is black, so the primary CTA inverts to a white pill */
 .vh .plate [class*="bg-ui-button-inverted"] {
   background-image: none;
@@ -812,3 +812,144 @@ html[data-theme="dark"] { background-color: #0a0a0a; }
 :root[data-theme="dark"] .vh button[class*="bg-ui-button-inverted"] { color: #0a0a0a !important; }
 /* dark: the conic glow behind the product screens read as a white blob */
 :root[data-theme="dark"] .vh .how-glow { opacity: 0.12; }
+
+/* ---------------------------------------------------------------------------
+   handoff thread art (components/thread-art.tsx) and the night band.
+   Pieces traced with scripts/trace-art.sh → public/booklet/handoff/.
+   --ta-* are declared on the art itself so they pick up the band's tokens. */
+.vh .ta, .vh .ta-drop, .vh .ta-row {
+  --ta-hand: var(--vh-ink); --ta-thread: var(--vh-ink); --ta-bead: #c8372d; }
+:root[data-theme="dark"] .vh :is(.ta, .ta-drop, .ta-row) { --ta-bead: #ff6a4d; }
+
+/* the print: hand from above, open palm below, one thread, one bead */
+.vh .ta { position: relative; width: 100%; }
+.vh .ta-hand { position: absolute; opacity: 0;
+  transition: opacity 1.2s ease, transform 2.2s cubic-bezier(.16, .84, .24, 1); }
+.vh .ta-hand--top { z-index: 2; transform: translateY(-56px) rotate(-2deg); }
+.vh .ta-hand--bottom { z-index: 0; transform: translateY(56px) rotate(2deg); transition-delay: .25s; }
+.vh .ta.is-seen .ta-hand { opacity: 1; transform: none; }
+.vh .ta-ink { position: absolute; inset: 0; background: var(--ta-hand);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+/* once landed, the hands breathe towards each other, out of step */
+.vh .ta.is-seen .ta-hand--top .ta-ink { animation: ta-hover 9s ease-in-out 2.4s infinite; }
+.vh .ta.is-seen .ta-hand--bottom .ta-ink { animation: ta-hover-up 11s ease-in-out 2.8s infinite; }
+@keyframes ta-hover { 0%, 100% { transform: none; } 50% { transform: translateY(7px) rotate(-.8deg); } }
+@keyframes ta-hover-up { 0%, 100% { transform: none; } 50% { transform: translateY(-6px) rotate(.6deg); } }
+/* the thread drops from the top edge into the palm */
+.vh .ta-thread { position: absolute; z-index: 1; width: 2px; translate: -50% 0; background: var(--ta-thread);
+  transform-origin: top; transform: scaleY(0); transition: transform 2.6s cubic-bezier(.45, 0, .2, 1) .9s; }
+.vh .ta.is-seen .ta-thread { transform: scaleY(1); }
+/* the bead rides it down, rests in the palm, fades, and comes round again */
+.vh .ta-bead { position: absolute; z-index: 1; width: 10%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--ta-bead); translate: -50% -50%; top: var(--b0); opacity: 0; }
+.vh .ta.is-seen .ta-bead { animation: ta-bead 8s cubic-bezier(.55, 0, .25, 1) 3.2s infinite; }
+@keyframes ta-bead {
+  0% { top: var(--b0); opacity: 0; transform: scale(.4); }
+  12% { top: var(--b0); opacity: 1; transform: none; }
+  62% { top: var(--b1); transform: scale(1.06, .94); }
+  68%, 84% { top: var(--b1); opacity: 1; transform: none; }
+  100% { top: var(--b1); opacity: 0; transform: scale(.4); }
+}
+.vh .ta--receive .ta-bead { width: 12%; }
+
+/* connector: a thread let down into a section, a bead sliding down it */
+.vh .ta-drop { position: absolute; top: 0; left: 50%; width: 16px; height: clamp(3rem, 7vw, 5.5rem); translate: -50% 0; }
+.vh .ta-drop-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 1.5px; translate: -50% 0;
+  background: var(--ta-thread); transform-origin: top; transform: scaleY(0); transition: transform 1.6s cubic-bezier(.45, 0, .2, 1); }
+.vh .ta-drop.is-seen .ta-drop-line { transform: scaleY(1); }
+.vh .ta-drop-bead { position: absolute; left: 50%; top: 0; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--ta-bead); translate: -50% -50%; opacity: 0; }
+.vh .ta-drop.is-seen .ta-drop-bead { animation: ta-drop 6s cubic-bezier(.55, 0, .25, 1) 1.4s infinite; }
+@keyframes ta-drop { 0% { top: 0; opacity: 0; } 10% { opacity: 1; } 70%, 88% { top: 100%; opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+/* a thread strung across a row: draws left to right, a bead pops at each item
+   as the thread reaches it, with a short stitch down to the item */
+.vh .ta-row { position: relative; }
+.vh .ta-row-thread { position: relative; height: 34px; }
+.vh .ta-row-line { position: absolute; left: 0; right: 0; top: 10px; height: 1.5px; background: var(--ta-thread); opacity: .55;
+  transform-origin: left; transform: scaleX(0); transition: transform 2.4s cubic-bezier(.45, 0, .2, 1) .2s; }
+.vh .ta-row.is-seen .ta-row-line { transform: scaleX(1); }
+.vh .ta-row-bead { position: absolute; top: 11px; width: 11px; height: 11px; border-radius: 50%; background: var(--ta-bead);
+  translate: -50% -50%; transform: scale(0); transition: transform .6s cubic-bezier(.3, 1.6, .5, 1) calc(.4s + var(--i) * .55s); }
+.vh .ta-row-bead::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1.5px; height: 18px; translate: -50% 0;
+  background: var(--ta-bead); opacity: .7; }
+.vh .ta-row.is-seen .ta-row-bead { transform: none;
+  animation: ta-pulse 5s ease-in-out calc(2.6s + var(--i) * .8s) infinite; }
+@keyframes ta-pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ta-bead) 0%, transparent); }
+  50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--ta-bead) 22%, transparent); } }
+
+/* the night band: dark in light mode, a warm lifted black in dark mode.
+   Re-declares the home tokens, so everything inside just reads them. */
+.vh .features.is-night {
+  --vh-ink: #f3eeec; --vh-ink-soft: #c4bcba; --vh-ink-mute: #8d8583;
+  --vh-paper: #0d0b0b; --vh-paper-2: #181414; --vh-surface: #141111; --vh-surface-bright: #151212;
+  --vh-hairline: #2e2828; --vh-accent: #f3eeec; --vh-accent-deep: #f3eeec;
+  --vh-line: var(--vh-hairline); --vh-card: var(--vh-surface-bright);
+  color: var(--vh-ink);
+  background: radial-gradient(60rem 28rem at 78% 0%, #e0483c14, transparent 70%), var(--vh-paper);
+  /* full-bleed ground without leaving the .wrap column */
+  box-shadow: 0 0 0 100vmax var(--vh-paper); clip-path: inset(0 -100vmax); }
+:root[data-theme="dark"] .vh .features.is-night {
+  --vh-paper: #151010; --vh-paper-2: #1d1717; --vh-surface-bright: #1b1515; --vh-hairline: #342b2a; }
+.vh .is-night :is(.ta, .ta-drop, .ta-row) { --ta-hand: #e0483c; --ta-thread: var(--vh-ink); --ta-bead: #e0483c; }
+/* card drawings: the line art is a mask, filled with a thread colour per card
+   (red, saffron, teal, indigo, as in the problem slides) on a faint tint of it */
+.vh .features { --fc-0: #e0483c; --fc-1: #f2b84b; --fc-2: #5cc8c2; --fc-3: #8f9cff; }
+.vh .feature-card--0 { --fc: var(--fc-0); } .vh .feature-card--1 { --fc: var(--fc-1); }
+.vh .feature-card--2 { --fc: var(--fc-2); } .vh .feature-card--3 { --fc: var(--fc-3); }
+.vh .feature-ink { position: absolute; inset: 16px 16px 0; background: var(--fc, var(--vh-ink));
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: contain; mask-size: contain; -webkit-mask-position: center bottom; mask-position: center bottom; }
+.vh .is-night .feature-art {
+  background: radial-gradient(120% 90% at 50% 100%, color-mix(in srgb, var(--fc) 16%, transparent), transparent 70%), var(--vh-paper-2); }
+.vh .features-group-art { display: block; width: 168px; height: 96px; background: var(--fc-0); filter: none;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: contain; mask-size: contain; -webkit-mask-position: left bottom; mask-position: left bottom; }
+.vh .features-group:nth-child(2) .features-group-art { background: var(--fc-2); }
+.vh .is-night .features-group-head { border-bottom-color: #e0483c; }
+/* the theme file pins .eyebrow to near-black in light mode */
+:root .vh .is-night .eyebrow { color: var(--vh-ink); }
+
+/* centred head, then the print in the middle with two cards either side */
+.vh .features-head { text-align: center; }
+.vh .features-head .features-title, .vh .features-head .lead { margin-left: auto; margin-right: auto; }
+.vh .features.is-night .features-spotlight { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-areas: "c0 art c2" "c1 art c3"; gap: 20px clamp(28px, 3.5vw, 48px); align-items: stretch; }
+.vh .features-handoff { grid-area: art; align-self: center; justify-self: center; max-width: 440px; }
+.vh .features-handoff::before { content: ""; position: absolute; inset: -8% -12%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, #e0483c1f, transparent); }
+.vh .is-night .feature-card { position: relative; overflow: visible; }
+.vh .is-night .feature-art { border-radius: 16px 16px 0 0; }
+.vh .feature-card--0 { grid-area: c0; } .vh .feature-card--1 { grid-area: c1; }
+.vh .feature-card--2 { grid-area: c2; } .vh .feature-card--3 { grid-area: c3; }
+/* a short thread from each card towards the print, a bead in the card's colour */
+.vh .is-night .feature-card::after { content: ""; position: absolute; top: 84px; width: clamp(28px, 3.5vw, 48px); height: 1.5px;
+  background: linear-gradient(90deg, var(--vh-ink-mute), var(--vh-ink-mute)); opacity: .6; }
+.vh .is-night .feature-card::before { content: ""; position: absolute; top: 80px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--fc); z-index: 1; }
+.vh .feature-card--0::after, .vh .feature-card--1::after { left: 100%; }
+.vh .feature-card--2::after, .vh .feature-card--3::after { right: 100%; }
+.vh .feature-card--0::before, .vh .feature-card--1::before { left: calc(100% + clamp(28px, 3.5vw, 48px) - 4px); }
+.vh .feature-card--2::before, .vh .feature-card--3::before { right: calc(100% + clamp(28px, 3.5vw, 48px) - 4px); }
+
+/* capture: the open palm, catching the bead, above the waitlist form */
+.vh .capture-handoff { max-width: 240px; margin: 0 auto 18px; }
+
+@media (max-width: 1024px) {
+  .vh .ta-row-thread { display: none; }
+  /* tablet: print on its own row, cards 2 × 2 below, no side threads */
+  .vh .features.is-night .features-spotlight { grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "art art" "c0 c2" "c1 c3"; }
+  .vh .features-handoff { max-width: 340px; margin-bottom: 8px; }
+  .vh .is-night .feature-card::before, .vh .is-night .feature-card::after { display: none; }
+}
+@media (max-width: 760px) {
+  .vh .features.is-night .features-spotlight { grid-template-columns: 1fr; grid-template-areas: "art" "c0" "c1" "c2" "c3"; }
+  .vh .features-handoff { max-width: 260px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vh .ta-hand, .vh .ta-thread, .vh .ta-drop-line, .vh .ta-row-line, .vh .ta-row-bead { transition: none; opacity: 1; transform: none; }
+  .vh .ta-ink, .vh .ta-bead, .vh .ta-drop-bead, .vh .ta-row-bead { animation: none !important; }
+  .vh .ta-bead { opacity: 1; top: var(--b1); }
+  .vh .ta-drop-bead { opacity: 1; top: 100%; }
+}

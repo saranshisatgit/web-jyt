@@ -19,6 +19,7 @@ import { MobileNavDrawer, type NavTreeItem } from '@/components/mobile-nav-drawe
 import { ProblemPains } from '@/components/problem-pains'
 import { ProblemSlides } from '@/components/problem-slides'
 import { AteliersStrip } from '@/components/ateliers-strip'
+import { HandoffArt, ThreadDrop } from '@/components/thread-art'
 import homeBlocks from '@/data/home-blocks.json'
 
 /**
@@ -326,18 +327,26 @@ export function VessaHome() {
         <AteliersStrip label={FEATURES.ateliersLabel} />
 
         {/* features: the four headline features, then make (textiles) and sell (store) */}
-        <section className="section wrap hairline features" id="features">
-          <div className="sec-head">
+        {/* the night band: dark in both themes; the handoff print, a thread
+            dropping in from above, and a thread strung through the cards */}
+        <section className="section wrap features is-night" id="features">
+          <ThreadDrop />
+          <div className="sec-head features-head">
             <div className="eyebrow">{FEATURES.eyebrow}</div>
             <h2 className="h2 features-title">{FEATURES.title}</h2>
             <p className="lead">{FEATURES.lead}</p>
           </div>
+          {/* the handoff print in the centre, the four cards around it, each
+              tied to it by a short thread; the line art is a mask so it takes
+              a thread colour instead of grey */}
           <div className="features-spotlight">
-            {FEATURES.spotlight.map((f) => {
+            <HandoffArt className="features-handoff" />
+            {FEATURES.spotlight.map((f, i) => {
+              const mask = `url(/booklet/illustrations/${f.art}.svg)`
               return (
-                <article className="feature-card" key={f.key}>
+                <article className={`feature-card feature-card--${i}`} key={f.key}>
                   <div className="feature-art" aria-hidden>
-                    <img src={`/booklet/illustrations/${f.art}.svg`} alt="" loading="lazy" />
+                    <span className="feature-ink" style={{ WebkitMaskImage: mask, maskImage: mask }} />
                   </div>
                   <div className="feature-body">
                     <h3>{f.title}</h3>
@@ -351,7 +360,14 @@ export function VessaHome() {
             {FEATURES.groups.map((g) => (
               <div className="features-group" key={g.label}>
                 <div className="features-group-head">
-                  <img className="features-group-art" src={`/booklet/illustrations/${g.art}.svg`} alt="" loading="lazy" />
+                  <span
+                    className="features-group-art"
+                    aria-hidden
+                    style={{
+                      WebkitMaskImage: `url(/booklet/illustrations/${g.art}.svg)`,
+                      maskImage: `url(/booklet/illustrations/${g.art}.svg)`,
+                    }}
+                  />
                   <div className="features-group-label">{g.label}</div>
                 </div>
                 <ul>
@@ -510,7 +526,7 @@ export function VessaHome() {
         {/* capture */}
         <section className="section capture wrap hairline" id="waitlist">
           <div className="center">
-            <img className="capture-art" src="/booklet/illustrations/unboxing.svg" alt="" aria-hidden loading="lazy" />
+            <HandoffArt variant="receive" className="capture-handoff" />
             <div className="eyebrow">{CAPTURE.eyebrow}</div>
             <h2 className="h2 center">{CAPTURE.title}</h2>
             <p className="lead" style={{ marginLeft: 'auto', marginRight: 'auto' }}>
