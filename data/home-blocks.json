@@ -117,18 +117,19 @@
     "pill": "Florence · Bagru · Sydney — live now",
     "title": "From sketch to shipment, one system.",
     "subtitleHtml": "Design with vetted artisans, track every stitch, and sell on your own storefront — custom clothing with <strong>verifiable provenance on the same rails</strong> brands like LeAtelier and Cici Label already trust.",
-    "ctaPrimary": { "label": "Join the waitlist", "href": "#waitlist" },
+    "ctaPrimary": { "label": "Let's Start", "href": "#waitlist" },
     "ctaSecondary": { "label": "See how it works", "href": "#how" },
     "note": "First 100 get a fitting — your email is never shared.",
     "proof": [
       { "value": "150+", "label": "artisans onboarded" },
       { "value": "3+", "label": "brands shipping" },
-      { "value": "EU · IN · AU", "label": "live now" }
+      { "value": "EU · IN · AU · US", "label": "and more, live now" }
     ]
   },
   "problem": {
     "eyebrow": "Sound familiar?",
-    "title": "Your store sells cloth.",
+    "title": "Your store sells",
+    "titleWords": ["cloth.", "artisan fabric.", "garments.", "shawls."],
     "titleTwist": "Your platform thinks it sells phone cases.",
     "pains": [
       {
@@ -425,7 +426,7 @@
           "Payments & payouts in your currency",
           "Digital Product Passport per SKU"
         ],
-        "cta": { "label": "Join the waitlist", "href": "#waitlist", "variant": "secondary" },
+        "cta": { "label": "Let's Start", "href": "#waitlist", "variant": "secondary" },
         "featured": false
       },
       {
@@ -448,7 +449,7 @@
   "capture": {
     "eyebrow": "Be early",
     "title": "First 100 get a fitting.",
-    "lead": "Join the waitlist and we'll pair you with an atelier and a piece — yours, made by name, made by hand.",
+    "lead": "Let's start — we'll pair you with an atelier and a piece — yours, made by name, made by hand.",
     "placeholder": "you@somewhere.com",
     "submitLabel": "Join →",
     "note": "One email per quarter — no marketing slop."

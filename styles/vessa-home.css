@@ -372,6 +372,12 @@ html[data-theme="dark"] { background-color: #0a0a0a; }
   font-size: clamp(2.6rem, 7vw, 5.6rem); }
 /* the twist line: same size, greyed, so the joke lands on the second beat */
 .vh .problem-twist { display: block; color: var(--vh-ink-mute); }
+/* "cloth." cycles in place: words stacked in one grid cell, sized to the longest */
+.vh .problem-words { display: inline-grid; vertical-align: top; white-space: nowrap; }
+.vh .problem-word { grid-area: 1 / 1; opacity: 0; transform: translateY(0.3em);
+  transition: opacity .5s ease, transform .5s ease; }
+.vh .problem-word.is-active { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .vh .problem-word { transition: none; } }
 .vh .problem-pains { list-style: none; margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0;
   border-top: 1px solid var(--vh-ink); }
 .vh .problem-pains li { position: relative; border-bottom: 1px dashed var(--vh-hairline); }
@@ -425,19 +431,161 @@ html[data-theme="dark"] { background-color: #0a0a0a; }
   .vh .ateliers-row { animation: none; flex-wrap: wrap; width: auto; }
   .vh .problem-tip { animation: none; }
 }
-.vh .problem-n { font-size: 13px; font-weight: 500; letter-spacing: 0; font-variant-numeric: tabular-nums;
-  color: var(--vh-ink-mute); min-width: 2rem; }
 .vh .problem-turn { margin-top: clamp(4rem, 9vw, 7rem); }
 .vh .problem-turn-line { margin: 0; max-width: 30ch; color: var(--vh-ink);
   font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.02em; line-height: 1.12;
   font-size: clamp(1.8rem, 4vw, 3.1rem); }
-.vh .problem-answers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0;
-  margin-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--vh-ink); }
-.vh .problem-answer { padding: clamp(1.25rem, 2vw, 1.75rem) clamp(1rem, 2vw, 1.5rem) 0 0; }
-.vh .problem-answer + .problem-answer { border-left: 1px dashed var(--vh-hairline); padding-left: clamp(1rem, 2vw, 1.5rem); }
-.vh .problem-answer h3 { margin: 14px 0 0; font-size: clamp(1.15rem, 1.6vw, 1.35rem); font-weight: 600;
-  letter-spacing: -0.02em; color: var(--vh-ink); }
-.vh .problem-answer p { margin: 8px 0 0; color: var(--vh-ink-soft); font-size: 15.5px; line-height: 1.55; }
+/* the way out, as full slides with hand-and-thread line art */
+.vh .ps { --ps-bg: var(--vh-surface); --ps-thread: #c8372d; --ps-hand: var(--vh-ink);
+  position: relative; overflow: hidden; margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--ps-bg);
+  /* arched top, softly rounded base */
+  border-radius: 50% 50% 28px 28px / clamp(36px, 6vw, 72px) clamp(36px, 6vw, 72px) 28px 28px; }
+.vh .ps-curve { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.vh .ps-curve path { fill: none; stroke: var(--ps-thread); stroke-width: 1.2; opacity: 0.16;
+  vector-effect: non-scaling-stroke; stroke-dasharray: 2 7; stroke-linecap: round; }
+.vh .ps-track { display: grid; touch-action: pan-y; user-select: none; }
+.vh .ps-slide { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem);
+  opacity: 0; visibility: hidden;
+  transition: opacity .6s ease, visibility 0s linear .7s; }
+.vh .ps-slide.is-active { opacity: 1; visibility: visible; transition: opacity .6s ease .1s, visibility 0s; }
+/* copy hands over in sequence, never on top of each other: the old text
+   leaves fast, the new text waits until it has gone */
+.vh .ps-copy { opacity: 0; transition: opacity .25s ease, transform .35s ease-in; }
+.vh .ps-slide.is-active .ps-copy { opacity: 1;
+  transition: opacity .55s ease .35s, transform .8s cubic-bezier(.2, .7, .2, 1) .3s; }
+.vh .ps-slide.is-before .ps-copy { transform: translateX(-12%); }
+.vh .ps-slide.is-after .ps-copy { transform: translateX(12%); }
+.vh .ps-slide.is-active .ps-copy { transform: none; }
+.vh .ps-copy h3 { margin: 0; max-width: 14ch; color: var(--vh-ink); font-family: var(--font-serif);
+  font-weight: 400; letter-spacing: -0.02em; line-height: 1.08; font-size: clamp(2rem, 4.4vw, 3.4rem); }
+.vh .ps-copy p { margin: clamp(1rem, 2vw, 1.4rem) 0 0; max-width: 34ch; color: var(--vh-ink-soft);
+  font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.6; }
+.vh .ps-art { display: block; width: 100%; height: auto; max-height: 460px; overflow: hidden; }
+.vh .ps-hand { opacity: 0; transform: translate(var(--hx), var(--hy));
+  transition: opacity .5s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
+.vh .ps-slide.is-active .ps-hand { opacity: 1; transform: none; }
+/* linocut hands: solid ink, creases cut back to the paper */
+.vh .ps-hand-shape { fill: var(--ps-hand); stroke: var(--ps-hand); stroke-width: 1.2; stroke-linejoin: round; }
+.vh .ps-hand-line { fill: none; stroke: var(--ps-bg); stroke-width: 1.3; stroke-linecap: round; opacity: .85; }
+/* loose multi-ply thread: the plies meet at the fingers, wander in between */
+.vh .ps-thread path { fill: none; stroke: var(--ps-thread); stroke-width: 1.5; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0s linear .7s; }
+.vh .ps-thread .ps-ply { stroke-width: .8; opacity: .7; }
+.vh .ps-slide.is-active .ps-thread path { stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.6s cubic-bezier(.45, 0, .2, 1) calc(.55s + var(--i) * .18s); }
+.vh .ps-wrap { fill: none; stroke: var(--ps-thread); stroke-width: 1.3; stroke-linecap: round; opacity: 0;
+  transition: opacity .3s ease; }
+.vh .ps-needle path { fill: var(--vh-ink-mute); }
+.vh .ps-needle ellipse { fill: var(--ps-bg); }
+.vh .ps-needle { opacity: 0; transition: opacity .3s ease; }
+.vh .ps-slide.is-active .ps-wrap, .vh .ps-slide.is-active .ps-needle { opacity: 1; transition: opacity .6s ease 1.4s; }
+.vh .ps-detail { fill: none; stroke: var(--vh-ink-mute); stroke-width: 1.2; stroke-linecap: round; opacity: 0;
+  transition: opacity .6s ease; }
+.vh .ps-slide.is-active .ps-detail { opacity: 1; transition-delay: .4s; }
+/* traced pieces: each hand / tangle is its traced SVG used as a mask, filled with a theme colour */
+.vh .ps-trace { margin: 0; min-width: 0; }
+.vh .ps-stage { position: relative; width: 100%; aspect-ratio: 600 / 460; max-height: 460px;
+  overflow: hidden; container-type: size;
+  /* a very slow push-in across the whole time a slide is up */
+  transform: scale(1.035); transition: transform 1s ease; }
+.vh .ps-slide.is-active .ps-stage { transform: scale(1); transition: transform var(--ps-dwell, 8s) cubic-bezier(.3, 0, .3, 1); }
+.vh .ps-frame { position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  aspect-ratio: var(--ar); width: min(100cqw, 100cqh * var(--ar));
+  /* hands cut by the print's edge fade out instead of stopping on a hard line */
+  -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect; }
+/* outer: position, pose and entrance */
+.vh .ps-piece { position: absolute; opacity: 0;
+  transform: translate(var(--ex), var(--ey)) rotate(var(--r)) scaleX(var(--f));
+  transition: opacity .5s ease, transform 0s linear .7s, clip-path 0s linear .7s; }
+.vh .ps-slide.is-active .ps-piece { opacity: 1; transform: rotate(var(--r)) scaleX(var(--f));
+  transition: opacity 1.1s ease calc(.15s + var(--d)), transform 1.8s cubic-bezier(.16, .84, .24, 1) calc(.15s + var(--d)); }
+/* thread doesn't slide: it draws on, left to right, after the hands land */
+.vh .ps-piece--thread { clip-path: inset(0 100% 0 0); }
+.vh .ps-slide.is-active .ps-piece--thread { clip-path: inset(0 -2% 0 0);
+  transition: opacity .4s ease calc(.15s + var(--d)), clip-path 2.6s cubic-bezier(.45, 0, .2, 1) calc(.15s + var(--d)); }
+/* inner: the ink, with a slow idle sway once it has arrived */
+.vh .ps-ink { position: absolute; inset: 0; background: var(--ps-hand);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+.vh .ps-piece--thread .ps-ink { background: var(--ps-thread); }
+/* alternate thread colours for the last two prints */
+.vh .ps-piece--thread.ps-c-indigo .ps-ink { background: #2f3fa8; }
+.vh .ps-piece--thread.ps-c-saffron .ps-ink { background: #d99a12; }
+.vh .ps-piece--thread.ps-c-teal .ps-ink { background: #3aa6a6; }
+:root[data-theme="dark"] .vh .ps-piece--thread.ps-c-teal .ps-ink { background: #6fd3cf; }
+:root[data-theme="dark"] .vh .ps-piece--thread.ps-c-indigo .ps-ink { background: #8f9cff; }
+:root[data-theme="dark"] .vh .ps-piece--thread.ps-c-saffron .ps-ink { background: #f2c14e; }
+.vh .ps-piece--rule .ps-ink { background: var(--vh-ink-mute); }
+.vh .ps-slide.is-active .ps-piece--hand .ps-ink {
+  animation: ps-sway var(--sd) ease-in-out calc(1.6s + var(--d)) infinite; }
+.vh .ps-slide.is-active .ps-piece--thread .ps-ink {
+  animation: ps-breathe calc(var(--sd) + 3s) ease-in-out calc(2.8s + var(--d)) infinite; }
+@keyframes ps-sway {
+  0%, 100% { transform: none; }
+  50% { transform: translate(var(--sx), var(--sy)) rotate(var(--sr)); }
+}
+@keyframes ps-breathe {
+  0%, 100% { transform: none; }
+  50% { transform: translateY(var(--sy)) scale(1.025) rotate(calc(var(--sr) * -.6)); }
+}
+/* the reference images as they are: a paper card with one big curved corner,
+   the image eases up into place, then pushes in slowly while the slide is up */
+.vh .ps-photo .ps-stage { transform: none; background: #f6f3ee;
+  border-radius: 18px 18px 18px clamp(64px, 12vw, 140px);
+  box-shadow: 0 1px 0 var(--vh-hairline), 0 18px 40px -28px rgba(0, 0, 0, .35); }
+.vh .ps-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  opacity: 0; transform: translateY(18px) scale(1.12); filter: saturate(.85);
+  transition: opacity .5s ease, transform 0s linear .7s; }
+.vh .ps-slide.is-active .ps-photo img { opacity: 1; transform: translateY(0) scale(1.02);
+  transition: opacity 1.2s ease .2s, transform var(--ps-dwell, 8s) cubic-bezier(.2, .6, .25, 1) .2s; }
+.vh .ps-cite { margin-top: .6rem; text-align: right; font-size: .72rem; letter-spacing: .02em;
+  color: var(--vh-ink-mute); opacity: 0; transition: opacity .6s ease; }
+.vh .ps-slide.is-active .ps-cite { opacity: 1; transition-delay: 1.4s; }
+.vh .ps-controls { position: relative; display: flex; align-items: center; gap: 14px; margin-top: clamp(1rem, 2vw, 1.5rem); }
+.vh .ps-arrow { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border-radius: 999px; border: 1px solid var(--vh-hairline); background: var(--vh-paper); color: var(--vh-ink); cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s; }
+.vh .ps-arrow:hover { background: var(--vh-ink); color: var(--vh-paper); border-color: var(--vh-ink); }
+.vh .ps-arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.vh .ps-arrow:focus-visible, .vh .ps-dot:focus-visible { outline: 2px solid var(--vh-ink); outline-offset: 3px; }
+.vh .ps-dots { display: flex; gap: 6px; flex: 1 1 auto; max-width: 320px; }
+.vh .ps-dot { flex: 1 1 0; height: 20px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; }
+.vh .ps-dot > span { display: block; width: 100%; height: 2px; border-radius: 2px;
+  background: linear-gradient(var(--vh-ink), var(--vh-ink)) no-repeat 0 0 / 0% 100%, var(--vh-hairline); }
+.vh .ps-dot.is-done > span { background-size: 100% 100%; }
+.vh .ps-dot.is-active > span { background-size: 100% 100%; }
+.vh .ps:not(.is-paused) .ps-dot.is-active > span { animation: ps-fill var(--ps-dwell) linear both; }
+@keyframes ps-fill { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+:root[data-theme="dark"] .vh .ps { --ps-thread: #ff6a4d; }
+@media (max-width: 760px) {
+  .vh .ps { border-radius: 50% 50% 20px 20px / 32px 32px 20px 20px; }
+  .vh .ps-slide { grid-template-columns: 1fr; gap: 1rem; align-content: start; }
+  .vh .ps-art, .vh .ps-trace { order: -1; }
+  .vh .ps-art, .vh .ps-stage { max-height: 300px; }
+  .vh .ps-cite { text-align: left; }
+  .vh .ps-copy h3 { max-width: none; }
+  .vh .ps-dots { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vh .ps-stage, .vh .ps-piece, .vh .ps-cite,
+  .vh .ps-slide.is-active .ps-stage, .vh .ps-slide.is-active .ps-piece,
+  .vh .ps-slide.is-active .ps-piece--thread, .vh .ps-slide.is-active .ps-cite { transition: none; }
+  .vh .ps-stage { transform: none; }
+  .vh .ps-slide.is-active .ps-ink { animation: none; }
+  .vh .ps-photo img, .vh .ps-slide.is-active .ps-photo img { transition: none; transform: none; opacity: 1; }
+  .vh .ps-slide, .vh .ps-copy, .vh .ps-hand, .vh .ps-detail, .vh .ps-wrap, .vh .ps-needle,
+  .vh .ps-slide.is-active .ps-wrap, .vh .ps-slide.is-active .ps-needle,
+  .vh .ps-slide.is-active .ps-thread path { transition: none; }
+  .vh .ps-slide .ps-thread path { stroke-dashoffset: 0; }
+}
 .vh .problem-close { margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; font-size: clamp(1.1rem, 1.8vw, 1.35rem);
   font-weight: 500; color: var(--vh-ink); }
 
@@ -578,9 +726,7 @@ html[data-theme="dark"] { background-color: #0a0a0a; }
 @media (max-width: 1024px) {
   .vh .jgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vh .trace-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vh .problem-answers { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.5rem; }
   .vh .features-spotlight { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vh .problem-answer:nth-child(odd) { border-left: 0; padding-left: 0; }
 }
 @media (max-width: 899px) {
   .vh .bento-grid, .vh .brands-grid, .vh .pricing-grid { grid-template-columns: 1fr; }
@@ -592,12 +738,9 @@ html[data-theme="dark"] { background-color: #0a0a0a; }
 }
 @media (max-width: 560px) {
   .vh .jgrid, .vh .trace-cards { grid-template-columns: 1fr; }
-  .vh .problem-answers { grid-template-columns: 1fr; }
   .vh .features-spotlight, .vh .features-groups { grid-template-columns: 1fr; }
   .vh .feature-art { height: 150px; }
   .vh .feature-art img { height: 134px; }
-  .vh .problem-answer, .vh .problem-answer + .problem-answer { border-left: 0; padding: 1.25rem 0;
-    border-bottom: 1px dashed var(--vh-hairline); }
 }
 @media (prefers-reduced-motion: reduce) {
   .vh .hero-pill .live { animation: none; }

@@ -17,6 +17,7 @@ import {
 import { VessaNavbar, type VessaNavItem } from '@/components/vessa-navbar'
 import { MobileNavDrawer, type NavTreeItem } from '@/components/mobile-nav-drawer'
 import { ProblemPains } from '@/components/problem-pains'
+import { ProblemSlides } from '@/components/problem-slides'
 import { AteliersStrip } from '@/components/ateliers-strip'
 import homeBlocks from '@/data/home-blocks.json'
 
@@ -50,6 +51,8 @@ const HERO = homeBlocks.hero
 // Hero headline: "Design the next" + a word that cycles beneath it + "and sell."
 const HERO_WORDS = ['garment', 'fabric', 'dream', 'fashion', 'handloom']
 const PROBLEM = homeBlocks.problem
+// Problem headline: "Your store sells" + a word that cycles in place.
+const PROBLEM_WORDS: string[] = PROBLEM.titleWords ?? ['cloth.']
 const TRACE_BLOCK = homeBlocks.trace
 const TRACE = TRACE_BLOCK.items
 const HOW = homeBlocks.how
@@ -167,6 +170,14 @@ export function VessaHome() {
     return () => clearInterval(t)
   }, [])
 
+  // Rotating problem word — cloth → artisan fabric → garments → shawls.
+  const [problemIdx, setProblemIdx] = useState(0)
+  useEffect(() => {
+    if (PROBLEM_WORDS.length < 2) return
+    const t = setInterval(() => setProblemIdx((i) => (i + 1) % PROBLEM_WORDS.length), 2400)
+    return () => clearInterval(t)
+  }, [])
+
   // pixelated dither texture, injected once (client-only)
   useEffect(() => {
     const c = document.createElement('canvas')
@@ -255,8 +266,8 @@ export function VessaHome() {
                     </span>
                   ))}
                 </span>
-                <span className="hero-tail">and sell.</span>
-                <span className="vh-sr">Design the next garment, fabric, dream, fashion and handloom — and sell.</span>
+                <span className="hero-tail">and sell everywhere.</span>
+                <span className="vh-sr">Design the next garment, fabric, dream, fashion and handloom — and sell everywhere.</span>
               </h1>
               <div className="hero-cta">
                 <Button asChild variant="primary" size="large">
@@ -287,7 +298,18 @@ export function VessaHome() {
           <div className="problem-weave" aria-hidden />
           <div className="eyebrow">{PROBLEM.eyebrow}</div>
           <h2 className="problem-title">
-            {PROBLEM.title} <span className="problem-twist">{PROBLEM.titleTwist}</span>
+            <span aria-hidden="true">
+              {PROBLEM.title}{' '}
+              <span className="problem-words">
+                {PROBLEM_WORDS.map((word, i) => (
+                  <span key={word} className={i === problemIdx ? 'problem-word is-active' : 'problem-word'}>
+                    {word}
+                  </span>
+                ))}
+              </span>
+            </span>
+            <span className="vh-sr">{`${PROBLEM.title} ${PROBLEM_WORDS[0]}`}</span>{' '}
+            <span className="problem-twist">{PROBLEM.titleTwist}</span>
           </h2>
           <ProblemPains pains={PROBLEM.pains} exampleLabel={PROBLEM.exampleLabel} />
 
@@ -296,15 +318,7 @@ export function VessaHome() {
             <p className="problem-turn-line">{PROBLEM.turn}</p>
           </div>
 
-          <div className="problem-answers">
-            {PROBLEM.answers.map((a, i) => (
-              <article className="problem-answer" key={a.title}>
-                <span className="problem-n">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{a.title}</h3>
-                <p>{a.line}</p>
-              </article>
-            ))}
-          </div>
+          <ProblemSlides answers={PROBLEM.answers} />
           <p className="problem-close">{PROBLEM.close}</p>
         </section>
 
