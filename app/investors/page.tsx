@@ -139,14 +139,14 @@ function Team() {
               ))}
             </div>
           </div>
-          <div style={{ padding: '48px 44px', background: 'var(--ink-dark-bg)', color: 'var(--cream)', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '12px' }}>
+          <div style={{ padding: '48px 44px', background: 'var(--ink-dark-bg)', color: 'var(--on-dark)', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '12px' }}>
             <div className="kt-eyebrow on-dark">Why it compounds</div>
-            <p style={{ color: 'oklch(0.8 0.04 264)', lineHeight: 1.55, fontSize: '17px' }}>
+            <p style={{ color: 'oklch(0.8 0 0)', lineHeight: 1.55, fontSize: '17px' }}>
               A two-sided marketplace spanning Europe, India and Australia lives or dies on the person
               holding the rails. The founder has shipped both sides already — supply onboarding and
               demand checkout — which is exactly the operating muscle a seed-stage board underwrites.
             </p>
-            <div className="kt-meta" style={{ color: 'oklch(0.78 0.06 264)' }}>
+            <div className="kt-meta" style={{ color: 'oklch(0.78 0 0)' }}>
               Next hires from this raise → sales + production ops
             </div>
           </div>
@@ -196,7 +196,7 @@ function Market() {
 
         <div className="kt-card dark" style={{ marginTop: '24px', padding: '40px 44px' }}>
           <div className="kt-eyebrow on-dark">Bottom-up build · live</div>
-          <h3 className="kt-display s" style={{ color: 'var(--cream)', marginTop: '12px' }}>
+          <h3 className="kt-display s" style={{ color: 'var(--on-dark)', marginTop: '12px' }}>
             Supply × demand, <em>on our rails</em>.
           </h3>
           <div
@@ -216,10 +216,10 @@ function Market() {
 function BottomUpTerm({ label, value, result, note }: { label: string; value: string; result: string; note: string }) {
   return (
     <div style={{ padding: '24px 28px', borderRight: '1px solid var(--rule-dark)' }}>
-      <div className="kt-meta" style={{ color: 'oklch(0.78 0.06 264)' }}>{label}</div>
-      <div className="kt-card-body" style={{ marginTop: '10px', color: 'oklch(0.72 0.04 264)' }}>{value}</div>
-      <div style={{ fontSize: '30px', fontWeight: 600, marginTop: '10px', color: 'var(--cream)' }}>{result}</div>
-      <div className="kt-meta" style={{ marginTop: '4px', color: 'oklch(0.72 0.04 264)' }}>{note}</div>
+      <div className="kt-meta" style={{ color: 'oklch(0.78 0 0)' }}>{label}</div>
+      <div className="kt-card-body" style={{ marginTop: '10px', color: 'oklch(0.72 0 0)' }}>{value}</div>
+      <div style={{ fontSize: '30px', fontWeight: 600, marginTop: '10px', color: 'var(--on-dark)' }}>{result}</div>
+      <div className="kt-meta" style={{ marginTop: '4px', color: 'oklch(0.72 0 0)' }}>{note}</div>
     </div>
   )
 }
@@ -254,10 +254,10 @@ function Traction() {
       <div className="container" style={{ paddingTop: '80px', paddingBottom: '80px' }}>
         <div className="kt-section-head">
           <div className="kt-eyebrow on-dark">Where we stand · live</div>
-          <h2 className="kt-display m" style={{ color: 'var(--cream)' }}>
+          <h2 className="kt-display m" style={{ color: 'var(--on-dark)' }}>
             Both sides of the market, <em>generating revenue.</em>
           </h2>
-          <p className="lede" style={{ color: 'oklch(0.78 0.04 264)' }}>
+          <p className="lede" style={{ color: 'oklch(0.78 0 0)' }}>
             {live
               ? `Live from the platform${m.last_updated ? ` · updated ${new Date(m.last_updated).toLocaleDateString()}` : ''}.`
               : 'Live metrics warming up — this section refreshes from the production backend.'}
@@ -277,7 +277,7 @@ type Stat = { num: string; unit?: string; label: string; sub: string; live: bool
 function StatColumn({ title, stats }: { title: string; stats: Stat[] }) {
   return (
     <div style={{ border: '1px solid var(--rule-dark)', borderRadius: 'var(--r-lg)', overflow: 'hidden' }}>
-      <div className="kt-meta" style={{ padding: '16px 24px', borderBottom: '1px solid var(--rule-dark)', color: 'oklch(0.78 0.06 264)' }}>
+      <div className="kt-meta" style={{ padding: '16px 24px', borderBottom: '1px solid var(--rule-dark)', color: 'oklch(0.78 0 0)' }}>
         {title}
       </div>
       <div className="grid grid-cols-2" style={{ border: 0 }}>
@@ -514,24 +514,24 @@ function HypoPaneLight() {
 function HypoPaneDark() {
   const p = HYPO_DARK
   return (
-    <div style={{ padding: '48px 44px', background: 'var(--ink-dark-bg)', color: 'var(--cream)', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ padding: '48px 44px', background: 'var(--ink-dark-bg)', color: 'var(--on-dark)', display: 'flex', flexDirection: 'column' }}>
       <div className="kt-eyebrow on-dark">{p.tag}</div>
-      <div className="serif" style={{ fontSize: '56px', lineHeight: 1, margin: '12px 0 4px', letterSpacing: '-0.02em', color: 'var(--cream)' }}>{p.name}</div>
-      <div style={{ color: 'oklch(0.8 0.04 264)', marginBottom: '24px', fontSize: '16px' }}>{p.sub}</div>
+      <div className="serif" style={{ fontSize: '56px', lineHeight: 1, margin: '12px 0 4px', letterSpacing: '-0.02em', color: 'var(--on-dark)' }}>{p.name}</div>
+      <div style={{ color: 'oklch(0.8 0 0)', marginBottom: '24px', fontSize: '16px' }}>{p.sub}</div>
       <ul className="kt-list">
         {p.items.map((it) => (
-          <li key={it.n} style={{ borderBottomColor: 'oklch(0.28 0.03 264)' }}>
-            <span className="n" style={{ color: 'oklch(0.78 0.06 264)' }}>{it.n}</span>
+          <li key={it.n} style={{ borderBottomColor: 'oklch(0.28 0 0)' }}>
+            <span className="n" style={{ color: 'oklch(0.78 0 0)' }}>{it.n}</span>
             <div>
-              <b style={{ color: 'var(--cream)' }}>{it.bold}</b>
-              <span style={{ color: 'oklch(0.72 0.04 264)' }}>{it.body}</span>
+              <b style={{ color: 'var(--on-dark)' }}>{it.bold}</b>
+              <span style={{ color: 'oklch(0.72 0 0)' }}>{it.body}</span>
             </div>
           </li>
         ))}
       </ul>
-      <div style={{ marginTop: 'auto', paddingTop: '24px', borderTop: '2px solid var(--cream)', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '20px' }}>
-        <div className="serif" style={{ fontSize: '48px', lineHeight: 0.95, color: 'var(--cream)' }}>{p.metric}</div>
-        <div className="kt-meta" style={{ textAlign: 'right', maxWidth: '220px', lineHeight: 1.4, color: 'oklch(0.72 0.04 264)' }}>{p.caption}</div>
+      <div style={{ marginTop: 'auto', paddingTop: '24px', borderTop: '2px solid var(--on-dark)', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '20px' }}>
+        <div className="serif" style={{ fontSize: '48px', lineHeight: 0.95, color: 'var(--on-dark)' }}>{p.metric}</div>
+        <div className="kt-meta" style={{ textAlign: 'right', maxWidth: '220px', lineHeight: 1.4, color: 'oklch(0.72 0 0)' }}>{p.caption}</div>
       </div>
     </div>
   )
@@ -570,7 +570,7 @@ function CaptureForm() {
       ? 'oklch(0.75 0.18 145)'
       : status.kind === 'err'
         ? 'oklch(0.60 0.14 25)'
-        : 'oklch(0.72 0.04 264)'
+        : 'oklch(0.72 0 0)'
 
   return (
     <>
@@ -584,7 +584,7 @@ function CaptureForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           disabled={status.kind === 'sending'}
-          style={{ background: 'transparent', borderColor: 'oklch(0.38 0.03 264)', color: 'var(--cream)' }}
+          style={{ background: 'transparent', borderColor: 'oklch(0.38 0 0)', color: 'var(--on-dark)' }}
         />
         <Button type="submit" isLoading={status.kind === 'sending'}>Send →</Button>
       </form>
@@ -606,17 +606,17 @@ export default function InvestorsPage() {
       <section className="kt-section flush" style={{ background: 'var(--ink-dark-bg)' }}>
         <div className="container" style={{ paddingTop: '72px', paddingBottom: '72px' }}>
           <div className="kt-eyebrow on-dark">Investor pitch · live data</div>
-          <h1 className="kt-display l" style={{ color: 'var(--cream)', marginTop: '16px', maxWidth: '820px' }}>
+          <h1 className="kt-display l" style={{ color: 'var(--on-dark)', marginTop: '16px', maxWidth: '820px' }}>
             {brand.tagline}
           </h1>
-          <div className="kt-meta" style={{ color: 'oklch(0.78 0.06 264)', marginTop: '24px' }}>
+          <div className="kt-meta" style={{ color: 'oklch(0.78 0 0)', marginTop: '24px' }}>
             Saransh Sharma · Founder — {brand.raise.round} round · {brand.raise.year}
           </div>
           <div style={{ marginTop: '40px', display: 'flex', gap: '16px', alignItems: 'center', flexWrap: 'wrap' }}>
             <Button asChild>
               <Link href="#ask">Request the data room →</Link>
             </Button>
-            <Link className="kt-link" href="#traction" style={{ color: 'var(--cream)' }}>
+            <Link className="kt-link" href="#traction" style={{ color: 'var(--on-dark)' }}>
               See live traction
             </Link>
           </div>

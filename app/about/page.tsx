@@ -139,23 +139,23 @@ function Mission({ data }: { data?: Block }) {
   return (
     <section
       className="kt-section"
-      style={{ background: 'var(--ink-dark-bg)', color: 'var(--cream)', padding: '100px 0' }}
+      style={{ background: 'var(--ink-dark-bg)', color: 'var(--on-dark)', padding: '100px 0' }}
     >
       <div className="container">
         <div className="kt-section-head">
           <div className="kt-eyebrow on-dark">Manifesto</div>
-          <h2 className="kt-display m" style={{ color: 'var(--cream)' }}>
+          <h2 className="kt-display m" style={{ color: 'var(--on-dark)' }}>
             {content.mission.title}
           </h2>
         </div>
         <ul className="kt-list" style={{ marginBottom: '48px' }}>
           {content.mission.paragraphs.map((p, i) => (
-            <li key={i} style={{ borderBottomColor: 'oklch(0.36 0.06 145)' }}>
-              <span className="n" style={{ color: 'var(--accent-soft)' }}>
+            <li key={i} style={{ borderBottomColor: 'rgba(255, 255, 255, 0.14)' }}>
+              <span className="n" style={{ color: 'color-mix(in srgb, var(--on-dark) 55%, transparent)' }}>
                 {String(i + 1).padStart(2, '0')}
               </span>
               <div>
-                <span style={{ color: 'var(--cream-warm)', fontSize: '17px', lineHeight: 1.5 }}>
+                <span style={{ color: 'var(--on-dark)', fontSize: '17px', lineHeight: 1.5 }}>
                   {p}
                 </span>
               </div>
@@ -317,7 +317,7 @@ function Investors({ data }: { data?: Block }) {
                 <div>
                   <p
                     className="serif italic"
-                    style={{ fontSize: '18px', lineHeight: 1.5, color: 'var(--cream)', margin: 0 }}
+                    style={{ fontSize: '18px', lineHeight: 1.5, color: 'var(--on-dark)', margin: 0 }}
                   >
                     &ldquo;{t.quote}&rdquo;
                   </p>

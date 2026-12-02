@@ -175,7 +175,7 @@ export default function UnsubscribePage() {
 
             <div className="kt-callout dark" style={{ marginTop: '24px', flexDirection: 'column', alignItems: 'flex-start', gap: '16px' }}>
               <div className="kt-eyebrow on-dark">stay — get 50% off</div>
-              <p style={{ fontSize: '15px', lineHeight: 1.6, color: 'var(--cream-warm)', opacity: 0.9 }}>
+              <p style={{ fontSize: '15px', lineHeight: 1.6, color: 'var(--on-dark)', opacity: 0.9 }}>
                 Don&apos;t go. As a thank you for staying, here&apos;s <strong>50% off</strong> your
                 next handloom piece. Use code <strong style={{ fontFamily: 'var(--font-mono)', letterSpacing: '0.05em' }}>LOOM50</strong> — no
                 expiry, no strings.

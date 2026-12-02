@@ -6,7 +6,7 @@ import { CheckCircleMiniSolid, ArrowDownTray } from '@medusajs/icons'
  */
 
 // Muted text on the dark slate panels — matches .kt-card.dark / about page.
-export const ON_DARK_MUTE = 'oklch(0.8 0.04 264)'
+export const ON_DARK_MUTE = 'oklch(0.8 0 0)'
 
 /** Canonical 2-cell section head: eyebrow + criteria pill left, display title right. */
 export function SectionHead({
@@ -36,7 +36,7 @@ export function SectionHead({
           {action}
         </div>
       </div>
-      <h2 className="kt-display m" style={onDark ? { color: 'var(--cream)' } : undefined}>
+      <h2 className="kt-display m" style={onDark ? { color: 'var(--on-dark)' } : undefined}>
         {title}
       </h2>
     </div>

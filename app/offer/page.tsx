@@ -129,15 +129,15 @@ export default async function OfferPage() {
         <div className="container">
           <div className="kt-callout dark" style={{ padding: '56px 48px', borderRadius: 'var(--r-lg)' }}>
             <div style={{ maxWidth: '640px' }}>
-              <h2 className="kt-display m" style={{ color: 'var(--cream)' }}>{callout.title}</h2>
-              <p className="muted" style={{ fontSize: '17px', lineHeight: 1.55, marginTop: '16px', color: 'var(--cream-warm)', opacity: 0.85 }}>
+              <h2 className="kt-display m" style={{ color: 'var(--on-dark)' }}>{callout.title}</h2>
+              <p className="muted" style={{ fontSize: '17px', lineHeight: 1.55, marginTop: '16px', color: 'var(--on-dark)', opacity: 0.85 }}>
                 {callout.body}
               </p>
               <div style={{ marginTop: '32px', display: 'flex', gap: '16px', alignItems: 'center', flexWrap: 'wrap' }}>
                 <Button asChild variant="secondary">
                   <Link href={callout.primaryCta.href}>{callout.primaryCta.label}</Link>
                 </Button>
-                <Link className="kt-link" href={callout.secondaryCta.href} style={{ color: 'var(--cream)' }}>
+                <Link className="kt-link" href={callout.secondaryCta.href} style={{ color: 'var(--on-dark)' }}>
                   {callout.secondaryCta.label}
                 </Link>
               </div>

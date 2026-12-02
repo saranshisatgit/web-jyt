@@ -246,7 +246,7 @@ function Officers() {
               <RefChip>{person.ref}</RefChip>
               <h3
                 className="serif"
-                style={{ fontSize: 28, lineHeight: 1.1, margin: '16px 0 6px', color: 'var(--cream)' }}
+                style={{ fontSize: 28, lineHeight: 1.1, margin: '16px 0 6px', color: 'var(--on-dark)' }}
               >
                 {person.name}
               </h3>

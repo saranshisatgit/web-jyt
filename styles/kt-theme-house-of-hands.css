@@ -54,6 +54,7 @@
      tags keep their meaning through weight, not colour: ok/info are light
      grey, warn is mid grey, error is inverted black. */
   --cream:        #fafafa;
+  --on-dark:      #fafafa;   /* text on a dark panel (--ink-dark-bg); stays light in both themes */
   --ink-soft:     #3d3d3d;
   --ink-mute:     #6b6b6b;
   --ink-grey:     #6b6b6b;
@@ -183,6 +184,7 @@ h1 .serif.italic, h2 .serif.italic, h3 .serif.italic {
   --surface:      #121212;
   --surface-tint: #1a1a1a;
   --cream:        #121212;
+  --on-dark:      #f5f5f5;
 
   --ink:          #f5f5f5;
   --ink-dark:     #f5f5f5;
@@ -309,3 +311,37 @@ h1 .serif.italic, h2 .serif.italic, h3 .serif.italic {
 
 /* footer partner badges paint their own white */
 :root[data-theme="dark"] .kt-foot-badge { background: var(--surface); border-color: var(--border); color: var(--ink); }
+
+/* #2722 — the House of Hands kit in dark (home order steps, /how-an-order-runs).
+   home-order-steps.tsx sets the light silver tokens INLINE, so the dark
+   values need !important to win. The thread, numbers and art go light; the
+   last ("inverted") tag becomes a raised graphite card. */
+:root[data-theme="dark"] .hoh-mono {
+  --hoh-paper: #0a0a0a !important;
+  --hoh-paper-2: #0a0a0a !important;
+  --hoh-rule: #2a2a2a !important;
+  --hoh-teal: #f5f5f5 !important;
+  --hoh-teal-deep: #262626 !important;
+  --hoh-teal-pale: #c2c2c2 !important;
+  --hoh-ink: #f5f5f5;
+  --hoh-ink-soft: #c2c2c2;
+  --hoh-ink-mute: #8a8a8a;
+  color: var(--hoh-ink);
+}
+:root[data-theme="dark"] .hoh-mono [class*="__tStep"]:not(:last-child) [class*="__tTag"],
+:root[data-theme="dark"] .hoh-mono [class*="__stepsCards"] [class*="__step"]:not(:last-child) {
+  background: #121212;
+  box-shadow: 0 18px 36px -28px rgba(0, 0, 0, .9);
+}
+
+/* the "One OS" mockup glow: the old Sky blue/violet/amber, now greys */
+.vc-glow {
+  background: conic-gradient(from 0deg,
+    rgba(10, 10, 10, .07) 0deg, rgba(255, 255, 255, .28) 120deg,
+    rgba(10, 10, 10, .04) 240deg, rgba(10, 10, 10, .07) 360deg);
+}
+:root[data-theme="dark"] .vc-glow {
+  background: conic-gradient(from 0deg,
+    rgba(255, 255, 255, .06) 0deg, rgba(255, 255, 255, .14) 120deg,
+    rgba(255, 255, 255, .03) 240deg, rgba(255, 255, 255, .06) 360deg);
+}

@@ -234,7 +234,7 @@ export function Btn({ accent, children }: { accent?: boolean; children: ReactNod
         fontSize: 11,
         letterSpacing: '0.1em',
         textTransform: 'uppercase',
-        color: 'var(--cream)',
+        color: 'var(--bg)',
         background: accent ? 'var(--accent-deep)' : 'var(--ink)',
       }}
     >

@@ -223,7 +223,7 @@ export default async function Partner() {
             <div className="kt-tracing">
               <div className="kt-tracing-head">
                 <div className="kt-eyebrow on-dark">Full tracing</div>
-                <h2 className="kt-display m" style={{ color: 'var(--cream)', marginTop: '12px' }}>
+                <h2 className="kt-display m" style={{ color: 'var(--on-dark)', marginTop: '12px' }}>
                   Same trail, <em style={{ color: 'var(--accent-deep)' }}>both ends</em>.
                 </h2>
                 <p style={{ color: 'oklch(0.78 0.04 145)', marginTop: '20px', maxWidth: '640px', fontSize: '17px', lineHeight: 1.55 }}>
@@ -239,7 +239,7 @@ export default async function Partner() {
                   width={tracingCapture.width}
                   height={tracingCapture.height}
                   sizes="(min-width: 960px) 70vw, 100vw"
-                  style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 'var(--r-md)', border: '1px solid oklch(0.42 0.025 220)' }}
+                  style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 'var(--r-md)', border: '1px solid oklch(0.42 0 0)' }}
                 />
                 <div className="kt-tracing-caption">
                   Partner view, live. The activities log on the right is the source of truth that surfaces on the customer&rsquo;s tracking page.
@@ -282,7 +282,7 @@ export default async function Partner() {
           <div className="kt-apply-callout">
             <div>
               <div className="kt-eyebrow on-dark">Apply</div>
-              <h3 className="kt-display s" style={{ color: 'var(--cream)', marginTop: '16px' }}>
+              <h3 className="kt-display s" style={{ color: 'var(--on-dark)', marginTop: '16px' }}>
                 Become a <em style={{ color: 'var(--accent-deep)' }}>partner</em>.
               </h3>
               <p

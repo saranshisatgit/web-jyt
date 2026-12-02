@@ -288,7 +288,7 @@ function RetaliationProtection() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" style={{ marginTop: 48 }}>
           {protection.items.map((item) => (
             <article key={item.title} className="kt-card dark" style={{ padding: 28 }}>
-              <h3 className="serif" style={{ fontSize: 20, margin: '0 0 10px', color: 'var(--cream)' }}>
+              <h3 className="serif" style={{ fontSize: 20, margin: '0 0 10px', color: 'var(--on-dark)' }}>
                 {item.title}
               </h3>
               <p style={{ fontSize: 15, lineHeight: 1.55, margin: 0, color: ON_DARK_MUTE }}>

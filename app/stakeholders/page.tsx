@@ -194,7 +194,7 @@ function EngagedDecisions() {
               <div className="kt-meta" style={{ color: ON_DARK_MUTE }}>
                 {card.area}
               </div>
-              <p style={{ fontSize: 16, lineHeight: 1.6, margin: '14px 0 20px', color: 'var(--cream)' }}>
+              <p style={{ fontSize: 16, lineHeight: 1.6, margin: '14px 0 20px', color: 'var(--on-dark)' }}>
                 {card.body}
               </p>
               <div style={{ marginTop: 'auto', display: 'flex', flexWrap: 'wrap', gap: 8 }}>

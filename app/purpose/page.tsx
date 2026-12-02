@@ -153,7 +153,7 @@ function PurposeStatement() {
   return (
     <section
       className="kt-section flush"
-      style={{ background: 'var(--ink-dark-bg)', color: 'var(--cream)', padding: '96px 0' }}
+      style={{ background: 'var(--ink-dark-bg)', color: 'var(--on-dark)', padding: '96px 0' }}
     >
       <div className="container">
         <div
@@ -175,7 +175,7 @@ function PurposeStatement() {
         <blockquote
           className="kt-quote"
           style={{
-            color: 'var(--cream)',
+            color: 'var(--on-dark)',
             fontSize: 'clamp(24px, 3.2vw, 34px)',
             lineHeight: 1.3,
             maxWidth: 960,
@@ -327,7 +327,7 @@ function GovernanceRecord() {
                 ) : (
                   <span
                     className="serif"
-                    style={{ fontSize: 19, lineHeight: 1.35, color: 'var(--cream)' }}
+                    style={{ fontSize: 19, lineHeight: 1.35, color: 'var(--on-dark)' }}
                   >
                     {row.value}
                   </span>
