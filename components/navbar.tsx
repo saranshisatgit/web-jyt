@@ -23,6 +23,7 @@ const NAV_LINKS: NavLink[] = [
   },
   { href: '/compare', key: 'nav.compare' },
   { href: '/blog', key: 'nav.journal' },
+  { href: '/docs', key: 'nav.guides' },
   {
     href: '/about',
     key: 'nav.about',

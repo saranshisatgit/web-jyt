@@ -43,6 +43,13 @@ const nextConfig: NextConfig = {
     ],
   },
   turbopack: {},
+  // #2722 — /docs reads content/docs at request time (the root layout is
+  // dynamic); make sure the markdown ships with the server bundle.
+  outputFileTracingIncludes: {
+    "/docs": ["./content/docs/**/*"],
+    "/docs/[...slug]": ["./content/docs/**/*"],
+    "/sitemap.xml": ["./content/docs/**/*"],
+  },
   // Global Sourcing Expo Melbourne 2026 booklet. A redirect, not a rewrite: the static
   // page loads its images and PDF by relative path, so the address must be /booklet/.
   async redirects() {
@@ -53,6 +60,11 @@ const nextConfig: NextConfig = {
       { source: "/melbourne/poster-1", destination: "/melbourne/posters/house-of-hands", permanent: false },
       { source: "/melbourne/poster-2", destination: "/melbourne/posters/supply-line", permanent: false },
       { source: "/melbourne/poster-3", destination: "/melbourne/posters/sell-anywhere", permanent: false },
+      // #2722 — Docusaurus pages that have no page of their own here
+      { source: "/docs/intro", destination: "/docs", permanent: true },
+      { source: "/docs/guides/intro", destination: "/docs", permanent: true },
+      { source: "/docs/guides", destination: "/docs", permanent: true },
+      { source: "/docs/category/:cat", destination: "/docs", permanent: true },
     ]
   },
   // Preserve canonical legal URLs while the routes live under /content/[slug].

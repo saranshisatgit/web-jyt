@@ -15,6 +15,7 @@
 @import './motion.css';
 @import './medusa-ui-tokens.css';
 @import './kt-theme-house-of-hands.css';
+@import './docs.css';
 
 @plugin "@tailwindcss/typography";
 

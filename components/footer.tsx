@@ -113,6 +113,7 @@ function SiteFooter() {
               <li><Link href="/#makers">{t("footer.meetTheMakers")}</Link></li>
               <li><Link href="/how-an-order-runs">{t("footer.howItWorks")}</Link></li>
               <li><Link href="/blog">{t("nav.journal")}</Link></li>
+              <li><Link href="/docs">{t("nav.guides")}</Link></li>
             </ul>
           </div>
           <div className="kt-foot-col--building">

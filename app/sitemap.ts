@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { headers } from 'next/headers'
 import { brandFromKey } from '@/lib/brand'
 import { getAllBlogs } from '@/medu/queries'
+import { listDocs } from '@/lib/docs'
 
 const staticPages: Array<{ path: string; priority: number; changeFrequency: 'monthly' | 'weekly' | 'yearly' }> = [
   { path: '', priority: 1.0, changeFrequency: 'monthly' },
@@ -10,6 +11,7 @@ const staticPages: Array<{ path: string; priority: number; changeFrequency: 'mon
   { path: '/stakeholders', priority: 0.6, changeFrequency: 'yearly' },
   { path: '/stakeholders/grievance', priority: 0.5, changeFrequency: 'yearly' },
   { path: '/blog', priority: 0.9, changeFrequency: 'weekly' },
+  { path: '/docs', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/contact', priority: 0.7, changeFrequency: 'yearly' },
   { path: '/map', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/partner', priority: 0.7, changeFrequency: 'monthly' },
@@ -31,6 +33,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: page.changeFrequency,
     priority: page.priority,
   }))
+
+  // #2722 — the public guides
+  for (const d of listDocs()) {
+    if (d.slug.length) entries.push({ url: `${baseUrl}${d.href}`, changeFrequency: 'monthly', priority: 0.5 })
+  }
 
   try {
     const blogs = await getAllBlogs(brand.seo.domain, '')
