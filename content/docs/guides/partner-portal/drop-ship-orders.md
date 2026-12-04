@@ -1,0 +1,183 @@
+---
+title: "Drop-ship orders: shipping for another seller"
+sidebar_label: "Drop-ship Orders"
+sidebar_position: 4
+---
+
+# Drop-ship orders: shipping for another seller
+
+Sometimes a seller on JYT sells something that another partner makes. A
+store sells a kantha quilt, and the family workshop that stitched it still
+has it on the shelf. Sending the quilt to the seller first, only for the
+seller to send it on again, costs two courier trips and a week.
+
+With drop-shipping, the **maker packs it and the courier collects it from the
+maker**, straight to the buyer. The buyer still pays the seller's store.
+JYT holds the money and pays everyone as usual.
+
+This guide has two parts:
+
+- **For the seller:** turn on **Ships from the maker** on a product.
+- **For the maker:** find the order under **Ship for sellers**, accept it, book
+  the courier label and hand the parcel over.
+
+---
+
+## The idea in one line
+
+**The seller sells it, the maker ships it, the buyer gets one parcel from the
+workshop.**
+
+| Step | Who | What they do |
+|---|---|---|
+| 1. Switch it on | Seller | Product → **Ships from the maker** → choose the maker → **Ship from this maker** |
+| 2. A buyer orders | Buyer | Pays on the seller's store as usual |
+| 3. Accept | Maker | **Ship for sellers** → open the order → **Accept order** |
+| 4. Book the label | Maker | Pack, weigh, **Create shipment** → **Book label** |
+| 5. Hand over | Maker | Print the label, stick it on, the courier collects |
+| 6. Delivered | Courier | Tracking updates the order by itself |
+
+---
+
+## For the seller: ship a product from its maker
+
+Open the product in **Products**. On the right you will find a card called
+**Ships from the maker**, marked **Off**.
+
+![Ships from the maker, before it is switched on](/img/guides/dropship/01-product-ships-from-maker-off.png)
+
+1. In **Choose the maker**, pick the partner who makes this product and holds
+   it.
+2. Click **Ship from this maker**. You see *"Now ships from …"* and the card
+   turns **On**.
+
+![The product now ships from the maker](/img/guides/dropship/02-product-ships-from-maker-on.png)
+
+From now on, for this product:
+
+- **Delivery at checkout is priced from the maker's pincode**, because that is
+  where the parcel starts.
+- **New orders show up for the maker** under **Ship for sellers**. You do not
+  have to forward anything.
+- **Stock comes off the maker's count**, not yours.
+- **The courier collects from the maker's workshop.**
+
+To go back to shipping it yourself, click **Ship from my warehouse instead**
+on the same card. The product goes back to your own warehouse and shipping.
+
+> Only switch it on for products the maker actually has, or can make in time.
+> The buyer sees the maker's delivery time, not yours.
+
+---
+
+## For the maker: where your drop-ship orders are
+
+In the left menu, open **Orders → Ship for sellers**.
+
+![Ship for sellers in the menu](/img/guides/dropship/08-nav.png)
+
+This list shows every order another seller made for one of your products. Each
+row shows the order number, which seller it is for, what to pack and the
+buyer's city and pincode.
+
+![The Ship for sellers list](/img/guides/dropship/03-ship-for-sellers-list.png)
+
+The badge on each row tells you what to do next:
+
+| Badge | What it means | What you do |
+|---|---|---|
+| **New — accept it** | A buyer just ordered | Open it and accept |
+| **To ship** | You accepted it | Pack it and create the shipment |
+| **Label booked** | The courier label is ready | Print it, stick it on, hand it over |
+| **Shipped** | The courier collected it | Nothing, tracking does the rest |
+| **Delivered** | The buyer has it | Nothing |
+
+If the list says **Nothing to ship right now**, there are no open drop-ship
+orders for you.
+
+You never see the price the buyer paid. The seller and JYT handle that. You
+see only what to pack and where it goes.
+
+---
+
+## 1. Open the order and accept it
+
+Click the order. The page shows:
+
+- **Items to pack:** each product, its size or colour, and how many.
+- **Ship to:** the buyer's name, phone and address.
+- **Collected from:** your workshop, shown as *"Your name · drop-ship"*.
+  This is where the courier comes. **Delivery: Prepaid — nothing is collected
+  at the door.**
+- **Activity:** each step with its date as it happens.
+
+![A new drop-ship order](/img/guides/dropship/04-order-new.png)
+
+Check you have everything in **Items to pack**, then click **Accept order**.
+You see *"Order accepted. Create the shipment when it is packed."* The badge
+changes to **To ship** and the button becomes **Create shipment**.
+
+![The order after you accept it](/img/guides/dropship/05-order-accepted.png)
+
+> If you see *"This order also has items that do not ship from you. The seller
+> has to split it before you can book a label."*, the buyer ordered other
+> things in the same order. Wait for the seller to split it. You cannot book a
+> label until they do.
+
+---
+
+## 2. Pack it, weigh it, book the label
+
+Pack the order the way it will travel. Then **weigh the packed parcel**:
+the courier charges by this weight, so weigh it after packing, box and all.
+
+Click **Create shipment**.
+
+![Create shipment](/img/guides/dropship/06-create-shipment-drawer.png)
+
+- **Courier:** DTDC is chosen for you. You can pick Delhivery, Shiprocket or
+  Blue Dart instead.
+- **Packed weight (grams):** for example `2500` for 2.5 kg.
+- **Box size (cm) (optional):** length, width and height. Fill in all three,
+  or leave all three empty.
+
+Click **Book label**. In a few seconds you see *"Label booked — AWB …"*.
+
+---
+
+## 3. Print the label and hand the parcel over
+
+The order now shows **Label booked**, with the courier and the **AWB**
+(the tracking number).
+
+![Label booked, with the AWB](/img/guides/dropship/07-label-booked.png)
+
+1. Click **Open label** and print it.
+2. Stick it on the parcel where it can be seen.
+3. Hand it to the courier when they come to collect.
+
+That is all. When the courier scans it, the order moves to **Shipped**, and
+then to **Delivered** when the buyer has it. **Track** opens the courier's own
+tracking page if you want to follow it.
+
+---
+
+## Questions
+
+**The courier has not come to collect.**
+Courier pickups are booked for your address in **Collected from**. If nobody
+comes within a working day, message the JYT team with the AWB.
+
+**I cannot make or ship this order.**
+Do not book a label. Message the JYT team or the seller straight away, so the
+buyer can be told and the order moved or refunded.
+
+**"Weigh the packed parcel"**
+The weight is empty. Weigh the parcel after packing and enter grams.
+
+**"Enter all three sides, or leave them all empty."**
+You filled in one or two sides of the box. Fill in all three, or clear them.
+
+**When do I get paid?**
+The same way as your other work with JYT. See
+[Getting paid](./getting-paid.md).
