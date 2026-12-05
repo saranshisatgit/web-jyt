@@ -17,6 +17,7 @@ const NAV_LINKS: NavLink[] = [
       { href: '/solutions', key: 'nav.overview' },
       { href: '/solutions/wholesale', key: 'nav.wholesale' },
       { href: '/solutions/ecommerce', key: 'nav.ecommerce' },
+      { href: '/solutions/make-with-makers', key: 'nav.makeWithMakers' },
       { href: '/solutions/sell-on-ai', key: 'nav.sellOnAi' },
       { href: '/solutions/integrations', key: 'nav.integrations' },
     ],
