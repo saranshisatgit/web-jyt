@@ -111,9 +111,13 @@
 }
 .slides::-webkit-scrollbar { display: none; }
 .slide {
-  flex: 0 0 min(100%, 720px);
+  /* One full screen per view on phones and tablets; a peek of the next on wide screens. */
+  flex: 0 0 100%;
   scroll-snap-align: center;
   margin: 0;
+}
+@media (min-width: 1100px) {
+  .slide { flex-basis: min(82%, 820px); }
 }
 .frame {
   background: var(--bg, #fff);

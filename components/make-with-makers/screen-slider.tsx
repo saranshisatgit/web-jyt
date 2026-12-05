@@ -16,7 +16,7 @@ export function ScreenSlider({ screens }: { screens: Screen[] }) {
     if (!el) return
     const i = (n + screens.length) % screens.length
     const child = el.children[i] as HTMLElement | undefined
-    if (child) el.scrollTo({ left: child.offsetLeft - el.offsetLeft - (el.clientWidth - child.clientWidth) / 2, behavior: 'smooth' })
+    if (child) el.scrollTo({ left: Math.max(0, child.offsetLeft - el.offsetLeft - (el.clientWidth - child.clientWidth) / 2), behavior: 'smooth' })
     setAt(i)
   }
 
