@@ -3,10 +3,14 @@
     "eyebrow": "Use case · Have it made",
     "title": "Your design. A maker's hands. Paid through JYT.",
     "subtitle": "Ask up to five makers what your design would cost. Each price comes from the maker's own rate card, you compare them side by side, and the maker gets the job only once your deposit is in.",
-    "primaryCta": { "label": "Register as a partner", "href": "https://partner.jaalyantra.com/register" },
-    "secondaryCta": { "label": "Read the step-by-step guide", "href": "/docs/guides/partner-portal/maker-estimates-and-deposit" },
-    "image": "/solutions/make-with-makers/compare-estimates.png",
-    "imageAlt": "Two makers' estimates side by side on the producer's design page, the lower one marked Lowest"
+    "primaryCta": {
+      "label": "Register as a partner",
+      "href": "https://partner.jaalyantra.com/register"
+    },
+    "secondaryCta": {
+      "label": "Read the step-by-step guide",
+      "href": "/docs/guides/partner-portal/maker-estimates-and-deposit"
+    }
   },
   "audiences": {
     "eyebrow": "Two sides of one job",
@@ -23,7 +27,10 @@
           "Pay a 50% deposit through JYT, and the balance later",
           "Follow the job from your design page"
         ],
-        "cta": { "label": "Register as a producer", "href": "https://partner.jaalyantra.com/register" }
+        "cta": {
+          "label": "Register as a producer",
+          "href": "https://partner.jaalyantra.com/register"
+        }
       },
       {
         "who": "For makers",
@@ -36,45 +43,144 @@
           "The price you send is the price you are paid",
           "Paid through your usual JYT payout"
         ],
-        "cta": { "label": "Register as a maker", "href": "https://partner.jaalyantra.com/register" }
+        "cta": {
+          "label": "Register as a maker",
+          "href": "https://partner.jaalyantra.com/register"
+        }
       }
     ]
   },
   "steps": {
     "eyebrow": "How it works",
-    "title": "From a design to a maker at work, in five steps.",
+    "title": "From a design to a maker at work, in four steps.",
     "items": [
-      { "n": "01", "illustration": "video-call", "title": "Ask makers", "body": "Describe the work: technique, pieces, size, finishes. Tick up to five makers who take this kind of work." },
-      { "n": "02", "illustration": "dashboard", "title": "Makers price it", "body": "Each maker's price is filled in from their own rate card. They check it, change it if they need to, and send." },
-      { "n": "03", "illustration": "deal", "title": "Compare and accept", "body": "See every answer side by side, with the lowest marked. Accept the one you want." },
-      { "n": "04", "illustration": "payment", "title": "Pay the deposit", "body": "Pay 50% through JYT. Nothing reaches the maker until the deposit is confirmed." },
-      { "n": "05", "illustration": "boxes-check", "title": "The maker gets to work", "body": "The maker is told, accepts the job and makes it. You follow it from your design page and pay the balance later." }
+      {
+        "n": "01",
+        "illustration": "video-call",
+        "title": "Ask makers",
+        "body": "Describe the work: technique, pieces, size, finishes. Tick up to five makers who take this kind of work."
+      },
+      {
+        "n": "02",
+        "illustration": "dashboard",
+        "title": "Makers price it",
+        "body": "Each maker's price is filled in from their own rate card. They check it, change it if they need to, and send it. It holds for 14 days."
+      },
+      {
+        "n": "03",
+        "illustration": "payment",
+        "title": "Accept and pay a deposit",
+        "body": "Compare every answer side by side and accept one. Pay a 50% deposit with the payment method of your choice. Nothing reaches the maker until it is confirmed."
+      },
+      {
+        "n": "04",
+        "illustration": "boxes-check",
+        "title": "The maker gets to work",
+        "body": "The maker is told, accepts the job and makes it. You follow it from your design page and pay the balance later."
+      }
     ]
   },
   "screens": {
     "eyebrow": "What you see",
     "title": "Real screens from the partner portal.",
     "items": [
-      { "src": "/docs-img/guides/producer-estimates/02-producer-ask-makers.png", "caption": "The producer asks makers. Each maker shows their own rate for the job." },
-      { "src": "/docs-img/guides/producer-estimates/04b-makerA-estimate.png", "caption": "The maker's answer, filled in from their rate card. They check it and send." },
-      { "src": "/docs-img/guides/producer-estimates/06-producer-compare.png", "caption": "Every answer side by side. The lowest firm price is marked." },
-      { "src": "/docs-img/guides/producer-estimates/07-producer-accept-confirm.png", "caption": "Before anything is charged, JYT says exactly what happens next." }
+      {
+        "src": "/solutions/make-with-makers/ask-makers.webp",
+        "caption": "The producer describes the work and picks makers. Each shows their own rate for the job."
+      },
+      {
+        "src": "/solutions/make-with-makers/maker-estimate.webp",
+        "caption": "The maker's answer, filled in from their rate card: ₹1,000 × 12 + ₹500 setup. They check it and send."
+      },
+      {
+        "src": "/solutions/make-with-makers/compare.webp",
+        "caption": "Every answer side by side. The lowest firm price is marked."
+      },
+      {
+        "src": "/solutions/make-with-makers/accept-confirm.webp",
+        "caption": "Before anything is charged, JYT says exactly what happens next."
+      },
+      {
+        "src": "/solutions/make-with-makers/maker-job.webp",
+        "caption": "The maker's job, at the price they sent, ready to start."
+      }
     ]
   },
   "trust": {
     "eyebrow": "Why it is safe for both sides",
     "title": "JYT holds the money until the work is real.",
     "items": [
-      { "title": "Deposit first", "body": "The maker gets the job only once the producer's deposit is confirmed with PayU." },
-      { "title": "The price is the price", "body": "The job carries the price the maker sent, even if their rate card changes later." },
-      { "title": "Change of mind", "body": "Before paying, the producer can withdraw and choose another maker." },
-      { "title": "If a maker can't take it", "body": "The request opens again and the producer's money is shown as owed back." }
+      {
+        "title": "Deposit first",
+        "body": "The maker gets the job only once the producer's deposit is confirmed, paid with the method of their choice."
+      },
+      {
+        "title": "The price is the price",
+        "body": "The job carries the price the maker sent, even if their rate card changes later."
+      },
+      {
+        "title": "Change of mind",
+        "body": "Before paying, the producer can withdraw and choose another maker."
+      },
+      {
+        "title": "If a maker can't take it",
+        "body": "The request opens again and the producer's money is shown as owed back."
+      }
     ]
   },
   "cta": {
     "title": "Have it made, or make it for others.",
     "body": "Producers need the producer plan to ask makers. Makers switch on \"Take work from other partners\" and add their rates. Both start with one sign-up.",
-    "primaryCta": { "label": "Register as a partner", "href": "https://partner.jaalyantra.com/register" },
-    "secondaryCta": { "label": "Talk to us", "href": "/contact" }
+    "primaryCta": {
+      "label": "Register as a partner",
+      "href": "https://partner.jaalyantra.com/register"
+    },
+    "secondaryCta": {
+      "label": "Talk to us",
+      "href": "/contact"
+    }
+  },
+  "reel": {
+    "eyebrow": "See it move",
+    "title": "From a canvas of ideas to a piece ready to sell.",
+    "body": "Your design, the makers who can make it, a firm estimate, a deposit, and the job on its way. The same steps you take in the partner portal."
+  },
+  "marquee": [
+    "Create anything possible with artisans you know and can trust",
+    "Let us take care of everything else",
+    "Your design, their hands",
+    "Paid safely through JYT"
+  ],
+  "sell": {
+    "eyebrow": "Then sell it",
+    "title": "Made it? Now sell it, here or anywhere.",
+    "body": "Once your pieces are made, sell them with us without extra setup, or take them wherever your buyers are. The story and the data travel with every piece: who made it, where, and how.",
+    "items": [
+      {
+        "illustration": "online-shop",
+        "title": "Your own store on JYT",
+        "body": "A storefront with payments and shipping already set up. List the piece and it is on sale.",
+        "href": "/solutions/ecommerce",
+        "label": "Selling on JYT"
+      },
+      {
+        "illustration": "support-chat",
+        "title": "Where your buyers already talk",
+        "body": "WhatsApp, Instagram and the marketplaces you use. Plug the same story and product data in.",
+        "href": "/solutions/integrations",
+        "label": "Integrations"
+      },
+      {
+        "illustration": "unboxing",
+        "title": "Found by AI shopping agents",
+        "body": "Your store is readable by AI assistants, so a buyer asking for kantha shawls can find yours.",
+        "href": "/solutions/sell-on-ai",
+        "label": "Sell on AI"
+      }
+    ]
+  },
+  "mediaStrip": {
+    "eyebrow": "Made by our makers",
+    "title": "Real work, from real hands."
   }
 }
