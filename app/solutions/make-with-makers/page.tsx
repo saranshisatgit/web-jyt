@@ -145,7 +145,7 @@ export default async function MakeWithMakersPage() {
           <div className={s.grid2}>
             {audiences.items.map((a) => (
               <div className="kt-card" key={a.who} style={{ display: 'flex', flexDirection: 'column' }}>
-                <Illustration name={a.illustration} width={140} />
+                <span className={s.illPlate}><Illustration name={a.illustration} width={140} /></span>
                 <div className="kt-meta" style={{ color: 'var(--accent-deep)', marginTop: '20px' }}>{a.who}</div>
                 <h3 className="kt-display s" style={{ marginTop: '8px', fontSize: '24px' }}>{a.title}</h3>
                 <p className="muted" style={{ marginTop: '12px', lineHeight: 1.6 }}>{a.body}</p>
@@ -170,7 +170,7 @@ export default async function MakeWithMakersPage() {
           <div className={s.grid2}>
             {steps.items.map((st) => (
               <div className="kt-card" key={st.n} style={{ display: 'flex', gap: 24, alignItems: 'flex-start' }}>
-                <Illustration name={st.illustration} width={110} />
+                <span className={s.illPlate}><Illustration name={st.illustration} width={110} /></span>
                 <div>
                   <div className="kt-meta" style={{ color: 'var(--accent-deep)' }}>{st.n}</div>
                   <h3 className="kt-display s" style={{ marginTop: '8px', fontSize: '22px' }}>{st.title}</h3>
@@ -235,7 +235,7 @@ export default async function MakeWithMakersPage() {
                 className="kt-card"
                 style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none', color: 'inherit' }}
               >
-                <Illustration name={it.illustration} width={120} />
+                <span className={s.illPlate}><Illustration name={it.illustration} width={120} /></span>
                 <h3 className="kt-display s" style={{ marginTop: '18px', fontSize: '22px' }}>{it.title}</h3>
                 <p className="muted" style={{ marginTop: '10px', lineHeight: 1.6, flex: 1 }}>{it.body}</p>
                 <span className="kt-link" style={{ marginTop: 18 }}>{it.label} →</span>
