@@ -193,7 +193,9 @@ export function Row({ k, v, last }: { k: ReactNode; v: ReactNode; last?: boolean
 type TagKind = 'green' | 'orange' | 'white' | 'navy'
 export function Tag({ kind = 'white', children }: { kind?: TagKind; children: ReactNode }) {
   const palette: Record<TagKind, CSSProperties> = {
-    green: { background: 'oklch(93% 0.04 145)', color: 'var(--accent-deep)' },
+    // Fixed ink: the pale background stays pale in dark mode, where --accent-deep
+    // turns near-white and the label vanished.
+    green: { background: 'oklch(93% 0.04 145)', color: 'oklch(32% 0.06 160)' },
     orange: { background: 'oklch(93% 0.06 60)', color: 'oklch(47% 0.165 60)' },
     white: { background: 'var(--bg)', color: 'var(--ink-soft)', border: '1px solid var(--rule)' },
     navy: { background: 'var(--cream)', color: 'var(--ink-soft)' },

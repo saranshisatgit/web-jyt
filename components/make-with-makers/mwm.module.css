@@ -154,3 +154,15 @@
   .thread, .hand, .track, .media { animation: none; }
   .thread { stroke-dashoffset: 0; }
 }
+
+/* ---------- Illustrations in dark mode ----------
+   The booklet illustrations are black line art; on a dark page only their teal
+   fill showed. In dark mode each sits on a small sheet of paper instead, which
+   keeps the drawing exactly as drawn. */
+.illPlate { display: inline-block; align-self: flex-start; flex: 0 0 auto; line-height: 0; border-radius: 12px; }
+:global(:root[data-theme="dark"]) .illPlate,
+:global(.dark) .illPlate {
+  background: #f4f1ea;
+  padding: 12px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+}
