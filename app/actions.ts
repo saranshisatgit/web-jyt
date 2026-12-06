@@ -3,6 +3,7 @@
 import { getAllBlogs, getCategories, getAPost, fetchPage } from "@/medu/queries"
 import { headers } from "next/headers"
 import { getSiteData } from "./site-data"
+import { verifyTurnstile } from "@/lib/verify-turnstile"
 
 /**
  * Fetch all blogs with caching
@@ -75,6 +76,20 @@ export async function handleContactFormSubmission(
 
   if (!name || !email || !message) {
     return { success: false, message: 'Name, Email, and Message are required.' };
+  }
+
+  // Bots filled this form ~340 times in 2026; nothing is forwarded until
+  // Cloudflare confirms a human solved the check.
+  const reqHeaders = await headers();
+  const captcha = await verifyTurnstile(
+    formData.get('cf-turnstile-response') as string | null,
+    reqHeaders.get('cf-connecting-ip') || reqHeaders.get('x-forwarded-for')?.split(',')[0]?.trim()
+  );
+  if (!captcha.ok) {
+    return {
+      success: false,
+      message: 'Please complete the check above the button, then send again.',
+    };
   }
 
   const apiBase =
