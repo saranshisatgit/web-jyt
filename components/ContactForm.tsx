@@ -5,6 +5,7 @@ import { Button } from '@medusajs/ui'
 import { useFormState, useFormStatus } from 'react-dom'
 import { useSearchParams } from 'next/navigation'
 import { handleContactFormSubmission, handleVerifyCode } from '@/app/actions'
+import { TurnstileWidget } from '@/components/turnstile-widget'
 
 const initialFormState = {
   message: '',
@@ -161,6 +162,8 @@ const ContactForm = () => {
           className="kt-textarea"
         />
       </div>
+
+      <TurnstileWidget resetKey={formState} />
 
       <SubmitButton />
 
