@@ -5,7 +5,7 @@
     "subtitle": "Ask up to five makers what your design would cost. Each price comes from the maker's own rate card, you compare them side by side, and the maker gets the job only once your deposit is in.",
     "primaryCta": {
       "label": "Register as a partner",
-      "href": "https://partner.jaalyantra.com/register"
+      "href": "https://partner.jaalyantra.com/register?for=producer&src=make-with-makers"
     },
     "secondaryCta": {
       "label": "Read the step-by-step guide",
@@ -29,7 +29,7 @@
         ],
         "cta": {
           "label": "Register as a producer",
-          "href": "https://partner.jaalyantra.com/register"
+          "href": "https://partner.jaalyantra.com/register?for=producer&src=make-with-makers"
         }
       },
       {
@@ -40,12 +40,12 @@
         "points": [
           "Requests come to you, priced from your own rates",
           "You never start without a paid deposit behind the job",
-          "The price you send is the price you are paid",
+          "JYT keeps 15% of each job; the rest is yours",
           "Paid through your usual JYT payout"
         ],
         "cta": {
           "label": "Register as a maker",
-          "href": "https://partner.jaalyantra.com/register"
+          "href": "https://partner.jaalyantra.com/register?for=maker&src=make-with-makers"
         }
       }
     ]
@@ -133,7 +133,7 @@
     "body": "Producers need the producer plan to ask makers. Makers switch on \"Take work from other partners\" and add their rates. Both start with one sign-up.",
     "primaryCta": {
       "label": "Register as a partner",
-      "href": "https://partner.jaalyantra.com/register"
+      "href": "https://partner.jaalyantra.com/register?for=producer&src=make-with-makers"
     },
     "secondaryCta": {
       "label": "Talk to us",
