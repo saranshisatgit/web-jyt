@@ -13,11 +13,13 @@ seller to send it on again, costs two courier trips and a week.
 
 With drop-shipping, the **maker packs it and the courier collects it from the
 maker**, straight to the buyer. The buyer still pays the seller's store.
-JYT holds the money and pays everyone as usual.
+JYT holds the money, and **pays the maker once the courier has the parcel**,
+at the price the seller set.
 
 This guide has two parts:
 
-- **For the seller:** turn on **Ships from the maker** on a product.
+- **For the seller:** turn on **Ships from the maker** on a product and set
+  the **maker's pay**.
 - **For the maker:** find the order under **Ship for sellers**, accept it, book
   the courier label and hand the parcel over.
 
@@ -30,12 +32,14 @@ workshop.**
 
 | Step | Who | What they do |
 |---|---|---|
-| 1. Switch it on | Seller | Product → **Ships from the maker** → choose the maker → **Ship from this maker** |
+| 1. Switch it on | Seller | Product → **Ships from the maker** → choose the maker → set **Maker's pay** → **Ship from this maker** |
 | 2. A buyer orders | Buyer | Pays on the seller's store as usual |
 | 3. Accept | Maker | **Ship for sellers** → open the order → **Accept order** |
 | 4. Book the label | Maker | Pack, weigh, **Create shipment** → **Book label** |
 | 5. Hand over | Maker | Print the label, stick it on, the courier collects |
-| 6. Delivered | Courier | Tracking updates the order by itself |
+| 6. Shipped | Courier | The courier collects it; the order shows **Shipped** |
+| 7. Maker paid | JYT | The maker's pay appears in **Payment Submissions** |
+| 8. Delivered | Courier | Tracking updates the order by itself |
 
 ---
 
@@ -48,8 +52,17 @@ Open the product in **Products**. On the right you will find a card called
 
 1. In **Choose the maker**, pick the partner who makes this product and holds
    it.
-2. Click **Ship from this maker**. You see *"Now ships from …"* and the card
+2. Under **Maker's pay**, choose how the maker is paid for each order:
+   - **I keep a cut of the price**: you keep between **15% and 20%** of the
+     item price (20% unless you change it). The maker is paid the rest. The
+     price here is what the buyer paid for the item, before tax and after any
+     discount.
+   - **Fixed price per piece**: the maker gets the same rupee amount for each
+     piece, whatever you sell it for.
+3. Click **Ship from this maker**. You see *"Now ships from …"* and the card
    turns **On**.
+
+![Choosing the maker and the maker's pay](/img/guides/dropship/01b-product-makers-pay.png)
 
 ![The product now ships from the maker](/img/guides/dropship/02-product-ships-from-maker-on.png)
 
@@ -62,8 +75,15 @@ From now on, for this product:
 - **Stock comes off the maker's count**, not yours.
 - **The courier collects from the maker's workshop.**
 
+To change the maker's pay later, change it on the same card and click
+**Save maker's pay**. Orders the maker has already accepted keep the pay they
+were accepted at.
+
 To go back to shipping it yourself, click **Ship from my warehouse instead**
 on the same card. The product goes back to your own warehouse and shipping.
+
+**An example.** You sell a kantha quilt for ₹12,500 and keep the default 20%.
+When the maker ships it, they are paid ₹10,000. You keep ₹2,500.
 
 > Only switch it on for products the maker actually has, or can make in time.
 > The buyer sees the maker's delivery time, not yours.
@@ -156,9 +176,30 @@ The order now shows **Label booked**, with the courier and the **AWB**
 2. Stick it on the parcel where it can be seen.
 3. Hand it to the courier when they come to collect.
 
-That is all. When the courier scans it, the order moves to **Shipped**, and
-then to **Delivered** when the buyer has it. **Track** opens the courier's own
-tracking page if you want to follow it.
+That is all. When the courier scans it, the order moves to **Shipped** and
+**Picked up by the courier** is ticked. It moves to **Delivered** when the
+buyer has it. **Track** opens the courier's own tracking page if you want to
+follow it.
+
+![The order after the courier collected it](/img/guides/dropship/09-order-shipped.png)
+
+---
+
+## 4. Getting paid
+
+You are paid **once the courier has collected the parcel**, at the pay the
+seller set when they switched drop-shipping on. The amount is fixed when you
+accept the order, so a later change by the seller does not change an order
+you already took.
+
+JYT adds the order to a payout for you. Open **Payment Submissions** in the
+left menu: it shows as **Drop-ship order #…** with a **Drop-ship** badge and
+the amount.
+
+![A payout for a drop-ship order](/img/guides/dropship/10-payout-dropship-line.png)
+
+If the payout is a **Draft**, click **Submit for review**. Once JYT approves
+it, the money is sent to your saved payment details.
 
 ---
 
@@ -179,5 +220,14 @@ The weight is empty. Weigh the parcel after packing and enter grams.
 You filled in one or two sides of the box. Fill in all three, or clear them.
 
 **When do I get paid?**
-The same way as your other work with JYT. See
-[Getting paid](./getting-paid.md).
+Once the courier has collected the parcel. See [Getting paid](#4-getting-paid)
+above, and [Getting paid](./getting-paid.md) for how payouts reach your bank.
+
+**How much do I get for a drop-ship order?**
+What the seller set on the product: either the item price less the seller's
+cut (15–20%), or a fixed amount per piece. It is fixed when you accept the
+order.
+
+**I booked the label but the order is not in my payouts.**
+Payouts start once the courier has collected the parcel and the order shows
+**Shipped**. A booked label alone is not enough.
