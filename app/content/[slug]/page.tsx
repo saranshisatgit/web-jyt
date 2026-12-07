@@ -67,7 +67,7 @@ export default async function ContentPage({ params }: { params: PageParams }) {
             <span className="dot" aria-hidden />
             {/* "Legal" is right for privacy/terms; generic CMS pages get
                 the slug itself, which is at worst neutral. */}
-            {slug === 'privacy-policy' || slug === 'terms-of-service' ? 'Legal' : slug}
+            {slug === 'privacy-policy' || slug === 'terms-of-service' || slug === 'seller-terms' ? 'Legal' : slug}
           </span>
           <h1 className="kt-display l" style={{ marginTop: '20px', marginBottom: '16px' }}>
             {data.title}

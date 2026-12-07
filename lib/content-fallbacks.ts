@@ -162,6 +162,177 @@ const PRIVACY_POLICY_HTML = `
   <p><strong>Last Updated:</strong> January 2025</p>
 `
 
+const SELLER_TERMS_HTML = `
+  <p><em>Last updated 7 December 2026.</em> These terms apply to every business that sells, makes or ships
+  through Jaal Yantra Textiles Pvt. Ltd. ("JYT", "we"): sellers running a store on JYT, makers and weavers,
+  producers and manufacturers, and suppliers who ship orders for sellers. They sit alongside our general
+  <a href="/terms-of-service">Terms and conditions</a> and <a href="/privacy-policy">Privacy policy</a>.
+  By creating a partner account, or by selling, making or shipping through JYT, you accept them.</p>
+
+  <h2>The short version</h2>
+  <ul>
+    <li><strong>We check you first.</strong> For handwoven and handmade products we send someone to your location.
+      For everyone, a person on our team checks your details and products by hand.</li>
+    <li><strong>Be honest about what you make</strong>, and pay and treat the people who make it fairly. No child or
+      forced labour, ever.</li>
+    <li><strong>Who holds the money:</strong> if the buyer pays through JYT, we hold it, handle refunds and tax, and pay
+      you. If you use your own payment account, all of that is yours to handle, and you pay ₹1,000 a month (or your
+      dedicated instance's platform fee) plus 15% on buyers we bring and on work by makers we onboarded.</li>
+    <li><strong>What we charge:</strong> 2% for payments and 15% commission on sales we collect, taken from your payout.
+      When a maker ships for you, the 15% is only on your share.</li>
+    <li><strong>When you get paid:</strong> sellers 7 days after the buyer has everything; makers once the courier
+      has the parcel.</li>
+    <li><strong>Returns:</strong> the seller carries them. A maker who shipped as asked keeps their pay.</li>
+  </ul>
+
+  <h2>1. Who is who</h2>
+  <ul>
+    <li><strong>Seller</strong>: you run a store on JYT and sell to buyers.</li>
+    <li><strong>Maker</strong>: you make goods: a weaver, artisan, workshop, producer or manufacturer. A maker may
+      also ship orders straight to a seller's buyer ("drop-ship").</li>
+    <li><strong>Buyer</strong>: the person who places an order on a store.</li>
+  </ul>
+  <p>One business can be a seller and a maker at the same time. The terms for each role apply to that part of
+  your work.</p>
+
+  <h2>2. Verification before you sell or make</h2>
+  <p>Textiles carry claims (handloom, hand-stitched, naturally dyed, organic) that buyers cannot check themselves.
+  So we check every business before it sells or makes through JYT:</p>
+  <ul>
+    <li><strong>Handwoven and handmade products: we send someone to your location.</strong> They visit your workshop
+      or home loom, meet the people who do the work, see the looms and tools, and look at where your yarn and dyes
+      come from.</li>
+    <li><strong>Every business: manual checks.</strong> A person on our team checks your identity, your tax
+      registration (GSTIN where you have one), your bank account and your address, and looks at your product
+      photos and descriptions before they go live.</li>
+    <li>We may check again when something important changes, or when we have reason to look again.</li>
+  </ul>
+  <p>You agree to:</p>
+  <ul>
+    <li>give true information about your business, your identity, your tax registration (GSTIN where you
+      have one), your bank account and your workshop address, and keep it up to date;</li>
+    <li>allow the verification, and a fresh one when something material changes or we have reason to look again;</li>
+    <li>describe every product honestly: the fibre, the process (handloom or power loom, hand or machine
+      embroidery, natural or synthetic dye), the size, and who made it;</li>
+    <li>pay the people who work for you at least the legal minimum wage, on time, in safe conditions;</li>
+    <li>never use child labour or forced labour, at any stage, including work given out to homes or other workshops;</li>
+    <li>tell us before you hand any part of a JYT order to another workshop.</li>
+  </ul>
+  <p>We may pause or end your account, hide your products, and hold payments that relate to a breach, if a
+  verification fails or any of these commitments is broken.</p>
+
+  <h2>3. Who takes the buyer's money: merchant of record</h2>
+  <p>Each store chooses how buyers pay. That choice decides who the <strong>merchant of record</strong> is: the
+  party that takes the money and answers for it.</p>
+  <h3>3a. Paid through JYT's payment services</h3>
+  <p>When a buyer pays through JYT's own payment services (for example our PayU, Stripe or crypto checkout),
+  <strong>JYT is the merchant of record</strong> for that payment. We hold the money, handle refunds to the buyer,
+  answer chargebacks, and account for the tax we collect on the sale. We then pay the seller and the maker as set
+  out in section 5.</p>
+  <h3>3b. Paid through the seller's own payment services</h3>
+  <p>A seller may connect their own payment account instead (for example their own PayU merchant account or their
+  own Stripe account). Then <strong>the seller is the merchant of record</strong> for those sales, and the seller
+  alone is responsible for:</p>
+  <ul>
+    <li>the payment provider's fees and terms;</li>
+    <li>refunds to buyers, chargebacks and disputes;</li>
+    <li>tax invoices, collecting and paying GST and any other tax on the sale;</li>
+    <li>paying any maker who ships or makes the order. JYT does not pay a maker for a sale whose money it never held.</li>
+  </ul>
+  <p>Because JYT does not hold this money, the 2% gateway charge does not apply. Instead we invoice you as set out in
+  section 4 ("Sellers using their own payment account").</p>
+
+  <h2>4. Charges</h2>
+  <ul>
+    <li><strong>Store fee on sales JYT collects:</strong> a payment-gateway charge (2% of the order total) and a
+      platform commission (15%), unless your written agreement with JYT sets a different rate. The fee is taken
+      out of your payout.</li>
+    <li><strong>Drop-ship lines:</strong> on a line a maker ships for you, the 15% commission is charged only on
+      your share of that line (the price before tax, less the maker's pay), not on the whole price. The 2% gateway
+      charge stays on the whole order.</li>
+    <li><strong>Cash on delivery:</strong> where offered, up to ₹15,000 per order, with a ₹200 charge to the buyer,
+      only to places the courier serves for cash collection.</li>
+    <li><strong>Shipping:</strong> the buyer's shipping charge pays the courier and is not part of your share.</li>
+    <li>Plan or subscription charges, where you have chosen a paid plan, are as listed on your plan.</li>
+  </ul>
+  <h3>Sellers using their own payment account</h3>
+  <ul>
+    <li><strong>On a dedicated JYT instance:</strong> only the platform fee for that instance, as agreed with you.</li>
+    <li><strong>Otherwise:</strong> a platform fee of <strong>₹1,000 a month</strong>.</li>
+    <li><strong>Plus, in either case, a 15% commission</strong> on sales to buyers JYT brought to your store, and on
+      goods made or shipped by makers JYT onboarded (for example, a maker who drop-ships for you).</li>
+    <li>We invoice these monthly. You pay the payment provider's own fees directly.</li>
+  </ul>
+  <p>Every charge appears in your partner portal before it is deducted.</p>
+
+  <h2>5. Getting paid</h2>
+  <h3>Sellers</h3>
+  <ul>
+    <li>For each sale JYT collected, you are owed the items' price after discounts and before tax, less the maker's
+      pay on drop-ship lines, less refunds to the buyer, less the store fee.</li>
+    <li>It becomes payable <strong>7 days after the whole order is delivered</strong>, so a return can be raised before
+      money leaves JYT.</li>
+    <li>Tax collected on the sale is not part of your share. JYT accounts for it as merchant of record.</li>
+  </ul>
+  <h3>Makers shipping for a seller (drop-ship)</h3>
+  <ul>
+    <li>The seller sets your pay for each product: either a share of the price (the seller keeps 15% to 20%) or a
+      fixed amount in rupees. You see it before you accept an order.</li>
+    <li>Your pay is fixed when you accept the order. If the order is changed afterwards (for example, a different
+      quantity), it is recalculated at the same rate.</li>
+    <li>You are owed it <strong>once the courier has the parcel</strong>.</li>
+    <li>Money already paid to you for an order outside JYT (for example by bank transfer) counts towards what you
+      are owed. You are never paid twice for the same order.</li>
+  </ul>
+  <h3>Everyone</h3>
+  <ul>
+    <li>We pay in Indian rupees into the bank account verified on your account.</li>
+    <li>If we pay you more than you are owed (for example, a buyer is refunded after your payout), we record the
+      difference and take it off your next payout.</li>
+    <li>We may hold a payment while we look into a complaint, a chargeback, a failed verification or suspected fraud,
+      and tell you why.</li>
+  </ul>
+
+  <h2>6. Returns and refunds</h2>
+  <ul>
+    <li>A buyer's return or refund on a sale is carried by the <strong>seller</strong>: it comes off the seller's share
+      of that sale. Where it is more than the seller's share, JYT carries the rest.</li>
+    <li>A maker who shipped the order as asked <strong>keeps their pay</strong> when the buyer returns it.</li>
+    <li>This does not cover goods that were faulty, not as described, or not what was ordered. The maker who made
+      or shipped them is responsible for those, and we may recover the cost from their payouts.</li>
+    <li>Refunds to the buyer go back the way they paid.</li>
+  </ul>
+
+  <h2>7. Drop-ship</h2>
+  <ul>
+    <li>Makers who ship for sellers are listed in the seller's directory by default. A maker can hide themselves at
+      any time. Orders already accepted stay with them.</li>
+    <li>A maker sees what to pack and where to send it, never the price the buyer paid. The buyer's address is shared
+      with the maker only to deliver the order, and must not be used for anything else.</li>
+    <li>A maker should accept a new order and book the courier pickup within 2 working days. We send a reminder
+      after 24 hours.</li>
+  </ul>
+
+  <h2>8. Your products and listings</h2>
+  <p>You keep the rights in your designs and photographs. You allow JYT to show, describe and promote them on JYT
+  stores, partner stores, marketplaces and our channels while they are listed, and for records afterwards. You
+  confirm you have the right to sell everything you list.</p>
+
+  <h2>9. Ending the arrangement</h2>
+  <p>You can stop selling or making through JYT at any time. Orders already placed are completed, and money owed
+  either way is settled. We may suspend or end your account for a breach of these terms, with notice where the law
+  requires it.</p>
+
+  <h2>10. Changes</h2>
+  <p>We will tell you at least 15 days before a change to these terms takes effect, by email or in your partner
+  portal, unless the law requires a change sooner. Charges never change for an order already placed.</p>
+
+  <h2>11. Law and disputes</h2>
+  <p>These terms are governed by the laws of India. Disputes are subject to the exclusive jurisdiction of the courts
+  at New Delhi. Before going to court, please raise the matter with us through our
+  <a href="/stakeholders/grievance">grievance process</a> and give us 30 days to resolve it.</p>
+`
+
 const TERMS_OF_SERVICE_HTML = `
   <h2>Introduction</h2>
   <p>
@@ -384,6 +555,11 @@ export const CONTENT_FALLBACKS: Record<string, ContentFallback> = {
     title: "Privacy policy.",
     subtitle: "How we collect, use, and protect your personal information.",
     html: PRIVACY_POLICY_HTML,
+  },
+  "seller-terms": {
+    title: "Seller and maker terms.",
+    subtitle: "Payments, merchant of record, charges, returns and verification for everyone who sells or makes through JYT.",
+    html: SELLER_TERMS_HTML,
   },
   "terms-of-service": {
     title: "Terms and conditions.",

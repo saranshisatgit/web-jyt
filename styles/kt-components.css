@@ -522,8 +522,8 @@
 .kt-footer-sky .aurora { inset: 20% -10% -40%; opacity: 0.5; }
 .kt-foot-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  gap: 60px;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+  gap: 48px;
 }
 .kt-foot-grid h4 {
   font-family: var(--font-mono);

@@ -37,6 +37,10 @@
     "ateliersPowered": "Ateliers powered",
     "wasPartOf": "Was part of",
     "company": "Company",
-    "poweredByMedo": "Powered by Medo · open source"
+    "poweredByMedo": "Powered by Medo · open source",
+    "legal": "Legal",
+    "sellerTerms": "Seller and maker terms",
+    "terms": "Terms and conditions",
+    "privacy": "Privacy policy"
   }
 }

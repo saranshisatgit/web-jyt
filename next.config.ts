@@ -76,6 +76,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/privacy-policy", destination: "/content/privacy-policy" },
       { source: "/terms-of-service", destination: "/content/terms-of-service" },
+      { source: "/seller-terms", destination: "/content/seller-terms" },
     ]
   },
 };
