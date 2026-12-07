@@ -176,7 +176,8 @@ const SELLER_TERMS_HTML = `
     <li><strong>Be honest about what you make</strong>, and pay and treat the people who make it fairly. No child or
       forced labour, ever.</li>
     <li><strong>Who holds the money:</strong> if the buyer pays through JYT, we hold it, handle refunds and tax, and pay
-      you. If you use your own payment account, all of that is yours to handle.</li>
+      you. If you use your own payment account, all of that is yours to handle, and you pay ₹1,000 a month (or your
+      dedicated instance's platform fee) plus 15% on buyers we bring and on work by makers we onboarded.</li>
     <li><strong>What we charge:</strong> 2% for payments and 15% commission on sales we collect, taken from your payout.
       When a maker ships for you, the 15% is only on your share.</li>
     <li><strong>When you get paid:</strong> sellers 7 days after the buyer has everything; makers once the courier
@@ -238,7 +239,8 @@ const SELLER_TERMS_HTML = `
     <li>tax invoices, collecting and paying GST and any other tax on the sale;</li>
     <li>paying any maker who ships or makes the order. JYT does not pay a maker for a sale whose money it never held.</li>
   </ul>
-  <p>JYT's store fee (section 4) still applies to these sales. We bill it to you, as your partner plan describes.</p>
+  <p>Because JYT does not hold this money, the 2% gateway charge does not apply. Instead we invoice you as set out in
+  section 4 ("Sellers using their own payment account").</p>
 
   <h2>4. Charges</h2>
   <ul>
@@ -252,6 +254,14 @@ const SELLER_TERMS_HTML = `
       only to places the courier serves for cash collection.</li>
     <li><strong>Shipping:</strong> the buyer's shipping charge pays the courier and is not part of your share.</li>
     <li>Plan or subscription charges, where you have chosen a paid plan, are as listed on your plan.</li>
+  </ul>
+  <h3>Sellers using their own payment account</h3>
+  <ul>
+    <li><strong>On a dedicated JYT instance:</strong> only the platform fee for that instance, as agreed with you.</li>
+    <li><strong>Otherwise:</strong> a platform fee of <strong>₹1,000 a month</strong>.</li>
+    <li><strong>Plus, in either case, a 15% commission</strong> on sales to buyers JYT brought to your store, and on
+      goods made or shipped by makers JYT onboarded (for example, a maker who drop-ships for you).</li>
+    <li>We invoice these monthly. You pay the payment provider's own fees directly.</li>
   </ul>
   <p>Every charge appears in your partner portal before it is deducted.</p>
 
