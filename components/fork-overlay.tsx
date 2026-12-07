@@ -62,6 +62,9 @@ export function ForkOverlay() {
   // A grievance form is a right, not a visit — nothing may stand between a
   // stakeholder and raising a grievance (B Corp PSG 3.1.1, easy accessibility).
   if (pathname?.startsWith('/stakeholders/grievance')) return null
+  // Legal pages are read from a signup form or a link in an email: the terms
+  // must be readable straight away, with nothing in front of them.
+  if (pathname === '/seller-terms' || pathname === '/terms-of-service' || pathname === '/privacy-policy') return null
   // The Melbourne stand posters are opened from a QR or a link at the stand — no gate.
   if (pathname?.startsWith('/melbourne')) return null
   // The House of Hands kit showcase is an internal reference page.
