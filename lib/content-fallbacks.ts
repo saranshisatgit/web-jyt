@@ -169,6 +169,21 @@ const SELLER_TERMS_HTML = `
   <a href="/terms-of-service">Terms and conditions</a> and <a href="/privacy-policy">Privacy policy</a>.
   By creating a partner account, or by selling, making or shipping through JYT, you accept them.</p>
 
+  <h2>The short version</h2>
+  <ul>
+    <li><strong>We check you first.</strong> For handwoven and handmade products we send someone to your location.
+      For everyone, a person on our team checks your details and products by hand.</li>
+    <li><strong>Be honest about what you make</strong>, and pay and treat the people who make it fairly. No child or
+      forced labour, ever.</li>
+    <li><strong>Who holds the money:</strong> if the buyer pays through JYT, we hold it, handle refunds and tax, and pay
+      you. If you use your own payment account, all of that is yours to handle.</li>
+    <li><strong>What we charge:</strong> 2% for payments and 15% commission on sales we collect, taken from your payout.
+      When a maker ships for you, the 15% is only on your share.</li>
+    <li><strong>When you get paid:</strong> sellers 7 days after the buyer has everything; makers once the courier
+      has the parcel.</li>
+    <li><strong>Returns:</strong> the seller carries them. A maker who shipped as asked keeps their pay.</li>
+  </ul>
+
   <h2>1. Who is who</h2>
   <ul>
     <li><strong>Seller</strong>: you run a store on JYT and sell to buyers.</li>
@@ -181,9 +196,17 @@ const SELLER_TERMS_HTML = `
 
   <h2>2. Verification before you sell or make</h2>
   <p>Textiles carry claims (handloom, hand-stitched, naturally dyed, organic) that buyers cannot check themselves.
-  So before a business sells or makes through JYT, we verify it, and that includes a <strong>physical
-  verification</strong>: we, or someone acting for us, visit or check the workshop, the people who do the work,
-  and where the materials come from. You agree to:</p>
+  So we check every business before it sells or makes through JYT:</p>
+  <ul>
+    <li><strong>Handwoven and handmade products: we send someone to your location.</strong> They visit your workshop
+      or home loom, meet the people who do the work, see the looms and tools, and look at where your yarn and dyes
+      come from.</li>
+    <li><strong>Every business: manual checks.</strong> A person on our team checks your identity, your tax
+      registration (GSTIN where you have one), your bank account and your address, and looks at your product
+      photos and descriptions before they go live.</li>
+    <li>We may check again when something important changes, or when we have reason to look again.</li>
+  </ul>
+  <p>You agree to:</p>
   <ul>
     <li>give true information about your business, your identity, your tax registration (GSTIN where you
       have one), your bank account and your workshop address, and keep it up to date;</li>

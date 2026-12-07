@@ -143,6 +143,14 @@ function SiteFooter() {
               <li><a href={`mailto:${brand.emails.founder}`}>{brand.emails.founder}</a></li>
             </ul>
           </div>
+          <div>
+            <h4>{t("footer.legal")}</h4>
+            <ul>
+              <li><Link href="/seller-terms">{t("footer.sellerTerms")}</Link></li>
+              <li><Link href="/terms-of-service">{t("footer.terms")}</Link></li>
+              <li><Link href="/privacy-policy">{t("footer.privacy")}</Link></li>
+            </ul>
+          </div>
         </div>
         <div className="kt-foot-affil">
           <span className="kt-eyebrow">{t("footer.wasPartOf")}</span>
