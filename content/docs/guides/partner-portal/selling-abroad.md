@@ -53,9 +53,8 @@ currency.
 - **Want a rounder price?** Click the cell and type your own, for example **$25**
   instead of $24.12, then **Save**. The **FX** mark goes away, and JYT never
   changes a price you typed.
-- **Changed your rupee price?** Look over the other columns afterwards. The
-  converted prices are not always redone when the rupee price changes, so type
-  the new ones where they look off.
+- **Change your rupee price** and the **FX** prices are converted again from the
+  new one a few moments later. Prices you typed yourself stay as you set them.
 
 A new product gets its converted prices a few moments after you publish it.
 
