@@ -6,7 +6,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Pricing',
   description:
-    'Pricing for artisans, brands, and designers — from a marketplace seat to a full production OS. Live conversion to your local currency.',
+    'Pay when you sell: no monthly fee when JYT takes the payment (2% + 15% commission), or ₹1,000 a month with your own payment account. Makers join free.',
 }
 
 export default function PricingLayout({ children }: { children: React.ReactNode }) {

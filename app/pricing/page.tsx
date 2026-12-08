@@ -3,156 +3,108 @@
 import React from 'react'
 import { Button } from '@medusajs/ui'
 import { Navbar } from '@/components/navbar'
-import { CheckIcon, MinusIcon } from '@heroicons/react/16/solid'
 import { useCurrency } from '@/app/context/currency-context'
-import { formatPrice, CURRENCIES } from '@/lib/currency'
+import { formatPrice } from '@/lib/currency'
 
-type FeatureValue = boolean | string
+// The standard pricing. Every figure here is the one in the seller and maker
+// terms (/seller-terms, section 4). Change the terms first, then this page,
+// never the other way round.
 
-type Feature = {
-  section: string
-  name: string
-  value: FeatureValue
-}
-
-type Tier = {
+type Plan = {
   name: string
   slug: string
-  description: string
-  // Anchor monthly price in INR. The featured "Professional" tier is the
-  // real subscription cost (₹2000). Other tiers scale around it. Display
-  // converts to the visitor's currency via lib/currency.
-  priceMonthlyInr: number
-  highlights: string[]
+  who: string
+  /** Monthly platform fee in INR; null = agreed with you. */
+  monthlyInr: number | null
+  charges: string[]
+  cta: { label: string; href: string }
   featured?: boolean
-  features: Feature[]
 }
 
-const TIERS: Tier[] = [
+const PLANS: Plan[] = [
   {
-    name: 'Marketplace',
-    slug: 'marketplace',
-    description: 'For artisans selling handcrafted pieces directly.',
-    priceMonthlyInr: 999,
-    highlights: [
-      'Customers through our marketplace',
-      'Checkout & payment integrations',
-      'Modern storefront, no setup',
-      'Basic inventory tracking',
+    name: 'JYT takes the payment',
+    slug: 'jyt-collects',
+    who: 'For most sellers. Buyers pay through JYT, and we pay you.',
+    monthlyInr: 0,
+    charges: [
+      '2% for payments, on the order total',
+      '15% commission, taken from your payout',
+      'When a maker ships for you, the 15% is only on your share',
+      'We handle refunds and tax on these sales',
+      'Paid 7 days after the buyer has everything',
     ],
-    features: [
-      { section: 'Commerce', name: 'Customer acquisition', value: true },
-      { section: 'Commerce', name: 'Payment integrations', value: 'Stripe, PayPal' },
-      { section: 'Commerce', name: 'Product listings', value: 'Up to 50' },
-      { section: 'Commerce', name: 'Storefront customization', value: 'Basic' },
-      { section: 'Inventory', name: 'Tracking', value: 'Basic' },
-      { section: 'Inventory', name: 'Sourcing tracking', value: false },
-      { section: 'Inventory', name: 'Partner network', value: false },
-      { section: 'Design', name: 'Design platform', value: false },
-      { section: 'Design', name: 'Production network', value: false },
-      { section: 'Support', name: 'Email support', value: true },
-      { section: 'Support', name: 'Priority support', value: false },
-    ],
-  },
-  {
-    name: 'Professional',
-    slug: 'professional',
-    description: 'For growing brands shipping with advanced ops.',
-    priceMonthlyInr: 2000,
+    cta: { label: 'Join as a seller', href: 'https://partner.jaalyantra.com/register' },
     featured: true,
-    highlights: [
-      'Everything in Marketplace',
-      'Full sourced inventory tracking',
-      'Advanced analytics',
-      'Multi-channel selling',
-      'Priority support',
-    ],
-    features: [
-      { section: 'Commerce', name: 'Customer acquisition', value: true },
-      { section: 'Commerce', name: 'Payment integrations', value: 'All major' },
-      { section: 'Commerce', name: 'Product listings', value: 'Up to 500' },
-      { section: 'Commerce', name: 'Storefront customization', value: 'Advanced' },
-      { section: 'Inventory', name: 'Tracking', value: 'Advanced' },
-      { section: 'Inventory', name: 'Sourcing tracking', value: 'Full' },
-      { section: 'Inventory', name: 'Partner network', value: 'Limited' },
-      { section: 'Design', name: 'Design platform', value: false },
-      { section: 'Design', name: 'Production network', value: false },
-      { section: 'Support', name: 'Email support', value: true },
-      { section: 'Support', name: 'Priority support', value: true },
-    ],
   },
   {
-    name: 'Designer',
-    slug: 'designer',
-    description: 'End-to-end production OS for textile creators.',
-    priceMonthlyInr: 6000,
-    highlights: [
-      'Everything in Professional',
-      'End-to-end design platform',
-      'Full partner production network',
-      'Manufacturing coordination',
-      'Dedicated account manager',
+    name: 'Your own payment account',
+    slug: 'own-payments',
+    who: 'For sellers who want the money straight into their own PayU or Stripe.',
+    monthlyInr: 1000,
+    charges: [
+      'A platform fee of ₹1,000 a month',
+      '15% on sales to buyers JYT brings you',
+      '15% on goods made or shipped by makers JYT onboarded',
+      "You pay your payment provider's own fees",
+      'Refunds, tax and paying makers are yours to handle',
     ],
-    features: [
-      { section: 'Commerce', name: 'Customer acquisition', value: true },
-      { section: 'Commerce', name: 'Payment integrations', value: 'All major' },
-      { section: 'Commerce', name: 'Product listings', value: 'Unlimited' },
-      { section: 'Commerce', name: 'Storefront customization', value: 'Full custom' },
-      { section: 'Inventory', name: 'Tracking', value: 'Enterprise' },
-      { section: 'Inventory', name: 'Sourcing tracking', value: 'Full' },
-      { section: 'Inventory', name: 'Partner network', value: 'Full' },
-      { section: 'Design', name: 'Design platform', value: 'Full' },
-      { section: 'Design', name: 'Production network', value: 'Full' },
-      { section: 'Support', name: 'Email support', value: true },
-      { section: 'Support', name: 'Priority support', value: true },
+    cta: { label: 'Talk to us', href: '/contact' },
+  },
+  {
+    name: 'Your own JYT instance',
+    slug: 'dedicated',
+    who: 'For larger brands that want their own copy of the platform.',
+    monthlyInr: null,
+    charges: [
+      'A platform fee for the instance, agreed with you',
+      '15% on sales to buyers JYT brings you',
+      '15% on goods made or shipped by makers JYT onboarded',
+      'Your own payment account and domain',
     ],
+    cta: { label: 'Talk to us', href: '/contact' },
   },
 ]
 
 const FAQ: { q: string; a: string }[] = [
   {
-    q: 'Can I switch tiers later?',
-    a: 'Yes — upgrade or downgrade any time from the admin. We pro-rate the difference.',
+    q: 'Who counts as a buyer JYT brings?',
+    a: "Anyone who buys through us: on JYT's own store, through a partner who sells through JYT, or through our references and referral links.",
   },
   {
-    q: 'Do you take a cut of marketplace sales?',
-    a: 'Marketplace plan: 3% transaction fee on top of the subscription. Professional and Designer: zero transaction cut.',
+    q: 'Which makers count as onboarded by JYT?',
+    a: 'Makers we found, checked and brought onto the platform. Today that is every maker on JYT.',
   },
   {
-    q: 'What if I outgrow Designer?',
-    a: 'We have an Enterprise tier with custom workflow, white-glove onboarding, and on-prem options. Talk to us.',
+    q: 'How do I pay the monthly fee and commission on my own payment account?',
+    a: 'We add them up once a month. We take them first from anything JYT owes you, and send you a payment link for the rest.',
   },
   {
-    q: 'Is there a free trial?',
-    a: 'Marketplace and Professional both have a 14-day free trial. Designer is by invite — book a demo.',
+    q: 'Do makers pay anything to join?',
+    a: "No. A maker is paid what the seller agreed for each product, once the courier has the parcel. A maker who shipped as asked keeps their pay if the buyer returns it.",
   },
   {
-    q: 'How does billing work?',
-    a: 'Monthly or annual. Annual gets you 2 months free. We bill in INR, USD, EUR, GBP, and AUD — your prices above are shown in your local currency automatically.',
+    q: 'Who carries returns?',
+    a: "The seller. When JYT took the payment, we cover anything beyond the seller's share.",
+  },
+  {
+    q: 'Can the prices change?',
+    a: 'Only with 15 days notice. The full rules are in our seller and maker terms.',
   },
 ]
-
-const SECTIONS_ORDER = ['Commerce', 'Inventory', 'Design', 'Support'] as const
 
 export default function Pricing() {
   return (
     <main>
       <Navbar />
       <Hero />
-      <Tiers />
-      <Compare />
+      <Plans />
       <Faq />
     </main>
   )
 }
 
 function Hero() {
-  const currency = useCurrency()
-  // Build a "Yours · others" list so the visitor sees their currency first.
-  const others = Object.values(CURRENCIES)
-    .filter((c) => c.code !== currency.code)
-    .map((c) => c.code)
-    .join(' · ')
   return (
     <section className="kt-hero">
       <div className="container">
@@ -163,21 +115,18 @@ function Hero() {
               Pricing
             </span>
             <h1 className="kt-display xl" style={{ marginTop: '32px', marginBottom: '24px' }}>
-              Pricing built for <em>ateliers and brands</em>.
+              Simple pricing, <em>written down</em>.
             </h1>
-            <p
-              className="muted"
-              style={{ fontSize: '21px', maxWidth: '680px', lineHeight: 1.45, margin: 0 }}
-            >
-              Start at the marketplace. Grow into a full production OS as you ship more. Switch tiers
-              whenever you outgrow one.
+            <p className="muted" style={{ fontSize: '21px', maxWidth: '680px', lineHeight: 1.45, margin: 0 }}>
+              No sign-up fee and no listing fee. Let JYT take the payment and pay nothing a month, or keep your
+              own payment account for a small monthly fee.
             </p>
           </div>
           <aside className="kt-hero-side">
-            <div className="row"><span className="k">Plans</span><span className="v">3</span></div>
-            <div className="row"><span className="k">Yours</span><span className="v">{currency.symbol} {currency.code}</span></div>
-            <div className="row"><span className="k">Also</span><span className="v" style={{ fontSize: '14px', fontFamily: 'var(--font-mono)' }}>{others}</span></div>
-            <div className="row"><span className="k">Trial</span><span className="v">14 days</span></div>
+            <div className="row"><span className="k">Monthly</span><span className="v">₹0 or ₹1,000</span></div>
+            <div className="row"><span className="k">Commission</span><span className="v">15%</span></div>
+            <div className="row"><span className="k">Payments</span><span className="v">2%</span></div>
+            <div className="row"><span className="k">Makers</span><span className="v">Free</span></div>
           </aside>
         </div>
       </div>
@@ -185,142 +134,72 @@ function Hero() {
   )
 }
 
-function Tiers() {
+function Price({ inr }: { inr: number | null }) {
   const currency = useCurrency()
+  if (inr === null) {
+    return <span style={{ fontSize: '40px' }}>Agreed with you</span>
+  }
   return (
-    <section className="kt-section" id="tiers">
+    <>
+      {`₹${inr.toLocaleString('en-IN')}`}
+      <span style={{ fontSize: '18px', color: 'var(--ink-soft)', fontFamily: 'var(--font-sans)', marginLeft: '8px' }}>
+        / month
+      </span>
+      {inr > 0 && currency.code !== 'INR' ? (
+        <span
+          className="muted"
+          style={{ display: 'block', fontSize: '14px', fontFamily: 'var(--font-sans)', marginTop: '8px' }}
+        >
+          about {formatPrice(inr, currency)}, billed in rupees
+        </span>
+      ) : null}
+    </>
+  )
+}
+
+function Plans() {
+  return (
+    <section className="kt-section" id="plans">
       <div className="container">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {TIERS.map((tier) => (
+          {PLANS.map((plan) => (
             <article
-              key={tier.slug}
-              className={`kt-card${tier.featured ? ' accent' : ''}`}
-              style={tier.featured ? undefined : { background: 'var(--cream)' }}
+              key={plan.slug}
+              className={`kt-card${plan.featured ? ' accent' : ''}`}
+              style={plan.featured ? undefined : { background: 'var(--cream)' }}
             >
               <div className="kt-meta" style={{ color: 'var(--accent-deep)', letterSpacing: '0.14em' }}>
-                {tier.name}
+                {plan.name}
               </div>
               <div
                 className="serif"
-                style={{
-                  fontSize: '72px',
-                  lineHeight: 0.95,
-                  letterSpacing: '-0.02em',
-                  margin: '16px 0 8px',
-                }}
+                style={{ fontSize: '72px', lineHeight: 0.95, letterSpacing: '-0.02em', margin: '16px 0 8px' }}
               >
-                {formatPrice(tier.priceMonthlyInr, currency)}
-                <span style={{ fontSize: '18px', color: 'var(--ink-soft)', fontFamily: 'var(--font-sans)', marginLeft: '8px' }}>
-                  / mo
-                </span>
+                <Price inr={plan.monthlyInr} />
               </div>
               <p className="muted" style={{ fontSize: '15px', margin: '0 0 24px' }}>
-                {tier.description}
+                {plan.who}
               </p>
               <ul className="kt-dash-list" style={{ marginBottom: '32px' }}>
-                {tier.highlights.map((h) => (
-                  <li key={h}>{h}</li>
+                {plan.charges.map((c) => (
+                  <li key={c}>{c}</li>
                 ))}
               </ul>
-              <Button asChild variant={tier.featured ? 'primary' : 'secondary'}>
-                <a href="/contact" style={{ marginTop: 'auto' }}>
-                  {tier.featured ? 'Start free trial' : 'Talk to us'}
+              <Button asChild variant={plan.featured ? 'primary' : 'secondary'}>
+                <a href={plan.cta.href} style={{ marginTop: 'auto' }}>
+                  {plan.cta.label}
                 </a>
               </Button>
             </article>
           ))}
         </div>
+        <p className="muted" style={{ fontSize: '14px', marginTop: '32px' }}>
+          Every charge shows in your partner portal before it is taken. The full rules are in
+          our <a href="/seller-terms" style={{ textDecoration: 'underline' }}>seller and maker terms</a>.
+        </p>
       </div>
     </section>
   )
-}
-
-function Compare() {
-  return (
-    <section className="kt-section" id="compare">
-      <div className="container">
-        <div className="kt-section-head">
-          <div className="kt-eyebrow">Side by side</div>
-          <h2 className="kt-display m">Every feature, <em>every tier</em>.</h2>
-        </div>
-        <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: '720px' }}>
-            <thead>
-              <tr>
-                <th style={cellStyle({ head: true, first: true })}> </th>
-                {TIERS.map((t) => (
-                  <th key={t.slug} style={cellStyle({ head: true })}>
-                    <span className="kt-meta" style={{ color: 'var(--ink)' }}>{t.name}</span>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {SECTIONS_ORDER.map((section) => {
-                const rows = TIERS[0].features.filter((f) => f.section === section)
-                return (
-                  <React.Fragment key={section}>
-                    <tr>
-                      <td colSpan={TIERS.length + 1} style={sectionRowStyle}>
-                        {section}
-                      </td>
-                    </tr>
-                    {rows.map((row) => (
-                      <tr key={`${section}-${row.name}`}>
-                        <td style={cellStyle({ first: true })}>{row.name}</td>
-                        {TIERS.map((t) => {
-                          const f = t.features.find((x) => x.section === section && x.name === row.name)
-                          return (
-                            <td key={`${t.slug}-${row.name}`} style={cellStyle()}>
-                              <FeatureCell value={f?.value} />
-                            </td>
-                          )
-                        })}
-                      </tr>
-                    ))}
-                  </React.Fragment>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function FeatureCell({ value }: { value: FeatureValue | undefined }) {
-  if (value === undefined || value === false) {
-    return <MinusIcon className="size-4" style={{ color: 'var(--ink-mute)', display: 'inline-block' }} />
-  }
-  if (value === true) {
-    return <CheckIcon className="size-4" style={{ color: 'var(--accent-deep)', display: 'inline-block' }} />
-  }
-  return (
-    <span className="muted" style={{ fontSize: '14px' }}>
-      {value}
-    </span>
-  )
-}
-
-const cellStyle = (opts: { head?: boolean; first?: boolean } = {}): React.CSSProperties => ({
-  padding: '16px 20px',
-  textAlign: opts.first ? 'left' : 'center',
-  borderBottom: '1px solid var(--rule-soft)',
-  verticalAlign: 'middle',
-  fontSize: '15px',
-  ...(opts.head ? { borderBottom: '2px solid var(--ink)', paddingBottom: '20px' } : {}),
-})
-
-const sectionRowStyle: React.CSSProperties = {
-  padding: '20px 0 8px',
-  fontFamily: 'var(--font-mono)',
-  fontSize: '11px',
-  letterSpacing: '0.14em',
-  textTransform: 'uppercase',
-  color: 'var(--accent-deep)',
-  borderTop: '1px solid var(--rule)',
-  borderBottom: 'none',
 }
 
 function Faq() {
