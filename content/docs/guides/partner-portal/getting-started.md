@@ -160,7 +160,10 @@ away. For every setting in the editor, see the
 
 ## What next
 
-- **Add your products:** [Quick add a product](/docs/guides/partner-portal/quick-add-product)
+- **You weave?** [Start here if you are a weaver](/docs/guides/partner-portal/weaver-start-here)
+- **Add your products:** [Add your products](/docs/guides/partner-portal/add-products), or [Quick add](/docs/guides/partner-portal/quick-add-product) for a single piece
+- **Sell abroad:** [Currencies and regions](/docs/guides/partner-portal/selling-abroad)
+- **Weave for other studios:** [Take weaving work](/docs/guides/partner-portal/take-weaving-work)
 - **See how and when you are paid:** [Getting paid](/docs/guides/partner-portal/getting-paid)
 - **Choose a plan:** [Subscription plans](/docs/guides/partner-portal/subscription-plans)
 - **Stuck?** [Troubleshooting](/docs/guides/partner-portal/troubleshooting)
