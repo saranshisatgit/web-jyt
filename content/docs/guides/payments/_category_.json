@@ -1,0 +1,8 @@
+{
+  "label": "Payments (admin)",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "For admins: recording money we pay partners and suppliers, without paying anyone twice."
+  }
+}
