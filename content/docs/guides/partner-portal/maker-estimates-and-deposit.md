@@ -149,6 +149,11 @@ Change anything you need, then choose:
 
 Choose **Send estimate**. Your price **holds for 14 days**.
 
+> **What you receive.** JYT keeps **15% of your price**, taken from your pay for
+> the job. The form shows it before you send: quote ₹10,000 and you receive
+> ₹8,500. The producer pays exactly the price you quoted. See
+> [Your plan and your monthly bill](./plan-and-monthly-bill.md#for-makers).
+
 ### 2. Your estimate is accepted
 
 When the producer accepts your estimate and pays their deposit, you get a
