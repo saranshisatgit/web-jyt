@@ -18,7 +18,7 @@ make things for other partners).
 |---|---|---|
 | Monthly fee | ₹0 | ₹1,000 a month, or **₹10,000 a year** (two months free) |
 | Who your buyers pay | JYT | Your own PayU or Stripe |
-| JYT's share | 2% payment cost + 15% commission | 15% on sales to buyers JYT brings you |
+| JYT's share | 2% payment cost + 15% commission | 15% on sales through your JYT store, and to buyers JYT brings you |
 | How you pay it | Taken from your payout. Nothing to pay separately | **One bill a month** (below) |
 | Producer tools (ask makers, have your designs made) | No | Yes |
 
@@ -39,8 +39,9 @@ we add up the month before and send you one bill.
 
 - **Your plan**, if it renewed that month. Monthly: ₹1,000. Yearly: ₹10,000,
   only in the month it renews.
-- **15% on each sale** to a buyer JYT brought you that was paid into your own
-  account that month. Each line names the order.
+- **15% on each sale** paid into your own account that month, when the sale
+  came through your JYT store or from a buyer JYT brought you. Each line names
+  the order.
 - **Offers**, if you have any, taken off (see below).
 
 The 2% payment cost is **never** on your bill. You pay your own provider for
