@@ -21,6 +21,7 @@ const staticPages: Array<{ path: string; priority: number; changeFrequency: 'mon
   { path: '/privacy-policy', priority: 0.3, changeFrequency: 'yearly' },
   { path: '/terms-of-service', priority: 0.3, changeFrequency: 'yearly' },
   { path: '/seller-terms', priority: 0.4, changeFrequency: 'yearly' },
+  { path: '/supply-terms', priority: 0.4, changeFrequency: 'yearly' },
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
