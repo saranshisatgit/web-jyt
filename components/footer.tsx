@@ -147,6 +147,7 @@ function SiteFooter() {
             <h4>{t("footer.legal")}</h4>
             <ul>
               <li><Link href="/seller-terms">{t("footer.sellerTerms")}</Link></li>
+              <li><Link href="/supply-terms">{t("footer.supplyTerms")}</Link></li>
               <li><Link href="/terms-of-service">{t("footer.terms")}</Link></li>
               <li><Link href="/privacy-policy">{t("footer.privacy")}</Link></li>
             </ul>

@@ -333,6 +333,120 @@ const SELLER_TERMS_HTML = `
   <a href="/stakeholders/grievance">grievance process</a> and give us 30 days to resolve it.</p>
 `
 
+const SUPPLY_TERMS_HTML = `
+  <p><em>Last updated 9 December 2026.</em> These terms apply to every business that makes or supplies goods
+  <strong>for</strong> Jaal Yantra Textiles Pvt. Ltd. ("JYT", "we"): weavers, workshops, producers, manufacturers
+  and material suppliers who take our inventory orders or production runs. They cover work done for JYT, not
+  selling to buyers. Selling is covered by our <a href="/seller-terms">Seller and maker terms</a>. These terms sit
+  alongside those, our general <a href="/terms-of-service">Terms and conditions</a> and our
+  <a href="/privacy-policy">Privacy policy</a>. By accepting these terms in your partner portal or app, or by
+  accepting an order or production run from JYT, you accept them.</p>
+
+  <h2>The short version</h2>
+  <ul>
+    <li><strong>Every job is in writing.</strong> Each order or production run shows what to make, how many, the
+      price and the date. Accepting it is your agreement.</li>
+    <li><strong>We check quality when goods arrive.</strong> Pieces that fail are remade or repaired at your cost.
+      If that can't be done, we don't pay for those pieces.</li>
+    <li><strong>You are paid within 15 days</strong> of the goods reaching us and passing the quality check.</li>
+    <li><strong>Our designs stay ours.</strong> Designs, patterns, samples and photos we give you belong to JYT or
+      our customer. You may not make or sell them for anyone else unless we agree in writing.</li>
+    <li><strong>Our materials stay ours.</strong> Use them only for our job and return what's left.</li>
+    <li><strong>Fair work.</strong> Pay your people fairly and on time. No child or forced labour, ever.</li>
+  </ul>
+
+  <h2>1. Who this is for</h2>
+  <ul>
+    <li><strong>Supplier</strong>: you sell us materials or goods through an inventory order (for example yarn,
+      fabric, trims or finished pieces).</li>
+    <li><strong>Maker</strong>: you make goods for us through a production run: to our design, from our sample,
+      or as job work on material we give you.</li>
+  </ul>
+  <p>One business can be a supplier, a maker and a seller at the same time. The terms for each role apply to that
+  part of your work.</p>
+
+  <h2>2. Orders and production runs</h2>
+  <ul>
+    <li>Every job comes as an inventory order or production run in your partner portal or app. It says what to
+      make or supply, the quantity, the specification or sample to match, the price and the date we need it.</li>
+    <li>When you accept a job, that is a firm agreement at that price. The price does not change for that job
+      unless we both agree in the portal.</li>
+    <li>If anything changes (quantity, design, date), we agree it in the portal so both sides have the same record.</li>
+    <li>If you see you will be late, tell us as soon as you know. We will agree a new date with you.</li>
+  </ul>
+
+  <h2>3. Materials we give you</h2>
+  <ul>
+    <li>Yarn, fabric, trims or anything else we send you for a job stays JYT's property until it is made up into
+      the goods we ordered.</li>
+    <li>Use it only for our job. Record what you use in the portal or app, and return what is left over when
+      the job is done.</li>
+    <li>Material lost or damaged while in your care, beyond the normal wastage agreed for the job, is at your cost.
+      We may take it off what we owe you.</li>
+  </ul>
+
+  <h2>4. Delivery</h2>
+  <ul>
+    <li>Pack goods well and send them to the address on the order, by the date on it.</li>
+    <li>Goods stay your responsibility until they reach us. A courier booking or dispatch is not delivery.</li>
+    <li>When goods arrive we count them and record what came. If less arrives than was sent, we sort it out with
+      you and the courier. We pay only for what reached us.</li>
+  </ul>
+
+  <h2>5. Quality check</h2>
+  <ul>
+    <li>We check every delivery when it arrives, against the order, the specification and any approved sample.</li>
+    <li>If pieces fail, we tell you which and why, with photos. You remake or repair them <strong>at your
+      cost</strong>, within the time we agree with you.</li>
+    <li>If they can't be remade or repaired, or are not done in the agreed time, <strong>we don't pay for those
+      pieces</strong>. You collect them, or we send them back at your cost.</li>
+    <li>Goods that pass are paid for as set out in section 6.</li>
+  </ul>
+
+  <h2>6. Getting paid</h2>
+  <ul>
+    <li>You are paid for the pieces that passed the quality check, at the price on the job,
+      <strong>within 15 days</strong> of the goods reaching us and passing the check.</li>
+    <li>We pay in Indian rupees into the bank account verified on your account. If you are registered for GST,
+      send a tax invoice for the job. Payment follows the invoice.</li>
+    <li>Any advance we paid for the job counts towards what you are owed. You are never paid twice for the
+      same work.</li>
+    <li>If you owe us money (for example for lost material or an overpayment), we may take it off what we owe you,
+      and show it in your portal.</li>
+    <li>We may hold a payment while we look into a quality dispute, a shortfall or suspected fraud, and tell you why.</li>
+  </ul>
+
+  <h2>7. Designs, samples and confidentiality</h2>
+  <ul>
+    <li>Designs, patterns, tech packs, samples, artwork and photos we give you, and the goods made from them, belong to
+      JYT or to our customer.</li>
+    <li>Keep them confidential. Don't make, sell, show or share them, or anything closely copied from them, for anyone
+      else, unless JYT agrees in writing first. Extra pieces and seconds made to our designs are included.</li>
+    <li>Return samples and patterns when we ask.</li>
+    <li>Your own designs, techniques and skills stay yours. We may say that you made the work we sell, so buyers know
+      who made it.</li>
+  </ul>
+
+  <h2>8. Fair work and verification</h2>
+  <p>Section 2 of the <a href="/seller-terms">Seller and maker terms</a> (verification, honest descriptions, fair pay,
+  no child or forced labour) applies to work you do for JYT too. Tell us before you hand any part of our job to another
+  workshop.</p>
+
+  <h2>9. Ending the arrangement</h2>
+  <p>You can stop taking work from JYT at any time. Jobs you have already accepted are finished, or the change is agreed
+  with us. Our materials are returned, and money owed either way is settled. We may stop sending you work, or end the
+  arrangement, for a breach of these terms.</p>
+
+  <h2>10. Changes</h2>
+  <p>We will tell you at least 15 days before a change to these terms takes effect, by email or in your partner portal,
+  unless the law requires a change sooner. A change never alters a job you have already accepted.</p>
+
+  <h2>11. Law and disputes</h2>
+  <p>These terms are governed by the laws of India. Disputes are subject to the exclusive jurisdiction of the courts at
+  New Delhi. Before going to court, please raise the matter with us through our
+  <a href="/stakeholders/grievance">grievance process</a> and give us 30 days to resolve it.</p>
+`
+
 const TERMS_OF_SERVICE_HTML = `
   <h2>Introduction</h2>
   <p>
@@ -560,6 +674,11 @@ export const CONTENT_FALLBACKS: Record<string, ContentFallback> = {
     title: "Seller and maker terms.",
     subtitle: "Payments, merchant of record, charges, returns and verification for everyone who sells or makes through JYT.",
     html: SELLER_TERMS_HTML,
+  },
+  "supply-terms": {
+    title: "Making and supplying for JYT.",
+    subtitle: "Orders, quality checks, payment, designs and materials for everyone who makes or supplies goods for JYT.",
+    html: SUPPLY_TERMS_HTML,
   },
   "terms-of-service": {
     title: "Terms and conditions.",
