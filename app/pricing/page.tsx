@@ -43,8 +43,8 @@ const PLANS: Plan[] = [
     who: 'For sellers who want the money straight into their own PayU or Stripe.',
     monthlyInr: 1000,
     charges: [
-      'A platform fee of ₹1,000 a month',
-      '15% on sales to buyers JYT brings you',
+      'A platform fee of ₹1,000 a month, or ₹10,000 a year',
+      '15% on sales through your JYT store, and to buyers JYT brings you',
       '15% on goods made or shipped by makers JYT onboarded',
       "You pay your payment provider's own fees",
       'Refunds, tax and paying makers are yours to handle',
@@ -74,6 +74,10 @@ const FAQ: { q: string; a: string }[] = [
   {
     q: 'Which makers count as onboarded by JYT?',
     a: 'Makers we found, checked and brought onto the platform. Today that is every maker on JYT.',
+  },
+  {
+    q: 'On my own payment account, which sales does the 15% cover?',
+    a: 'Sales made through your JYT store, and sales to buyers JYT brings you. Payment costs are never on it: you pay your own provider for those.',
   },
   {
     q: 'How do I pay the monthly fee and commission on my own payment account?',
