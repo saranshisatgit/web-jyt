@@ -519,7 +519,7 @@
           "Ask makers for estimates and compare them",
           "Pay a deposit to start, the balance after your quality check",
           "No commission on a maker's job: the price you accept is what you pay",
-          "Shipping through JYT included"
+          "5 shipments a month through JYT included"
         ],
         "cta": { "label": "Sign up as a producer", "href": "https://partner.jaalyantra.com/register" }
       },
@@ -547,7 +547,7 @@
         "features": [
           "2% for payments, on the order total",
           "15% commission, taken from your payout",
-          "Shipping not included: using our shipping, the courier cost is charged per parcel",
+          "Shipping not included: through our shipping, the courier cost is charged per parcel",
           "We handle refunds and tax on these sales",
           "Paid 7 days after the buyer has everything"
         ],
@@ -563,7 +563,7 @@
         "features": [
           "15% on sales through your JYT store, and to buyers JYT brings you",
           "15% on goods made or shipped by makers JYT onboarded",
-          "Shipping through JYT included",
+          "5 shipments a month through JYT included",
           "You pay your payment provider's own fees",
           "Refunds, tax and paying makers are yours"
         ],

@@ -17,6 +17,7 @@ make things for other partners).
 | | **JYT takes the payment** | **Your own payment account** |
 |---|---|---|
 | Monthly fee | ₹0 | ₹1,000 a month, or **₹10,000 a year** (two months free) |
+| Shipping through JYT | Courier cost charged per parcel | **5 shipments a month included**, then courier cost per parcel on the bill |
 | Who your buyers pay | JYT | Your own PayU or Stripe |
 | JYT's share | 2% payment cost + 15% commission | 15% on sales through your JYT store, and to buyers JYT brings you |
 | How you pay it | Taken from your payout. Nothing to pay separately | **One bill a month** (below) |

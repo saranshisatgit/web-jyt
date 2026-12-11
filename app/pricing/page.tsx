@@ -31,6 +31,7 @@ const PLANS: Plan[] = [
     charges: [
       '2% for payments, on the order total',
       '15% commission, taken from your payout',
+      'Shipping not included: through our shipping, the courier cost is charged per parcel',
       'When a maker ships for you, the 15% is only on your share',
       'We handle refunds and tax on these sales',
       'Paid 7 days after the buyer has everything',
@@ -45,6 +46,7 @@ const PLANS: Plan[] = [
     monthlyInr: 1000,
     charges: [
       'A platform fee of ₹1,000 a month, or ₹10,000 a year',
+      '5 shipments a month through JYT included',
       '15% on sales through your JYT store, and to buyers JYT brings you',
       '15% on goods made or shipped by makers JYT onboarded',
       "You pay your payment provider's own fees",
