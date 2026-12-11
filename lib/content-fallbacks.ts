@@ -261,8 +261,9 @@ const SELLER_TERMS_HTML = `
     <li><strong>On a dedicated JYT instance:</strong> only the platform fee for that instance, as agreed with you.</li>
     <li><strong>Otherwise:</strong> a platform fee of <strong>₹1,000 a month</strong>.</li>
     <li><strong>Shipping:</strong> the ₹1,000 plan includes <strong>5 shipments a month</strong> through JYT's
-      shipping. Unused shipments do not carry over. Each shipment after the fifth in a month is charged at the
-      courier cost on your monthly bill.</li>
+      shipping, each weighing up to <strong>1 kg</strong>. Unused shipments do not carry over. A parcel over 1 kg,
+      and each shipment after the fifth in a month, is charged at the courier cost on your monthly bill. This
+      applies to parcels shipped from 1 January 2027.</li>
     <li><strong>Plus, in either case, a 15% commission</strong> on sales to buyers JYT brought to your store, and on
       goods made or shipped by makers JYT onboarded (for example, a maker who drop-ships for you).</li>
     <li>We invoice these monthly. You pay the payment provider's own fees directly.</li>

@@ -46,7 +46,7 @@ const PLANS: Plan[] = [
     monthlyInr: 1000,
     charges: [
       'A platform fee of ₹1,000 a month, or ₹10,000 a year',
-      '5 shipments a month through JYT included',
+      '5 shipments a month through JYT included (up to 1 kg each)',
       '15% on sales through your JYT store, and to buyers JYT brings you',
       '15% on goods made or shipped by makers JYT onboarded',
       "You pay your payment provider's own fees",
