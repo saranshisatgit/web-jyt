@@ -334,9 +334,14 @@
     "eyebrow": "The product, live",
     "title": "One system. Every surface.",
     "lead": "Design, production, inventory and storefront — the real screens, running.",
+    "layout": "screens",
+    "autoplayMs": 6500,
     "surfaces": [
       {
         "stage": "Admin",
+        "screenshot": "/docs-img/guides/producer-estimates/06-producer-compare.png",
+        "address": "Luna · Designs · Maker estimates",
+        "mock": "production",
         "title": "For the brand.",
         "blurb": "Run the whole operation from one place — design through fulfilment, without a spreadsheet in sight.",
         "items": ["Design boards & collections", "Production tasks & routing", "Inventory by location", "Orders, payments, fulfilment"],
@@ -348,6 +353,9 @@
       },
       {
         "stage": "Partners",
+        "screenshot": "/docs-img/guides/producer-estimates/12-maker-job.png",
+        "address": "Luna partner app · Job #344",
+        "mock": "chat",
         "title": "For the makers.",
         "blurb": "Work lands on their phone — accept, update, get paid. No portals to learn, no middlemen.",
         "items": ["Mobile-first portal", "Task accept / decline", "Live progress & chat", "Payouts in their currency"],
@@ -359,6 +367,9 @@
       },
       {
         "stage": "Storefront",
+        "screenshot": "/storefront-previews/jayruparam-and-sons.png",
+        "address": "Your shop · your own domain",
+        "mock": "orders",
         "title": "For the wearer.",
         "blurb": "A storefront on their own domain — with the maker's name on every product page.",
         "items": ["Headless e-commerce", "Product passport per SKU", "Instagram & FB sync", "Custom domains"],

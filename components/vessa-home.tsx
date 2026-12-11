@@ -23,6 +23,7 @@ import { HandoffArt, ThreadDrop } from '@/components/thread-art'
 import { HomeHero } from '@/components/home-hero'
 import { ProblemBands, ProblemCards } from '@/components/problem-cards'
 import { FeaturesPanels } from '@/components/features-panels'
+import { HowScreens } from '@/components/how-screens'
 import type { HomeContent, JournalTeaser } from '@/lib/home-content'
 
 /**
@@ -446,6 +447,10 @@ export function VessaHome({
             <ArrowRight aria-hidden />
           </Link>
 
+          {HOW.layout === 'screens' ? (
+            <HowScreens how={HOW} />
+          ) : (
+            <>
           <div className="tabbar" role="tablist" aria-label="Surfaces">
             {SURFACES.map((surf, i) => (
               <button
@@ -488,6 +493,8 @@ export function VessaHome({
               </div>
             </div>
           </div>
+            </>
+          )}
         </section>
 
 
