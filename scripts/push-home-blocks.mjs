@@ -124,6 +124,23 @@ const OURS = [
   { type: 'Pixelation', name: 'Pixelation Section', cmsType: FEATURE, content: home.pixelation },
 ]
 
+// Translations (data/home-i18n.json, keyed locale → section) ride on each
+// block as `i18n: { "it-IT": overlay, … }`, editable in the CMS with the rest.
+const I18N_PATH = resolve(ROOT, 'data/home-i18n.json')
+const homeI18n = existsSync(I18N_PATH) ? JSON.parse(readFileSync(I18N_PATH, 'utf8')) : {}
+const SECTION_KEY = {
+  Hero: 'hero', Problem: 'problem', Features: 'features', Trace: 'trace', HowItWorks: 'how', Bento: 'bento',
+  Testimonial: 'brands', Pricing: 'pricing', Capture: 'capture', Faq: 'faq', Plate: 'plate', Journey: 'journey',
+  MegaMenu: 'megaMenu', AboutMenu: 'aboutMenu', Pixelation: 'pixelation',
+}
+for (const block of OURS) {
+  const key = SECTION_KEY[block.type]
+  const i18n = Object.fromEntries(
+    Object.entries(homeI18n).filter(([, sections]) => sections?.[key] !== undefined).map(([loc, sections]) => [loc, sections[key]])
+  )
+  if (Object.keys(i18n).length) block.content = { ...block.content, i18n }
+}
+
 // The types we own on the page: registered ones by type, Feature ones by name.
 const isOurs = (b) => OURS.some((o) => o.cmsType === b.type && o.name === b.name)
 const orderOf = (block) => OURS.indexOf(block) + 1

@@ -293,6 +293,7 @@
     "lead": "Real pieces from the shop, with the people and materials behind each one.",
     "layout": "stories",
     "storyLabel": "Production story",
+    "storyOkLabel": "✓ Traced",
     "stories": [
       {
         "title": "Handwoven Shawl",

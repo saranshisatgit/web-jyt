@@ -1,9 +1,12 @@
 'use client'
 
 import { ThemeToggle } from '@/components/theme-toggle'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { useBrand } from '@/app/context/brand-context'
+import { useLocale } from '@/app/context/locale-context'
+import { localize, sectionOverlay } from '@/lib/home-i18n'
+import { DEFAULT_LOCALE } from '@/lib/i18n/config'
 import { PixelMosaic } from '@/components/journey-pixel-draw'
 import homeBlocks from '@/data/home-blocks.json'
 
@@ -23,26 +26,34 @@ export type VessaNavItem = { href: string; label: string; mega?: MegaKey }
 
 type MegaItem = { href: string; t: string; d: string; img: string }
 
-// The mega menus, keyed by which nav trigger opens them — from the JSON.
-const MENUS: Record<MegaKey, MegaItem[]> = {
-  solutions: homeBlocks.megaMenu.map((m) => ({
-    href: m.href,
-    t: m.title,
-    d: m.description,
-    img: m.image,
-  })),
-  about: homeBlocks.aboutMenu.map((m) => ({
-    href: m.href,
-    t: m.title,
-    d: m.description,
-    img: m.image,
-  })),
+// The mega menus, keyed by which nav trigger opens them — from the JSON,
+// in the visitor's language when data/home-i18n.json has it.
+function menusFor(locale: string): Record<MegaKey, MegaItem[]> {
+  const pick = (key: 'megaMenu' | 'aboutMenu') =>
+    localize(homeBlocks[key], sectionOverlay(locale, key)).map((m) => ({
+      href: m.href,
+      t: m.title,
+      d: m.description,
+      img: m.image,
+    }))
+  return { solutions: pick('megaMenu'), about: pick('aboutMenu') }
 }
 
-const megaKeys = Object.keys(MENUS) as MegaKey[]
+const megaKeys: MegaKey[] = ['solutions', 'about']
+
+/** The locale, or the default outside a LocaleProvider. */
+function useLocaleCode(): string {
+  try {
+    return useLocale().locale
+  } catch {
+    return DEFAULT_LOCALE
+  }
+}
 
 export function VessaNavbar({ items, right }: { items: VessaNavItem[]; right?: ReactNode }) {
   const brand = useBrand()
+  const locale = useLocaleCode()
+  const MENUS = useMemo(() => menusFor(locale), [locale])
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
   const [openMenu, setOpenMenu] = useState<MegaKey | null>(null)

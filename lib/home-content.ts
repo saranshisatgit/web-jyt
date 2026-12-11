@@ -1,3 +1,4 @@
+import { localize, sectionOverlay, withoutI18n } from '@/lib/home-i18n'
 import homeBlocks from '@/data/home-blocks.json'
 import { getMainImageUrl } from '@/types/blog'
 
@@ -87,7 +88,13 @@ async function fetchHomeBlocks(): Promise<Block[] | null> {
   }
 }
 
-export async function getHomeContent(): Promise<{ content: HomeContent; sources: Record<string, HomeSource> }> {
+/**
+ * The home sections, in `locale` when a translation exists (lib/home-i18n.ts).
+ * English locales, or none, get the English text.
+ */
+export async function getHomeContent(
+  locale?: string
+): Promise<{ content: HomeContent; sources: Record<string, HomeSource> }> {
   const blocks = await fetchHomeBlocks()
   // Hidden blocks fall back to the JSON (the public route does not filter them yet).
   const byName = new Map(
@@ -113,6 +120,9 @@ export async function getHomeContent(): Promise<{ content: HomeContent; sources:
     } else {
       sources[s.key] = 'json'
     }
+    const english = (content as any)[s.key]
+    const overlay = locale ? sectionOverlay(locale, s.key, block?.content?.i18n) : undefined
+    ;(content as any)[s.key] = withoutI18n(localize(english, overlay))
   }
 
   if (process.env.NODE_ENV === 'development') {

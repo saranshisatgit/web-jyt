@@ -44,5 +44,48 @@
     "supplyTerms": "Produrre e fornire per JYT",
     "terms": "Termini e condizioni",
     "privacy": "Informativa sulla privacy"
+  },
+  "faqPage": {
+    "metaTitle": "Domande",
+    "metaDescription": "Come funziona Luna, a chi è rivolta, quanto costa e come vengono pagati gli artigiani.",
+    "eyebrow": "FAQ",
+    "title": "Domande,",
+    "titleEm": "risposte",
+    "lead": "Come funziona Luna, quanto costa e come vengono pagati gli artigiani.",
+    "contact": "Contattaci",
+    "generalEyebrow": "Su Luna",
+    "generalTitle": "Come funziona",
+    "pricingEyebrow": "Prezzi",
+    "pricingTitle": "Quanto costa",
+    "pricingItems": [
+      {
+        "q": "Chi conta come acquirente portato da JYT?",
+        "a": "Chiunque compri tramite noi: sullo store di JYT, tramite un partner che vende attraverso JYT, oppure tramite i nostri riferimenti e link di invito."
+      },
+      {
+        "q": "Quali artigiani contano come portati da JYT?",
+        "a": "Gli artigiani che abbiamo trovato, verificato e portato sulla piattaforma. Oggi sono tutti gli artigiani su JYT."
+      },
+      {
+        "q": "Con il mio conto di pagamento, quali vendite copre il 15%?",
+        "a": "Le vendite fatte tramite il tuo store JYT e le vendite ad acquirenti che JYT ti porta. I costi di pagamento non sono mai inclusi: li paghi direttamente al tuo fornitore."
+      },
+      {
+        "q": "Come pago il canone mensile e la commissione sul mio conto di pagamento?",
+        "a": "Li sommiamo una volta al mese. Li tratteniamo prima da quanto JYT ti deve e ti inviamo un link di pagamento per il resto."
+      },
+      {
+        "q": "Gli artigiani pagano qualcosa per aderire?",
+        "a": "No. Un artigiano riceve quanto concordato con il venditore per ogni prodotto, appena il corriere ha il pacco. Se ha spedito come richiesto, mantiene il pagamento anche se l'acquirente restituisce il prodotto."
+      },
+      {
+        "q": "Chi si fa carico dei resi?",
+        "a": "Il venditore. Quando il pagamento lo ha incassato JYT, copriamo noi quanto supera la quota del venditore."
+      },
+      {
+        "q": "I prezzi possono cambiare?",
+        "a": "Solo con 15 giorni di preavviso. Le regole complete sono nei nostri termini per venditori e artigiani."
+      }
+    ]
   }
 }

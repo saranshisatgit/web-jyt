@@ -44,5 +44,48 @@
     "supplyTerms": "Ražošana un piegāde JYT",
     "terms": "Noteikumi un nosacījumi",
     "privacy": "Privātuma politika"
+  },
+  "faqPage": {
+    "metaTitle": "Jautājumi",
+    "metaDescription": "Kā darbojas Luna, kam tā domāta, cik tā maksā un kā tiek apmaksāti meistari.",
+    "eyebrow": "BUJ",
+    "title": "Jautājumi",
+    "titleEm": "un atbildes",
+    "lead": "Kā darbojas Luna, cik tā maksā un kā tiek apmaksāti meistari.",
+    "contact": "Sazinies ar mums",
+    "generalEyebrow": "Par Luna",
+    "generalTitle": "Kā tas darbojas",
+    "pricingEyebrow": "Cenas",
+    "pricingTitle": "Cik tas maksā",
+    "pricingItems": [
+      {
+        "q": "Kurš skaitās JYT piesaistīts pircējs?",
+        "a": "Ikviens, kurš pērk ar mūsu starpniecību: JYT veikalā, pie partnera, kurš pārdod caur JYT, vai caur mūsu ieteikumiem un uzaicinājuma saitēm."
+      },
+      {
+        "q": "Kuri meistari skaitās JYT piesaistīti?",
+        "a": "Meistari, kurus esam atraduši, pārbaudījuši un pievienojuši platformai. Šobrīd tie ir visi JYT meistari."
+      },
+      {
+        "q": "Kuras pārdošanas sedz 15%, ja izmantoju savu maksājumu kontu?",
+        "a": "Pārdošanas tavā JYT veikalā un pārdošanas pircējiem, kurus tev piesaista JYT. Maksājumu izmaksas tajā nekad neietilpst: tās tu maksā savam maksājumu pakalpojumu sniedzējam."
+      },
+      {
+        "q": "Kā samaksāt mēneša maksu un komisiju, ja izmantoju savu maksājumu kontu?",
+        "a": "Mēs tās saskaitām reizi mēnesī. Vispirms tās ieturam no summas, ko JYT tev ir parādā, un par atlikumu nosūtām maksājuma saiti."
+      },
+      {
+        "q": "Vai meistariem jāmaksā par pievienošanos?",
+        "a": "Nē. Meistars saņem par katru produktu pārdevēja apstiprināto summu, tiklīdz kurjers ir saņēmis sūtījumu. Ja meistars nosūtīja, kā lūgts, samaksa paliek viņam arī tad, ja pircējs preci atgriež."
+      },
+      {
+        "q": "Kurš sedz atgriešanas?",
+        "a": "Pārdevējs. Ja maksājumu iekasēja JYT, mēs sedzam to, kas pārsniedz pārdevēja daļu."
+      },
+      {
+        "q": "Vai cenas var mainīties?",
+        "a": "Tikai ar 15 dienu iepriekšēju brīdinājumu. Pilni noteikumi ir mūsu pārdevēju un meistaru noteikumos."
+      }
+    ]
   }
 }
