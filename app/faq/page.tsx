@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Button } from '@medusajs/ui'
 import { Navbar } from '@/components/navbar'
 import { getHomeContent } from '@/lib/home-content'
 import { PRICING_FAQ } from '@/lib/pricing-faq'
@@ -43,6 +44,11 @@ function Group({ eyebrow, title, items, id }: { eyebrow: string; title: string; 
 export default async function FaqPage() {
   const home = await getHomeContent()
   const general: QA[] = home.content.faq?.items ?? []
+  // Contact + Discord links come from the Faq block; Discord shows once its href is set.
+  const faq = home.content.faq as Record<string, any>
+  const asks = [faq?.contact ?? { label: 'Contact us', href: '/contact' }, faq?.discord].filter(
+    (l): l is { label: string; href: string } => !!l && typeof l.href === 'string' && !!l.href.trim()
+  )
   return (
     <main>
       <Navbar />
@@ -56,9 +62,17 @@ export default async function FaqPage() {
             Questions, <em>answered</em>.
           </h1>
           <p className="muted" style={{ fontSize: '21px', maxWidth: '680px', lineHeight: 1.45, margin: 0 }}>
-            How Luna works, what it costs, and how makers are paid. Something missing?{' '}
-            <a href="/contact" style={{ textDecoration: 'underline' }}>Ask us</a>.
+            How Luna works, what it costs, and how makers are paid.
           </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '28px' }}>
+            {asks.map((l) => (
+              <Button asChild variant="secondary" key={l.href}>
+                <a href={l.href} {...(/^https?:/.test(l.href) ? { target: '_blank', rel: 'noopener' } : {})}>
+                  {l.label}
+                </a>
+              </Button>
+            ))}
+          </div>
         </div>
       </section>
       <Group id="luna" eyebrow="About Luna" title="How it works" items={general} />

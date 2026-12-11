@@ -43,3 +43,8 @@
 
 /* faq teaser link */
 .vh .faq-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; font-weight: 600; color: var(--vh-ink); text-decoration: underline; text-underline-offset: 4px; }
+
+/* faq: contact + Discord under the heading */
+.vh .faq-ask { margin-top: 22px; }
+.vh .faq-ask p { margin: 0 0 10px; color: var(--vh-ink-soft); font-size: 15px; }
+.vh .faq-ask-links { display: flex; flex-wrap: wrap; gap: 8px; }

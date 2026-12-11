@@ -666,6 +666,7 @@ export function VessaHome({
             <div>
               <div className="eyebrow">{FAQ_BLOCK.eyebrow}</div>
               <h2 className="h2">{FAQ_BLOCK.title}</h2>
+              <FaqAsk faq={FAQ_X} />
             </div>
             <div>
               {(FAQ_X.layout === 'teaser' ? FAQS.slice(0, FAQ_X.teaserCount ?? 3) : FAQS).map((f) => (
@@ -708,6 +709,26 @@ export function VessaHome({
             </div>
           </div>
         </section>
+      </div>
+    </div>
+  )
+}
+
+/** "Still have a question?" — contact link, plus Discord once its href is set in the Faq block. */
+function FaqAsk({ faq }: { faq: Record<string, any> }) {
+  const links = [faq.contact, faq.discord].filter((l) => l && typeof l.href === 'string' && l.href.trim())
+  if (!links.length) return null
+  return (
+    <div className="faq-ask">
+      {faq.askTitle ? <p>{faq.askTitle}</p> : null}
+      <div className="faq-ask-links">
+        {links.map((l: { label: string; href: string }) => (
+          <Button asChild variant="secondary" size="small" key={l.href}>
+            <a href={l.href} {...(/^https?:/.test(l.href) ? { target: '_blank', rel: 'noopener' } : {})}>
+              {l.label}
+            </a>
+          </Button>
+        ))}
       </div>
     </div>
   )

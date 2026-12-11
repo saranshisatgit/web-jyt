@@ -601,6 +601,9 @@
     "layout": "teaser",
     "teaserCount": 3,
     "more": { "label": "All questions", "href": "/faq" },
+    "askTitle": "Still have a question?",
+    "contact": { "label": "Contact us", "href": "/contact" },
+    "discord": { "label": "Join us on Discord", "href": "" },
     "items": [
       { "q": "How is provenance actually verified?", "a": "Every piece carries a Digital Product Passport linking artisan, village, material lot and certification — auditable on the product page, EU ESPR-ready." },
       { "q": "Do makers need a website?", "a": "No. Their storefront, payments and shipping are switched on day one, on their own domain, from a phone-first portal." },
