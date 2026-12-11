@@ -21,7 +21,7 @@ import { ProblemSlides } from '@/components/problem-slides'
 import { AteliersStrip } from '@/components/ateliers-strip'
 import { HandoffArt, ThreadDrop } from '@/components/thread-art'
 import { HomeHero } from '@/components/home-hero'
-import { ProblemCards } from '@/components/problem-cards'
+import { ProblemBands, ProblemCards } from '@/components/problem-cards'
 import type { HomeContent, JournalTeaser } from '@/lib/home-content'
 
 /**
@@ -334,11 +334,16 @@ export function VessaHome({
             <span className="vh-sr">{`${PROBLEM.title} ${PROBLEM_WORDS[0]}`}</span>{' '}
             <span className="problem-twist">{PROBLEM.titleTwist}</span>
           </h2>
-          {PROBLEM.layout === 'cards' ? (
+          {PROBLEM.layout === 'cards' || PROBLEM.layout === 'bands' ? (
             <>
-              {/* simple layout: the turn as a lead, then pain → answer cards */}
+              {/* simple layouts: the turn as a lead, then pain → answer
+                  cards in a grid, or one band each */}
               <p className="lead problem-lead">{PROBLEM.turn}</p>
-              <ProblemCards problem={PROBLEM} photos={problemPhotos} />
+              {PROBLEM.layout === 'bands' ? (
+                <ProblemBands problem={PROBLEM} photos={problemPhotos} />
+              ) : (
+                <ProblemCards problem={PROBLEM} photos={problemPhotos} />
+              )}
             </>
           ) : (
             <>
