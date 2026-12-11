@@ -162,7 +162,8 @@ export async function getHeroCardPhotos(albumId: string | undefined, count = 8):
   if (!albumId) return []
   const api = (process.env.MEDIA_API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:9000/web').replace(/\/$/, '')
   const seed = new Date().toISOString().slice(0, 10)
-  const qs = new URLSearchParams({ album_id: albumId, type: 'image', limit: String(count), random: 'true', seed })
+  // a few spares: the same picture is often uploaded twice under two names
+  const qs = new URLSearchParams({ album_id: albumId, type: 'image', limit: String(Math.min(count + 6, 100)), random: 'true', seed })
   try {
     const res = await fetch(`${api}/media?${qs}`, {
       ...(process.env.NODE_ENV === 'development'
@@ -171,8 +172,19 @@ export async function getHeroCardPhotos(albumId: string | undefined, count = 8):
     })
     if (!res.ok) return []
     const body = await res.json()
+    const seen = new Set<string>()
     return (body?.medias ?? [])
       .filter((m: any) => typeof m?.file_path === 'string' && /^image\/(jpe?g|webp|png)$/i.test(m.mime_type || 'image/jpeg'))
+      .filter((m: any) => {
+        // same size + same base name = the same picture uploaded twice
+        const base = String(m.file_path).split('/').pop()!.replace(/-[0-9A-Z]{26}(?=\.)/, '').replace(/-[0-9a-f]{16}(?=\.)/, '')
+        const key = m.filesize ? `size:${m.filesize}` : `name:${base}`
+        if (seen.has(key) || seen.has(`name:${base}`)) return false
+        seen.add(key)
+        seen.add(`name:${base}`)
+        return true
+      })
+      .slice(0, count)
       .map((m: any) => cardPhotoUrl(m.file_path))
   } catch {
     return []
@@ -188,4 +200,10 @@ function cardPhotoUrl(raw: string): string {
   } catch {
     return raw
   }
+}
+
+/** How many album photos the panels layout will use. */
+export function featuresPhotoCount(features: HomeContent['features']): number {
+  const own = (x: unknown) => !!(x as Record<string, any>)?.photo
+  return (features.groups ?? []).filter((g) => !own(g)).length + (features.spotlight ?? []).filter((s) => !own(s)).length
 }

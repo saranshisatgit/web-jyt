@@ -22,6 +22,7 @@ import { AteliersStrip } from '@/components/ateliers-strip'
 import { HandoffArt, ThreadDrop } from '@/components/thread-art'
 import { HomeHero } from '@/components/home-hero'
 import { ProblemBands, ProblemCards } from '@/components/problem-cards'
+import { FeaturesPanels } from '@/components/features-panels'
 import type { HomeContent, JournalTeaser } from '@/lib/home-content'
 
 /**
@@ -111,11 +112,13 @@ export function VessaHome({
   journal = null,
   cardPhotos = [],
   problemPhotos = [],
+  featuresPhotos = [],
 }: {
   content: HomeContent
   journal?: JournalTeaser | null
   cardPhotos?: string[]
   problemPhotos?: string[]
+  featuresPhotos?: string[]
 }) {
   // Section content — from the CMS blocks, or the JSON fallback per section.
   const HERO = homeBlocks.hero
@@ -367,12 +370,16 @@ export function VessaHome({
         {/* the night band: dark in both themes; the handoff print, a thread
             dropping in from above, and a thread strung through the cards */}
         <section className="section wrap features is-night" id="features">
-          <ThreadDrop />
+          {FEATURES.layout === 'panels' ? null : <ThreadDrop />}
           <div className="sec-head features-head">
             <div className="eyebrow">{FEATURES.eyebrow}</div>
             <h2 className="h2 features-title">{FEATURES.title}</h2>
             <p className="lead">{FEATURES.lead}</p>
           </div>
+          {FEATURES.layout === 'panels' ? (
+            <FeaturesPanels features={FEATURES} photos={featuresPhotos} />
+          ) : (
+            <>
           {/* the handoff print in the centre, the four cards around it, each
               tied to it by a short thread; the line art is a mask so it takes
               a thread colour instead of grey */}
@@ -418,6 +425,8 @@ export function VessaHome({
               </div>
             ))}
           </div>
+            </>
+          )}
         </section>
 
         {/* surfaces (tabs) */}

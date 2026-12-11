@@ -209,6 +209,8 @@
     "eyebrow": "Features",
     "title": "Make your range. Run your store.",
     "lead": "One system for the textiles you produce and the shop you sell them in.",
+    "layout": "panels",
+    "cardPhotos": { "album_id": "01KS74M4JABCFKHB4WTF90KQYS", "opacity": 0.3 },
     "spotlight": [
       {
         "key": "chat",
@@ -261,6 +263,7 @@
       {
         "label": "Run your store",
         "art": "online-shop",
+        "photo": "/storefront-previews/gof-asia.png",
         "items": [
           {
             "title": "A storefront on your domain",
