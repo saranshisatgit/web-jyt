@@ -14,7 +14,7 @@
 
    Everything starts when it scrolls into view and is still with reduced motion. */
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 
 const DIR = '/booklet/handoff/'
 
@@ -59,10 +59,44 @@ function Piece({ p, y0, w, h, from }: { p: typeof TOP; y0: number; w: number; h:
   )
 }
 
+/* --ta-p: how far the art has travelled through the viewport (0 entering at
+   the bottom, 1 leaving at the top), for the scroll parallax. rAF-throttled,
+   only while on screen, never under reduced motion. */
+function useScrollProgress(ref: RefObject<HTMLElement | null>, on: boolean) {
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !on || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let frame = 0
+    let visible = false
+    const update = () => {
+      frame = 0
+      const r = el.getBoundingClientRect()
+      const vh = window.innerHeight || 1
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)))
+      el.style.setProperty('--ta-p', p.toFixed(3))
+    }
+    const onScroll = () => {
+      if (visible && !frame) frame = requestAnimationFrame(update)
+    }
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting
+      if (visible) onScroll()
+    })
+    io.observe(el)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      io.disconnect()
+      window.removeEventListener('scroll', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [ref, on])
+}
+
 export function HandoffArt({ variant = 'full', className = '' }: { variant?: Variant; className?: string }) {
   const [ref, seen] = useSeen<HTMLDivElement>()
   const { w, y0, h } = SCENE[variant]
   const top = variant === 'full'
+  useScrollProgress(ref, top)
   return (
     <div
       ref={ref}
@@ -88,6 +122,8 @@ export function HandoffArt({ variant = 'full', className = '' }: { variant?: Var
           } as CSSProperties
         }
       />
+      {/* the catch: a ring that opens out of the palm as the bead lands */}
+      {top && <span className="ta-catch" style={{ left: pct(THREAD_X, w), top: pct(PALM_Y - 60 - y0, h) }} />}
     </div>
   )
 }
