@@ -48,7 +48,9 @@
 /* window chrome: traffic lights left, the address bar centred in the frame */
 .vh .hs-chrome { position: relative; display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; background: #f3f3f3; border-bottom: 1px solid #e4e4e4; }
 .vh .hs-chrome i { width: 9px; height: 9px; border-radius: 50%; background: #d6d6d6; }
-.vh .hs-address { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(360px, calc(100% - 140px)); padding: 4px 12px; border-radius: 8px; background: #fff; color: #6b6b6b; font-size: 11.5px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the page name sits in the bar itself, centred: a flat title, not a
+   rounded field floating over the bar */
+.vh .hs-address { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(360px, calc(100% - 140px)); color: #6b6b6b; font-size: 11.5px; letter-spacing: 0.01em; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* the screen pans slowly down the screenshot and back */
 .vh .hs-screen { aspect-ratio: 16 / 10; overflow: hidden; background: #fafafa; }
 .vh .hs-screen img { width: 100%; display: block; animation: hs-pan 14s ease-in-out 1s infinite alternate; }
