@@ -2,6 +2,9 @@ import type { Metadata } from 'next'
 import { Button } from '@medusajs/ui'
 import { Navbar } from '@/components/navbar'
 import { getHomeContent } from '@/lib/home-content'
+import { requestLocale } from '@/lib/i18n/request-locale'
+import { loadTranslations } from '@/lib/i18n/translations'
+import enMessages from '@/messages/en-IN.json'
 import { PRICING_FAQ } from '@/lib/pricing-faq'
 
 // The questions people ask, in one place: the home page's FAQ (CMS block
@@ -9,9 +12,17 @@ import { PRICING_FAQ } from '@/lib/pricing-faq'
 // pricing questions shared with /pricing.
 export const revalidate = 3600
 
-export const metadata: Metadata = {
-  title: 'Questions',
-  description: 'How Luna works, who it is for, what it costs, and how makers are paid.',
+type FaqText = typeof enMessages.faqPage & { pricingItems?: QA[] }
+
+/** The page's own text in the visitor's language, English where missing. */
+async function faqText(): Promise<FaqText> {
+  const msgs = (await loadTranslations(await requestLocale())) as { faqPage?: Partial<FaqText> }
+  return { ...enMessages.faqPage, ...(msgs.faqPage ?? {}) }
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await faqText()
+  return { title: t.metaTitle, description: t.metaDescription }
 }
 
 type QA = { q: string; a: string }
@@ -42,11 +53,11 @@ function Group({ eyebrow, title, items, id }: { eyebrow: string; title: string; 
 }
 
 export default async function FaqPage() {
-  const home = await getHomeContent()
+  const [home, t] = await Promise.all([getHomeContent(await requestLocale()), faqText()])
   const general: QA[] = home.content.faq?.items ?? []
   // Contact + Discord links come from the Faq block; Discord shows once its href is set.
   const faq = home.content.faq as Record<string, any>
-  const asks = [faq?.contact ?? { label: 'Contact us', href: '/contact' }, faq?.discord].filter(
+  const asks = [faq?.contact ?? { label: t.contact, href: '/contact' }, faq?.discord].filter(
     (l): l is { label: string; href: string } => !!l && typeof l.href === 'string' && !!l.href.trim()
   )
   return (
@@ -56,13 +67,13 @@ export default async function FaqPage() {
         <div className="container">
           <span className="kt-eyebrow">
             <span className="dot" aria-hidden />
-            FAQ
+            {t.eyebrow}
           </span>
           <h1 className="kt-display xl" style={{ marginTop: '32px', marginBottom: '24px' }}>
-            Questions, <em>answered</em>.
+            {t.title} <em>{t.titleEm}</em>.
           </h1>
           <p className="muted" style={{ fontSize: '21px', maxWidth: '680px', lineHeight: 1.45, margin: 0 }}>
-            How Luna works, what it costs, and how makers are paid.
+            {t.lead}
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '28px' }}>
             {asks.map((l) => (
@@ -75,8 +86,13 @@ export default async function FaqPage() {
           </div>
         </div>
       </section>
-      <Group id="luna" eyebrow="About Luna" title="How it works" items={general} />
-      <Group id="pricing" eyebrow="Pricing" title="What it costs" items={PRICING_FAQ} />
+      <Group id="luna" eyebrow={t.generalEyebrow} title={t.generalTitle} items={general} />
+      <Group
+        id="pricing"
+        eyebrow={t.pricingEyebrow}
+        title={t.pricingTitle}
+        items={t.pricingItems?.length === PRICING_FAQ.length ? t.pricingItems : PRICING_FAQ}
+      />
     </main>
   )
 }

@@ -20,7 +20,7 @@ export type TraceStory = {
   rows: [string, string][]
 }
 
-function StoryCard({ story, label, i }: { story: TraceStory; label: string; i: number }) {
+function StoryCard({ story, label, okLabel, i }: { story: TraceStory; label: string; okLabel: string; i: number }) {
   const ref = useRef<HTMLElement>(null)
   const [seen, setSeen] = useState(false)
   useEffect(() => {
@@ -48,7 +48,7 @@ function StoryCard({ story, label, i }: { story: TraceStory; label: string; i: n
       <div className="ts-passport">
         <div className="ts-head">
           <span className="ts-label">{label}</span>
-          <span className="ts-ok">✓ Traced</span>
+          <span className="ts-ok">{okLabel}</span>
         </div>
         <h3>{story.title}</h3>
         {story.line ? <p>{story.line}</p> : null}
@@ -80,11 +80,19 @@ function StoryCard({ story, label, i }: { story: TraceStory; label: string; i: n
   )
 }
 
-export function TraceStories({ stories, label = 'Production story' }: { stories: TraceStory[]; label?: string }) {
+export function TraceStories({
+  stories,
+  label = 'Production story',
+  okLabel = '✓ Traced',
+}: {
+  stories: TraceStory[]
+  label?: string
+  okLabel?: string
+}) {
   return (
     <div className="ts">
       {stories.map((s, i) => (
-        <StoryCard key={s.title} story={s} label={label} i={i} />
+        <StoryCard key={s.title} story={s} label={label} okLabel={okLabel} i={i} />
       ))}
     </div>
   )

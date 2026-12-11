@@ -509,7 +509,7 @@ export function VessaHome({
             <p className="lead">{TRACE_BLOCK.lead}</p>
           </div>
           {(TRACE_BLOCK as Record<string, any>).layout === 'stories' && Array.isArray((TRACE_BLOCK as Record<string, any>).stories) ? (
-            <TraceStories stories={(TRACE_BLOCK as Record<string, any>).stories as TraceStory[]} label={(TRACE_BLOCK as Record<string, any>).storyLabel} />
+            <TraceStories stories={(TRACE_BLOCK as Record<string, any>).stories as TraceStory[]} label={(TRACE_BLOCK as Record<string, any>).storyLabel} okLabel={(TRACE_BLOCK as Record<string, any>).storyOkLabel} />
           ) : (
           <div className="trace-cards">
             {TRACE.map((item, i) => (

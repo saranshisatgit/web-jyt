@@ -1,0 +1,1840 @@
+{
+  "it-IT": {
+    "megaMenu": [
+      {
+        "title": "Panoramica",
+        "description": "Un unico sistema per il tuo atelier — progetta, produci, rifornisci, vendi."
+      },
+      {
+        "title": "Ingrosso",
+        "description": "Approvvigionati da scorte verificate, vendi in modo sostenibile."
+      },
+      {
+        "title": "E-commerce",
+        "description": "Un negozio online con la verità su ogni SKU."
+      },
+      {
+        "title": "Fallo realizzare",
+        "description": "Il tuo design, le mani di un artigiano, pagamenti tramite JYT."
+      },
+      {
+        "title": "Vendi sull'IA",
+        "description": "Il tuo negozio, raggiungibile dagli agenti."
+      },
+      {
+        "title": "Integrazioni",
+        "description": "WhatsApp, Instagram e tutto ciò che li collega."
+      }
+    ],
+    "aboutMenu": [
+      {
+        "title": "Missione",
+        "description": "Perché esistiamo — la nostra missione, nero su bianco."
+      },
+      {
+        "title": "Stakeholder",
+        "description": "I sei gruppi a cui rispondiamo — mappati, prioritizzati, coinvolti."
+      },
+      {
+        "title": "Procedura di reclamo",
+        "description": "Segnala in sicurezza — moduli per ogni gruppo di stakeholder."
+      },
+      {
+        "title": "Azienda",
+        "description": "L'azienda dietro il marchio — team, storia, numeri."
+      },
+      {
+        "title": "Sedi",
+        "description": "Firenze · Bagru · Sydney — dove trovarci."
+      },
+      {
+        "title": "Mappe",
+        "description": "La mappa degli artigiani — poli, atelier, posizioni in tempo reale."
+      }
+    ],
+    "journey": [
+      {
+        "n": "01 · Schizzo",
+        "t": "Tutto inizia da uno schizzo.",
+        "b": "Un disegno, una foto o un brief di una riga — il sistema crea un design con una bozza di scheda tecnica."
+      },
+      {
+        "n": "02 · Design",
+        "t": "Fissato in una specifica.",
+        "b": "Distinta materiali, taglie, confezione e prezzi — definiti e versionati."
+      },
+      {
+        "n": "03 · Produzione",
+        "t": "Affidato a mani verificate.",
+        "b": "La produzione viene avviata e seguita punto per punto, con il costo calcolato per ogni capo."
+      },
+      {
+        "n": "04 · Spedizione",
+        "t": "Realizzato, certificato, spedito.",
+        "b": "Ogni capo parte con un Passaporto Digitale del Prodotto e arriva fino alla porta di casa."
+      }
+    ],
+    "hero": {
+      "pill": "Firenze · Bagru · Sydney — già attivi",
+      "title": "Dallo schizzo alla spedizione, un unico sistema.",
+      "subtitleHtml": "Progetta con artigiani verificati, segui ogni punto e vendi sul tuo negozio online — abbigliamento su misura con <strong>una provenienza verificabile, sugli stessi binari</strong> di cui si fidano già marchi come LeAtelier e Cici Label.",
+      "ctaPrimary": {
+        "label": "Iniziamo"
+      },
+      "ctaSecondary": {
+        "label": "Scopri come funziona"
+      },
+      "note": "I primi 100 marchi lo usano gratis, per sempre.",
+      "headline": {
+        "lead": "Disegna il prossimo",
+        "words": [
+          "capo",
+          "tessuto",
+          "sogno",
+          "stile",
+          "tessuto a mano"
+        ],
+        "tail": "e vendilo ovunque."
+      },
+      "steps": [
+        {
+          "label": "Progetta",
+          "text": "Disegnalo o parti da una moodboard."
+        },
+        {
+          "label": "Aggiungi i materiali",
+          "text": "Scegli tessuto e tinture da filature verificate."
+        },
+        {
+          "label": "Fallo produrre",
+          "text": "Lo realizzano gli artigiani. Tu segui ogni punto."
+        }
+      ],
+      "cards": [
+        {
+          "eyebrow": "Dal Journal",
+          "title": "Appunti dai telai"
+        },
+        {
+          "label": "artigiani a bordo",
+          "caption": "Firenze · Bagru · Sydney"
+        },
+        {
+          "eyebrow": "Il tuo negozio",
+          "title": "Il tuo marchio, al tuo indirizzo",
+          "body": "Ogni design che crei va online su un negozio tutto tuo."
+        },
+        {
+          "eyebrow": "Su Luna",
+          "title": "Atelier che vendono già"
+        }
+      ],
+      "proof": [
+        {
+          "label": "artigiani a bordo"
+        },
+        {
+          "label": "marchi che spediscono"
+        },
+        {
+          "value": "EU · IN · AU · US",
+          "label": "e altri, già attivi"
+        }
+      ]
+    },
+    "problem": {
+      "eyebrow": "Ti suona familiare?",
+      "title": "Il tuo negozio vende",
+      "titleWords": [
+        "stoffa.",
+        "tessuti artigianali.",
+        "capi.",
+        "scialli."
+      ],
+      "titleTwist": "La tua piattaforma crede di vendere cover per telefoni.",
+      "pains": [
+        {
+          "line": "Tessuto al metro, aggiunto con plugin che si rompono.",
+          "example": "Un cliente ordina 2,5 metri di cotone tessuto a mano. Il plugin vende solo unità intere, quindi arrotonda a 3, e a sera le giacenze non corrispondono più allo scaffale."
+        },
+        {
+          "line": "Un capo, cinque paia di mani, e nessuna traccia di nessuna.",
+          "example": "Uno scialle viene tessuto in un villaggio, tinto in un secondo e ricamato in un terzo. La scheda prodotto dice solo “Made in India”."
+        },
+        {
+          "line": "La ripartizione dei compensi tra artigiani su un foglio di calcolo.",
+          "example": "Una sciarpa dipinta viene venduta. Il tessitore, il tintore e il pittore aspettano, mentre qualcuno calcola a mano la loro parte."
+        },
+        {
+          "line": "Online, il tessuto a mano sembra identico a quello a macchina.",
+          "example": "Un sari che ha richiesto tre settimane al telaio a mano sta accanto a una copia industriale che costa un terzo, e in foto sembrano uguali."
+        },
+        {
+          "line": "Un'assistenza che non ha mai sentito parlare di lotto di tintura.",
+          "example": "Chiedi perché una confezione da 12 metri compare come 12 articoli separati. La risposta è un articolo di aiuto sulle taglie delle T-shirt."
+        }
+      ],
+      "turnEyebrow": "Pensato per il tessile",
+      "turn": "Stiamo sostituendo il modello di e-commerce estrattivo e carico di commissioni con un Sistema Operativo Artigianale che restituisce autonomia ed equità economica a chi crea.",
+      "answers": [
+        {
+          "title": "Venduto come si vende la stoffa",
+          "line": "Al metro, in confezioni e pezze, per colore. Integrato, non aggiunto."
+        },
+        {
+          "title": "Ogni mano registrata",
+          "line": "Tessitore, tintore, sarto e ricamatore gestiscono ciascuno la propria fase, in ordine, sullo stesso capo."
+        },
+        {
+          "title": "Ripartizioni eque, già calcolate",
+          "line": "Il compenso e la quota di profitto di ogni artigiano sono registrati in base al lavoro svolto, e lui può vederli."
+        },
+        {
+          "title": "Una provenienza da mostrare",
+          "line": "Il telaio, le mani e il materiale accompagnano ogni capo, fino all'acquirente."
+        },
+        {
+          "title": "Un'assistenza che conosce la stoffa",
+          "line": "Dal team che costruisce la piattaforma e lavora ogni giorno con tessitori e tintori."
+        }
+      ],
+      "close": "Vendi ovunque, tieni una parte equa e fai a meno dei costi aziendali.",
+      "exampleLabel": "Per esempio",
+      "todayLabel": "Oggi"
+    },
+    "features": {
+      "ateliersLabel": "Atelier che vendono già su Luna",
+      "eyebrow": "Funzionalità",
+      "title": "Crea la tua collezione. Gestisci il tuo negozio.",
+      "lead": "Un unico sistema per i tessuti che produci e per il negozio in cui li vendi.",
+      "spotlight": [
+        {
+          "art": "support-chat",
+          "title": "Tutto in chat",
+          "line": "Ogni partner ha un assistente in chat. Accetta un lavoro, invia le foto di una fase, chiedi quanto ti spetta, con parole tue."
+        },
+        {
+          "art": "dashboard",
+          "title": "Il prodotto è tuo",
+          "line": "Usalo sui tuoi server o sui nostri. I tuoi dati, il tuo negozio e i tuoi clienti restano tuoi."
+        },
+        {
+          "art": "team-desk",
+          "title": "Plugin senza costi extra",
+          "line": "Crea tutti i plugin che ti servono. Nessun app store e nessun canone mensile per ciascuno."
+        },
+        {
+          "art": "payment",
+          "title": "Pagamenti integrati",
+          "line": "Carte, UPI e contrassegno al checkout, e pagamenti a ogni artigiano dallo stesso posto."
+        }
+      ],
+      "groups": [
+        {
+          "label": "Crea la tua collezione",
+          "art": "designer",
+          "items": [
+            {
+              "title": "Dal design alla scheda tecnica",
+              "line": "Uno schizzo o una foto diventa un design con materiali, taglie e costi."
+            },
+            {
+              "title": "Produzione tra più laboratori",
+              "line": "Tessitura, tintura, cucito e ricamo come fasi, ognuna con il proprio partner."
+            },
+            {
+              "title": "Materiali che si muovono",
+              "line": "Stoffa e tinture prestate tra laboratori, riservate al lavoro, il resto rimandato indietro."
+            },
+            {
+              "title": "Un passaporto per ogni capo",
+              "line": "Artigiano, villaggio, telaio e materiale nella pagina prodotto."
+            }
+          ]
+        },
+        {
+          "label": "Gestisci il tuo negozio",
+          "art": "online-shop",
+          "items": [
+            {
+              "title": "Un negozio online sul tuo dominio",
+              "line": "Il tuo negozio, con il catalogo sincronizzato su Instagram e Facebook."
+            },
+            {
+              "title": "Ordini fino alla porta di casa",
+              "line": "Etichette di spedizione, ritiri e tracciamento con i corrieri che usi già."
+            },
+            {
+              "title": "Fatture ed export",
+              "line": "Fatture fiscali e codici HS da ogni ordine, pronti per la dogana."
+            },
+            {
+              "title": "Su ordinazione",
+              "line": "Acconti, approvazioni del cliente e campioni per i capi su misura."
+            }
+          ]
+        }
+      ]
+    },
+    "trace": {
+      "eyebrow": "Tracciabilità completa",
+      "title": "Abbigliamento artigianale, tracciato dall'inizio alla fine.",
+      "lead": "Capi reali del negozio, con le persone e i materiali dietro ciascuno.",
+      "storyLabel": "Storia di produzione",
+      "stories": [
+        {
+          "title": "Scialle tessuto a mano",
+          "line": "Cotone Kala, lino e seta di gelso, tessuti a mano.",
+          "rows": [
+            [
+              "Realizzato da",
+              "Ksaman Naturals · Sharlho"
+            ],
+            [
+              "Filato di",
+              "Ghosh and Organic Fashionary"
+            ],
+            [
+              "Materiali",
+              "Cotone Kala · Lino · Seta di gelso"
+            ],
+            [
+              "Fasi registrate"
+            ],
+            [
+              "Dal brief al capo finito",
+              "29 giorni"
+            ]
+          ]
+        },
+        {
+          "title": "Gonna in tessuto Tangaliya",
+          "line": "Cotone Tangaliya di un tessitore del Gujarat, cucito e ricamato.",
+          "rows": [
+            [
+              "Realizzato da",
+              "Prince Tailors"
+            ],
+            [
+              "Tessuto di",
+              "Parmar Mukeshbhai Lavjibhai"
+            ],
+            [
+              "Materiali",
+              "Tessitura Tangaliya · 100% cotone"
+            ],
+            [
+              "Energia per capo",
+              "12 kWh"
+            ],
+            [
+              "Dal brief al capo finito",
+              "23 giorni"
+            ]
+          ]
+        },
+        {
+          "title": "Grembiule intero in tessuto a mano",
+          "line": "Denim tessuto a mano, tre laboratori, un grembiule.",
+          "rows": [
+            [
+              "Realizzato da",
+              "Embroprint · Sharlho · Prince Tailors"
+            ],
+            [
+              "Tessuto di",
+              "Shramdaan · Woven Fabric Studio"
+            ],
+            [
+              "Materiali",
+              "Denim tessuto a mano · Cotone"
+            ],
+            [
+              "Fasi registrate"
+            ],
+            [
+              "Capi realizzati"
+            ]
+          ]
+        }
+      ],
+      "items": [
+        {
+          "term": "Chi l'ha realizzato",
+          "line": "L'artigiano dietro ogni capo — con nome e cognome.",
+          "badge": "Artigiano identificato",
+          "detail": "Ogni capo è collegato alla persona che l'ha realizzato, non a una fabbrica. Il suo nome, il suo ruolo e i suoi anni al telaio accompagnano il capo.",
+          "rows": [
+            [
+              "Artigiano",
+              "Rukmini · Bagru, IN"
+            ],
+            [
+              "Ruolo",
+              "Tessitrice a mano"
+            ],
+            [
+              "Al telaio da",
+              "22 anni"
+            ],
+            [
+              "ID artigiano",
+              "AR-0031"
+            ]
+          ]
+        },
+        {
+          "term": "Da dove viene",
+          "line": "Tracciato fino al villaggio e al telaio.",
+          "badge": "Geoverificato",
+          "detail": "L'origine è fissata al villaggio, al telaio e al lotto esatto di materiale — la provenienza diventa un fatto, non un racconto.",
+          "rows": [
+            [
+              "Origine",
+              "Bagru, Rajasthan"
+            ],
+            [
+              "Telaio",
+              "Telaio a mano · telaio a fossa"
+            ],
+            [
+              "Lotto di materiale",
+              "LOT-CSH-0098"
+            ],
+            [
+              "Certificazione",
+              "Verificato GOTS"
+            ]
+          ]
+        },
+        {
+          "term": "Come è stato prodotto",
+          "line": "Ogni fase, registrata e verificabile.",
+          "badge": "Fasi registrate",
+          "detail": "Tintura, tessitura e finitura vengono registrate fase per fase, con data e ora e un controllo qualità in ogni fase della produzione.",
+          "rows": [
+            [
+              "Tintura",
+              "Indaco naturale"
+            ],
+            [
+              "Tessitura",
+              "Tessitura a mano · 3 giorni"
+            ],
+            [
+              "Finitura e CQ",
+              "Superato"
+            ],
+            [
+              "Fasi registrate"
+            ]
+          ]
+        }
+      ],
+      "storyOkLabel": "✓ Tracciato"
+    },
+    "how": {
+      "eyebrow": "Il prodotto, dal vivo",
+      "title": "Un sistema. Ogni interfaccia.",
+      "lead": "Design, produzione, magazzino e negozio online — le schermate reali, in funzione.",
+      "surfaces": [
+        {
+          "stage": "Admin",
+          "title": "Per il marchio.",
+          "blurb": "Gestisci tutta l'attività da un unico posto — dal design all'evasione, senza un foglio di calcolo in vista.",
+          "items": [
+            "Moodboard e collezioni",
+            "Attività di produzione e assegnazione",
+            "Magazzino per sede",
+            "Ordini, pagamenti, evasione"
+          ],
+          "windows": [
+            {
+              "title": "Coda di produzione",
+              "rows": [
+                [
+                  "Scialle Pashmina — AW26",
+                  "Design pronto"
+                ],
+                [
+                  "RUN-0442 · ×12",
+                  "Rukmini · Bagru"
+                ],
+                [
+                  "RUN-0443 · ×8",
+                  "Kiyo · Srinagar"
+                ]
+              ]
+            },
+            {
+              "title": "Ordini",
+              "rows": [
+                [
+                  "ORD-1042",
+                  "Pagato"
+                ],
+                [
+                  "ORD-1041",
+                  "In attesa di etichetta"
+                ],
+                [
+                  "ORD-1040",
+                  "Spedito"
+                ]
+              ]
+            },
+            {
+              "title": "Magazzino",
+              "rows": [
+                [
+                  "Filato di cashmere",
+                  "84 kg"
+                ],
+                [
+                  "Seta di gelso"
+                ],
+                [
+                  "Tintura indaco",
+                  "Bassa · 6 kg"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "Partner",
+          "title": "Per gli artigiani.",
+          "blurb": "Il lavoro arriva sul loro telefono — accettano, aggiornano, vengono pagati. Nessun portale da imparare, nessun intermediario.",
+          "items": [
+            "Portale pensato per il mobile",
+            "Accetta / rifiuta attività",
+            "Avanzamento e chat in tempo reale",
+            "Pagamenti nella loro valuta"
+          ],
+          "windows": [
+            {
+              "title": "Posta in arrivo",
+              "rows": [
+                [
+                  "Nuova produzione RUN-0442",
+                  "Accetti?"
+                ],
+                [
+                  "Nuova produzione RUN-0443",
+                  "Accetti?"
+                ]
+              ]
+            },
+            {
+              "title": "Attività in corso",
+              "rows": [
+                [
+                  "Tessitura a mano",
+                  "In corso"
+                ],
+                [
+                  "Tintura — indaco",
+                  "Fatto"
+                ],
+                [
+                  "Finitura e CQ"
+                ]
+              ]
+            },
+            {
+              "title": "Pagamenti",
+              "rows": [
+                [
+                  "Pagamento"
+                ],
+                [
+                  "Commissione"
+                ],
+                [
+                  "Prossimo pagamento",
+                  "Ven"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "Negozio online",
+          "title": "Per chi lo indossa.",
+          "blurb": "Un negozio online sul proprio dominio — con il nome dell'artigiano su ogni pagina prodotto.",
+          "items": [
+            "E-commerce headless",
+            "Passaporto prodotto per ogni SKU",
+            "Sincronizzazione Instagram e FB",
+            "Domini personalizzati"
+          ],
+          "windows": [
+            {
+              "title": "Negozio online",
+              "rows": [
+                [
+                  "cicilabel.com",
+                  "Online"
+                ],
+                [
+                  "Pashmina indaco"
+                ],
+                [
+                  "Stola Kani"
+                ]
+              ]
+            },
+            {
+              "title": "Provenienza",
+              "rows": [
+                [
+                  "Artigiano",
+                  "Rukmini · Bagru"
+                ],
+                [
+                  "Lotto di materiale",
+                  "LOT-CSH-0098"
+                ],
+                [
+                  "Certificazione",
+                  "Verificato GOTS"
+                ]
+              ]
+            },
+            {
+              "title": "Canali",
+              "rows": [
+                [
+                  "Instagram",
+                  "Catalogo sincronizzato"
+                ],
+                [
+                  "Facebook",
+                  "Catalogo sincronizzato"
+                ],
+                [
+                  "Dominio personalizzato",
+                  "Collegato"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "bento": {
+      "eyebrow": "Cosa c'è dentro",
+      "title": "Tutto scorre su un unico binario.",
+      "lead": "Design, produzione, provenienza e negozio online — un'unica fonte di verità, per entrambe le parti dello scambio.",
+      "cells": [
+        {
+          "demo": "journey",
+          "title": "Schizzo → spedizione",
+          "desc": "Un capo attraverso tutto il sistema, dalla prima idea all'ultimo miglio."
+        },
+        {
+          "demo": "passport",
+          "title": "Passaporto Digitale del Prodotto",
+          "desc": "Artigiano, villaggio, lotto di materiale — verificabili su ogni pagina prodotto.",
+          "passport": {
+            "badge": "EU ESPR",
+            "rows": [
+              [
+                "Materiale",
+                "Cashmere 80 / Seta 20"
+              ],
+              [
+                "Artigiano",
+                "Rukmini · Bagru, IN"
+              ],
+              [
+                "Lotto",
+                "LOT-CSH-0098"
+              ],
+              [
+                "Certificazione",
+                "Verificato GOTS"
+              ]
+            ]
+          }
+        },
+        {
+          "demo": "runs",
+          "title": "Produzioni",
+          "desc": "Accetta → avvia → completa, seguito punto per punto, con il costo calcolato per ogni capo.",
+          "rows": [
+            [
+              "Taglio e preparazione",
+              "ok",
+              "Fatto"
+            ],
+            [
+              "Tintura — indaco",
+              "ok",
+              "Fatto"
+            ],
+            [
+              "Tessitura a mano",
+              "warn",
+              "In corso"
+            ],
+            [
+              "Finitura e CQ"
+            ]
+          ]
+        },
+        {
+          "demo": "inventory",
+          "title": "Magazzino per sede",
+          "desc": "Materie prime tracciate tra i vari poli, con avvisi di riordino che partono da soli.",
+          "rows": [
+            [
+              "Filato di cashmere · Bagru",
+              null,
+              "84 kg"
+            ],
+            [
+              "Seta di gelso · Firenze"
+            ],
+            [
+              "Tintura indaco · Bagru",
+              "warn",
+              "Bassa · 6 kg"
+            ]
+          ]
+        },
+        {
+          "demo": "storefront",
+          "title": "Negozio online sul tuo dominio",
+          "desc": "Commerce headless, domini personalizzati, canali sincronizzati — pubblica senza ricostruire.",
+          "rows": [
+            [
+              "cicilabel.com",
+              "ok",
+              "Online"
+            ],
+            [
+              "Instagram",
+              null,
+              "Catalogo sincronizzato"
+            ],
+            [
+              "Facebook",
+              null,
+              "Catalogo sincronizzato"
+            ]
+          ]
+        }
+      ]
+    },
+    "brands": {
+      "eyebrow": "Partner su Luna",
+      "title": "Artigiani veri. Negozi tutti loro.",
+      "lead": "Ognuno di loro gestisce negozio, produzione e pagamenti su Luna.",
+      "stores": [
+        {
+          "line": "Tessuti biologici tessuti a mano, direttamente dai tessitori.",
+          "where": "Bengala Occidentale"
+        },
+        {
+          "line": "Silhouette dai toni naturali, ispirate alla tradizione himalayana.",
+          "where": "Himachal Pradesh"
+        },
+        {
+          "line": "Tappeti kilim, durrie e complementi d'arredo fatti a mano.",
+          "where": "Rajasthan"
+        },
+        {
+          "line": "Pashmina del Kashmir con certificazione IG, tessuta nella Valle.",
+          "where": "Kashmir"
+        }
+      ],
+      "moreLabel": "Vendono su Luna anche",
+      "hideDomains": [
+        "jaalyantra.com",
+        "shop.cicilabel.com",
+        "saransh.cicilabel.com",
+        "perennial.cicilabel.com",
+        "raja-shawls.cicilabel.com"
+      ],
+      "testimonials": [
+        {
+          "quote": "Dalla sala campioni al negozio online su un unico binario. Abbiamo smesso di riconciliare fogli di calcolo.",
+          "brand": "LeAtelier",
+          "role": "Fondatrice"
+        },
+        {
+          "quote": "I nostri partner ricevono le attività sul telefono. I tempi di produzione sono scesi del 40%.",
+          "brand": "Cici Label",
+          "role": "Responsabile di produzione"
+        },
+        {
+          "quote": "La piattaforma ci permette di vendere direttamente al cliente su ordinazione — ci semplifica la vita.",
+          "brand": "Gof Asia",
+          "role": "Fondatore"
+        }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Prezzi",
+      "title": "Inizi gratis. Paghi quando vendi.",
+      "lead": "Nessun canone mensile sul piano principale. Guadagniamo quando guadagni tu.",
+      "note": "Ogni costo, con esempi pratici, è nella pagina dei prezzi.",
+      "more": {
+        "label": "Vedi tutti i prezzi"
+      },
+      "rolesTitle": "Produci, o fai produrre?",
+      "roles": [
+        {
+          "tag": "Committente",
+          "desc": "Oppure ₹10.000 l'anno. Incluso nel piano con conto di pagamento proprio.",
+          "features": [
+            "Chiedi preventivi agli artigiani e confrontali",
+            "Versi un acconto per iniziare, il saldo dopo il tuo controllo qualità",
+            "Nessuna commissione sul lavoro di un artigiano: paghi esattamente il prezzo che accetti",
+            "5 spedizioni al mese tramite JYT incluse (fino a 1 kg ciascuna)"
+          ],
+          "cta": {
+            "label": "Registrati come committente"
+          }
+        },
+        {
+          "tag": "Artigiano",
+          "price": "Gratis",
+          "desc": "Nessun canone mensile. JYT trattiene il 15% del tuo prezzo su ogni lavoro.",
+          "features": [
+            "Ricevi richieste con prezzo dai committenti",
+            "Preventivi ₹10.000, ricevi ₹8.500 quando il loro controllo è superato",
+            "Ricevi il pagamento con la nostra quota già detratta"
+          ],
+          "cta": {
+            "label": "Registrati come artigiano"
+          }
+        }
+      ],
+      "plans": [
+        {
+          "tag": "Per la maggior parte dei venditori",
+          "desc": "Gli acquirenti pagano tramite JYT, e noi paghiamo te.",
+          "features": [
+            "2% per i pagamenti, sul totale dell'ordine",
+            "15% di commissione, detratta dal tuo pagamento",
+            "Spedizione non inclusa: con il nostro servizio di spedizione, il costo del corriere viene addebitato per pacco",
+            "Gestiamo noi rimborsi e imposte su queste vendite",
+            "Pagato 7 giorni dopo che l'acquirente ha ricevuto tutto"
+          ],
+          "cta": {
+            "label": "Unisciti come venditore",
+            "variant": "primary"
+          }
+        },
+        {
+          "tag": "Pagamenti propri",
+          "desc": "Il denaro arriva direttamente sul tuo PayU o Stripe. Oppure ₹10.000 l'anno.",
+          "features": [
+            "15% sulle vendite tramite il tuo negozio JYT e agli acquirenti che ti porta JYT",
+            "15% sui prodotti realizzati o spediti da artigiani inseriti da JYT",
+            "5 spedizioni al mese tramite JYT incluse (fino a 1 kg ciascuna)",
+            "Paghi le commissioni del tuo fornitore di pagamenti",
+            "Rimborsi, imposte e pagamenti agli artigiani sono a carico tuo"
+          ],
+          "cta": {
+            "label": "Parla con noi",
+            "variant": "secondary"
+          }
+        },
+        {
+          "tag": "Dedicato",
+          "price": "Su accordo",
+          "desc": "Per i marchi più grandi che vogliono una propria copia della piattaforma.",
+          "features": [
+            "Un canone di piattaforma per l'istanza, concordato con te",
+            "15% sulle vendite agli acquirenti che ti porta JYT",
+            "15% sui prodotti realizzati o spediti da artigiani inseriti da JYT",
+            "Il tuo conto di pagamento e il tuo dominio"
+          ],
+          "cta": {
+            "label": "Parla con noi",
+            "variant": "secondary"
+          }
+        }
+      ]
+    },
+    "capture": {
+      "eyebrow": "Arriva prima",
+      "title": "I primi 100 marchi lo usano gratis. Per sempre.",
+      "lead": "Registrati ora e non pagherai mai un canone mensile per gestire negozio, produzione e pagamenti su Luna.",
+      "cta": {
+        "label": "Registrati gratis"
+      },
+      "secondary": {
+        "label": "Vedi i prezzi"
+      },
+      "placeholder": "tu@dovunque.com",
+      "submitLabel": "Unisciti →",
+      "note": "Una email a trimestre — niente spam pubblicitario."
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Domande e risposte.",
+      "more": {
+        "label": "Tutte le domande"
+      },
+      "askTitle": "Hai ancora una domanda?",
+      "contact": {
+        "label": "Contattaci"
+      },
+      "discord": {
+        "label": "Unisciti a noi su Discord"
+      },
+      "items": [
+        {
+          "q": "Come viene verificata davvero la provenienza?",
+          "a": "Ogni capo ha un Passaporto Digitale del Prodotto che collega artigiano, villaggio, lotto di materiale e certificazione — verificabile nella pagina prodotto, pronto per l'ESPR UE."
+        },
+        {
+          "q": "Gli artigiani hanno bisogno di un sito web?",
+          "a": "No. Negozio online, pagamenti e spedizioni sono attivi dal primo giorno, sul loro dominio, da un portale pensato per il telefono."
+        },
+        {
+          "q": "Chi tiene il margine?",
+          "a": "L'artigiano. Gli acquirenti trattano direttamente — la piattaforma trattiene una piccola commissione, non una catena di intermediari."
+        },
+        {
+          "q": "Posso commissionare un capo su misura?",
+          "a": "Sì — descrivilo, scegli un atelier e seguilo dallo schizzo alla spedizione."
+        }
+      ]
+    },
+    "plate": {
+      "eyebrow": "Luna · dal 2025",
+      "title": "Gestisci il tuo atelier.",
+      "body": "Artigiani e marchi in tutta l'India vendono già su Luna. Registrati gratis e apri il tuo negozio oggi stesso.",
+      "ctaPrimary": {
+        "label": "Registrati"
+      },
+      "ctaSecondary": {
+        "label": "Scopri la piattaforma"
+      }
+    }
+  },
+  "lv-LV": {
+    "megaMenu": [
+      {
+        "title": "Pārskats",
+        "description": "Viena sistēma tavai darbnīcai — dizains, ražošana, piegāde, pārdošana."
+      },
+      {
+        "title": "Vairumtirdzniecība",
+        "description": "Iepērc pārbaudītus krājumus, pārdod ilgtspējīgi."
+      },
+      {
+        "title": "E-komercija",
+        "description": "Interneta veikals ar patiesību par katru SKU."
+      },
+      {
+        "title": "Pasūti izgatavošanu",
+        "description": "Tavs dizains, meistara rokas, apmaksa caur JYT."
+      },
+      {
+        "title": "Pārdod ar MI",
+        "description": "Tavs veikals, pieejams MI aģentiem."
+      },
+      {
+        "title": "Integrācijas",
+        "description": "WhatsApp, Instagram un viss, kas tos savieno."
+      }
+    ],
+    "aboutMenu": [
+      {
+        "title": "Mērķis",
+        "description": "Kāpēc mēs pastāvam — mūsu mērķis, oficiāli pierakstīts."
+      },
+      {
+        "title": "Ieinteresētās puses",
+        "description": "Sešas grupas, kurām mēs atskaitāmies — apzinātas, prioritizētas, iesaistītas."
+      },
+      {
+        "title": "Sūdzību kārtība",
+        "description": "Ziņo droši — veidlapas katrai ieinteresēto pušu grupai."
+      },
+      {
+        "title": "Uzņēmums",
+        "description": "Uzņēmums aiz zīmola — komanda, stāsts, skaitļi."
+      },
+      {
+        "title": "Biroji",
+        "description": "Florence · Bagru · Sidneja — kur mūs atrast."
+      },
+      {
+        "title": "Kartes",
+        "description": "Amatnieku karte — centri, darbnīcas, tiešraides atzīmes."
+      }
+    ],
+    "journey": [
+      {
+        "n": "01 · Skice",
+        "t": "Viss sākas ar skici.",
+        "b": "Zīmējums, foto vai vienas rindas apraksts — sistēma izveido dizainu ar tehniskās specifikācijas melnrakstu."
+      },
+      {
+        "n": "02 · Dizains",
+        "t": "Nostiprināts specifikācijā.",
+        "b": "Materiālu saraksts, izmēru komplekti, konstrukcija un cenas — saskaņoti un versiju kontrolē."
+      },
+      {
+        "n": "03 · Ražošana",
+        "t": "Nodots pārbaudītās rokās.",
+        "b": "Partija tiek nosūtīta ražošanā un izsekota dūrienu pa dūrienam, izmaksas aprēķinātas par katru gabalu."
+      },
+      {
+        "n": "04 · Piegāde",
+        "t": "Izgatavots, ar pasi, nosūtīts.",
+        "b": "Katrs gabals dodas ceļā ar digitālo produkta pasi un nonāk līdz durvīm."
+      }
+    ],
+    "hero": {
+      "pill": "Florence · Bagru · Sidneja — jau darbojas",
+      "title": "No skices līdz piegādei — viena sistēma.",
+      "subtitleHtml": "Veido dizainu kopā ar pārbaudītiem amatniekiem, seko katram dūrienam un pārdod savā interneta veikalā — apģērbi pēc pasūtījuma ar <strong>pārbaudāmu izcelsmi uz tām pašām sliedēm</strong>, kurām jau uzticas tādi zīmoli kā LeAtelier un Cici Label.",
+      "ctaPrimary": {
+        "label": "Sākam"
+      },
+      "ctaSecondary": {
+        "label": "Uzzini, kā tas darbojas"
+      },
+      "note": "Pirmie 100 zīmoli to izmanto bez maksas — uz visiem laikiem.",
+      "headline": {
+        "lead": "Radi nākamo",
+        "words": [
+          "apģērbu",
+          "audumu",
+          "sapni",
+          "modi",
+          "rokaudumu"
+        ],
+        "tail": "un pārdod visur."
+      },
+      "steps": [
+        {
+          "label": "Dizains",
+          "text": "Uzskicē vai sāc ar noskaņu dēli."
+        },
+        {
+          "label": "Pievieno materiālu",
+          "text": "Izvēlies audumu un krāsvielu no pārbaudītām audētavām."
+        },
+        {
+          "label": "Nodod ražošanā",
+          "text": "Amatnieki to izgatavo. Tu seko katram dūrienam."
+        }
+      ],
+      "cards": [
+        {
+          "eyebrow": "No žurnāla",
+          "title": "Piezīmes no stellēm"
+        },
+        {
+          "label": "pievienoti amatnieki",
+          "caption": "Florence · Bagru · Sidneja"
+        },
+        {
+          "eyebrow": "Tavs veikals",
+          "title": "Tavs zīmols tavā adresē",
+          "body": "Katrs tavs dizains nonāk tavā paša interneta veikalā."
+        },
+        {
+          "eyebrow": "Jau Luna",
+          "title": "Darbnīcas, kas jau pārdod"
+        }
+      ],
+      "proof": [
+        {
+          "label": "pievienoti amatnieki"
+        },
+        {
+          "label": "zīmoli sūta preces"
+        },
+        {
+          "value": "EU · IN · AU · US",
+          "label": "un citur — jau darbojas"
+        }
+      ]
+    },
+    "problem": {
+      "eyebrow": "Pazīstami?",
+      "title": "Tavs veikals pārdod",
+      "titleWords": [
+        "audumu.",
+        "amatnieku audumus.",
+        "apģērbus.",
+        "šalles."
+      ],
+      "titleTwist": "Tava platforma domā, ka tas pārdod telefonu vāciņus.",
+      "pains": [
+        {
+          "line": "Audums metros, piekabināts ar spraudņiem, kas lūzt.",
+          "example": "Pircējs pasūta 2,5 metrus rokās austas kokvilnas. Spraudnis prot pārdot tikai veselas vienības, tāpēc noapaļo līdz 3, un līdz vakaram krājumu skaits vairs nesakrīt ar plauktu."
+        },
+        {
+          "line": "Viens izstrādājums, piecu cilvēku rokas — un neviens no viņiem nav pierakstīts.",
+          "example": "Šalle tiek austa vienā ciemā, krāsota otrā un izšūta trešajā. Sludinājumā rakstīts tikai „Ražots Indijā”."
+        },
+        {
+          "line": "Ienākumu sadale starp meistariem — izklājlapā.",
+          "example": "Apgleznota šalle tiek pārdota. Audējs, krāsotājs un gleznotājs gaida, kamēr kāds ar roku izrēķina katra daļu."
+        },
+        {
+          "line": "Rokaudums, kas tiešsaistē izskatās tieši kā mašīnaudums.",
+          "example": "Sari, kas tapa trīs nedēļas pie rokas stellēm, atrodas blakus mašīnas kopijai par trešdaļu cenas, un fotogrāfijās tie izskatās vienādi."
+        },
+        {
+          "line": "Atbalsts, kas nekad nav dzirdējis par krāsošanas partiju.",
+          "example": "Tu jautā, kāpēc 12 metru iepakojums parādās kā 12 atsevišķas preces. Atbildē saņem palīdzības rakstu par T-kreklu izmēriem."
+        }
+      ],
+      "turnEyebrow": "Radīts tekstilam",
+      "turn": "Mēs aizstājam izsmeļošo, komisijām pārblīvēto e-komercijas modeli ar amatnieku operētājsistēmu, kas meistariem atdod neatkarību un finansiālu taisnīgumu.",
+      "answers": [
+        {
+          "title": "Pārdots tā, kā pārdod audumu",
+          "line": "Metros, iepakojumos un garumos, pēc krāsas. Iebūvēts, nevis piekabināts."
+        },
+        {
+          "title": "Katras rokas ierakstā",
+          "line": "Audējs, krāsotājs, šuvējs un izšuvējs katrs veic savu posmu secīgi, pie viena izstrādājuma."
+        },
+        {
+          "title": "Taisnīga sadale, aprēķināta",
+          "line": "Katra meistara izmaksa un peļņas daļa tiek pierakstīta pie paveiktā darba, un viņš to redz."
+        },
+        {
+          "title": "Izcelsme, ko vari parādīt",
+          "line": "Stelles, rokas un materiāls ceļo kopā ar katru izstrādājumu līdz pat pircējam."
+        },
+        {
+          "title": "Atbalsts, kas pazīst audumu",
+          "line": "No komandas, kas veido platformu un katru dienu strādā ar audējiem un krāsotājiem."
+        }
+      ],
+      "close": "Pārdod jebkur, saglabā taisnīgu daļu un izvairies no korporatīvajām izmaksām.",
+      "exampleLabel": "Piemēram",
+      "todayLabel": "Šodien"
+    },
+    "features": {
+      "ateliersLabel": "Darbnīcas, kas jau pārdod Luna",
+      "eyebrow": "Iespējas",
+      "title": "Veido savu kolekciju. Vadi savu veikalu.",
+      "lead": "Viena sistēma tekstilam, ko ražo, un veikalam, kurā to pārdod.",
+      "spotlight": [
+        {
+          "art": "support-chat",
+          "title": "Sarunājies savā veidā",
+          "line": "Katram partnerim ir asistents tērzēšanā. Pieņem darbu, nosūti posma fotogrāfijas, pajautā, cik pienākas — saviem vārdiem."
+        },
+        {
+          "art": "dashboard",
+          "title": "Produkts pieder tev",
+          "line": "Darbini to savos serveros vai mūsējos. Tavi dati, tavs veikals un tavi klienti paliek tavi."
+        },
+        {
+          "art": "team-desk",
+          "title": "Spraudņi bez rēķina",
+          "line": "Veido tik daudz spraudņu, cik vajag. Nav lietotņu veikala un nav ikmēneša maksas par katru."
+        },
+        {
+          "art": "payment",
+          "title": "Savienoti maksājumi",
+          "line": "Kartes, UPI un skaidra nauda piegādes brīdī norēķinos, un izmaksas katram meistaram no vienas vietas."
+        }
+      ],
+      "groups": [
+        {
+          "label": "Veido savu kolekciju",
+          "art": "designer",
+          "items": [
+            {
+              "title": "No dizaina līdz tehniskajai specifikācijai",
+              "line": "Skice vai foto kļūst par dizainu ar materiāliem, izmēriem un izmaksām."
+            },
+            {
+              "title": "Ražošana vairākās darbnīcās",
+              "line": "Aušana, krāsošana, šūšana un izšūšana kā posmi, katram savs partneris."
+            },
+            {
+              "title": "Materiāls, kas kustas",
+              "line": "Audums un krāsvielas tiek aizdotas starp darbnīcām, rezervētas darbam, pārpalikums sūtīts atpakaļ."
+            },
+            {
+              "title": "Pase katram izstrādājumam",
+              "line": "Meistars, ciems, stelles un materiāls produkta lapā."
+            }
+          ]
+        },
+        {
+          "label": "Vadi savu veikalu",
+          "art": "online-shop",
+          "items": [
+            {
+              "title": "Interneta veikals tavā domēnā",
+              "line": "Tavs veikals ar katalogu, kas sinhronizēts ar Instagram un Facebook."
+            },
+            {
+              "title": "Pasūtījumi līdz durvīm",
+              "line": "Piegādes uzlīmes, kurjera izsaukumi un izsekošana ar pārvadātājiem, kurus jau izmanto."
+            },
+            {
+              "title": "Rēķini un eksports",
+              "line": "Nodokļu rēķini un HS kodi katram pasūtījumam, gatavi muitai."
+            },
+            {
+              "title": "Pēc pasūtījuma",
+              "line": "Avansi, klientu apstiprinājumi un paraugi individuāliem izstrādājumiem."
+            }
+          ]
+        }
+      ]
+    },
+    "trace": {
+      "eyebrow": "Pilna izsekojamība",
+      "title": "Amatnieku apģērbu ražošana, izsekota no sākuma līdz beigām.",
+      "lead": "Īsti izstrādājumi no veikala ar cilvēkiem un materiāliem aiz katra no tiem.",
+      "storyLabel": "Ražošanas stāsts",
+      "stories": [
+        {
+          "title": "Rokām austa šalle",
+          "line": "Kala kokvilna, lins un zīdkoka zīds, austi ar rokām.",
+          "rows": [
+            [
+              "Izgatavoja",
+              "Ksaman Naturals · Sharlho"
+            ],
+            [
+              "Dzija no",
+              "Ghosh and Organic Fashionary"
+            ],
+            [
+              "Materiāli",
+              "Kala kokvilna · Lins · Zīdkoka zīds"
+            ],
+            [
+              "Reģistrētie posmi"
+            ],
+            [
+              "No apraksta līdz gatavam",
+              "29 dienas"
+            ]
+          ]
+        },
+        {
+          "title": "Tangaliya auduma svārki",
+          "line": "Tangaliya kokvilna no Gudžarātas audēja, sašūta un izšūta.",
+          "rows": [
+            [
+              "Izgatavoja",
+              "Prince Tailors"
+            ],
+            [
+              "Audums no",
+              "Parmar Mukeshbhai Lavjibhai"
+            ],
+            [
+              "Materiāli",
+              "Tangaliya audums · 100% kokvilna"
+            ],
+            [
+              "Enerģija uz gabalu",
+              "12 kWh"
+            ],
+            [
+              "No apraksta līdz gatavam",
+              "23 dienas"
+            ]
+          ]
+        },
+        {
+          "title": "Rokaudu priekšauts ar krūšu daļu",
+          "line": "Rokām austs denims, trīs darbnīcas, viens priekšauts.",
+          "rows": [
+            [
+              "Izgatavoja",
+              "Embroprint · Sharlho · Prince Tailors"
+            ],
+            [
+              "Audums no",
+              "Shramdaan · Woven Fabric Studio"
+            ],
+            [
+              "Materiāli",
+              "Rokām austs denims · Kokvilna"
+            ],
+            [
+              "Reģistrētie posmi"
+            ],
+            [
+              "Izgatavoti gabali"
+            ]
+          ]
+        }
+      ],
+      "items": [
+        {
+          "term": "Kas to izgatavoja",
+          "line": "Amatnieks aiz katra izstrādājuma — ar vārdu.",
+          "badge": "Meistars ar vārdu",
+          "detail": "Katrs apģērbs ir saistīts ar konkrēto cilvēku, kurš to izgatavoja, nevis ar rūpnīcu. Viņa vārds, loma un gadi pie stellēm ceļo kopā ar izstrādājumu.",
+          "rows": [
+            [
+              "Meistars",
+              "Rukmini · Bagru, IN"
+            ],
+            [
+              "Loma",
+              "Rokaudēja"
+            ],
+            [
+              "Pie stellēm",
+              "22 gadi"
+            ],
+            [
+              "Meistara ID",
+              "AR-0031"
+            ]
+          ]
+        },
+        {
+          "term": "No kurienes tas nāk",
+          "line": "Izsekots līdz ciemam un stellēm.",
+          "badge": "Ģeogrāfiski pārbaudīts",
+          "detail": "Izcelsme ir piesaistīta ciemam, stellēm un precīzai materiāla partijai — izcelsme kļūst par faktu, nevis stāstu.",
+          "rows": [
+            [
+              "Izcelsme",
+              "Bagru, Radžastāna"
+            ],
+            [
+              "Stelles",
+              "Rokas stelles · bedres stelles"
+            ],
+            [
+              "Materiāla partija",
+              "LOT-CSH-0098"
+            ],
+            [
+              "Sertifikācija",
+              "GOTS pārbaudīts"
+            ]
+          ]
+        },
+        {
+          "term": "Kā tas tika ražots",
+          "line": "Katrs posms — reģistrēts un pārbaudāms.",
+          "badge": "Posmi reģistrēti",
+          "detail": "Krāsošana, aušana un apdare tiek reģistrētas posmu pa posmam, ar laika zīmogiem un kvalitātes pārbaudi katrā partijas posmā.",
+          "rows": [
+            [
+              "Krāsošana",
+              "Dabīgais indigo"
+            ],
+            [
+              "Aušana",
+              "Rokaušana · 3 dienas"
+            ],
+            [
+              "Apdare un KP",
+              "Izturēta"
+            ],
+            [
+              "Reģistrētie posmi"
+            ]
+          ]
+        }
+      ],
+      "storyOkLabel": "✓ Izsekots"
+    },
+    "how": {
+      "eyebrow": "Produkts darbībā",
+      "title": "Viena sistēma. Katra virsma.",
+      "lead": "Dizains, ražošana, krājumi un interneta veikals — īstie ekrāni, darbībā.",
+      "surfaces": [
+        {
+          "stage": "Administrācija",
+          "title": "Zīmolam.",
+          "blurb": "Vadi visu darbību no vienas vietas — no dizaina līdz izpildei, bez nevienas izklājlapas.",
+          "items": [
+            "Dizaina dēļi un kolekcijas",
+            "Ražošanas uzdevumi un maršrutēšana",
+            "Krājumi pa atrašanās vietām",
+            "Pasūtījumi, maksājumi, izpilde"
+          ],
+          "windows": [
+            {
+              "title": "Ražošanas rinda",
+              "rows": [
+                [
+                  "Pašminas šalle — AW26",
+                  "Dizains gatavs"
+                ],
+                [
+                  "RUN-0442 · ×12",
+                  "Rukmini · Bagru"
+                ],
+                [
+                  "RUN-0443 · ×8",
+                  "Kiyo · Šrīnagara"
+                ]
+              ]
+            },
+            {
+              "title": "Pasūtījumi",
+              "rows": [
+                [
+                  "ORD-1042",
+                  "Apmaksāts"
+                ],
+                [
+                  "ORD-1041",
+                  "Gaida uzlīmi"
+                ],
+                [
+                  "ORD-1040",
+                  "Nosūtīts"
+                ]
+              ]
+            },
+            {
+              "title": "Krājumi",
+              "rows": [
+                [
+                  "Kašmira dzija",
+                  "84 kg"
+                ],
+                [
+                  "Zīdkoka zīds"
+                ],
+                [
+                  "Indigo krāsviela",
+                  "Maz · 6 kg"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "Partneri",
+          "title": "Meistariem.",
+          "blurb": "Darbs nonāk viņu telefonā — pieņem, atjauno, saņem samaksu. Nav jāapgūst portāli, nav starpnieku.",
+          "items": [
+            "Portāls, veidots mobilajam",
+            "Uzdevumu pieņemšana / noraidīšana",
+            "Progress reāllaikā un tērzēšana",
+            "Izmaksas viņu valūtā"
+          ],
+          "windows": [
+            {
+              "title": "Iesūtne",
+              "rows": [
+                [
+                  "Jauna partija RUN-0442",
+                  "Pieņemt?"
+                ],
+                [
+                  "Jauna partija RUN-0443",
+                  "Pieņemt?"
+                ]
+              ]
+            },
+            {
+              "title": "Aktīvie uzdevumi",
+              "rows": [
+                [
+                  "Rokaušana",
+                  "Procesā"
+                ],
+                [
+                  "Krāsošana — indigo",
+                  "Pabeigts"
+                ],
+                [
+                  "Apdare un KP"
+                ]
+              ]
+            },
+            {
+              "title": "Izmaksas",
+              "rows": [
+                [
+                  "Izmaksa"
+                ],
+                [
+                  "Komisija"
+                ],
+                [
+                  "Nākamā izmaksa",
+                  "Pk"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "Interneta veikals",
+          "title": "Valkātājam.",
+          "blurb": "Interneta veikals savā domēnā — ar meistara vārdu katrā produkta lapā.",
+          "items": [
+            "Headless e-komercija",
+            "Produkta pase katram SKU",
+            "Instagram un FB sinhronizācija",
+            "Pielāgoti domēni"
+          ],
+          "windows": [
+            {
+              "title": "Interneta veikals",
+              "rows": [
+                [
+                  "cicilabel.com",
+                  "Aktīvs"
+                ],
+                [
+                  "Indigo pašmina"
+                ],
+                [
+                  "Kani stola"
+                ]
+              ]
+            },
+            {
+              "title": "Izcelsme",
+              "rows": [
+                [
+                  "Meistars",
+                  "Rukmini · Bagru"
+                ],
+                [
+                  "Materiāla partija",
+                  "LOT-CSH-0098"
+                ],
+                [
+                  "Sertifikācija",
+                  "GOTS pārbaudīts"
+                ]
+              ]
+            },
+            {
+              "title": "Kanāli",
+              "rows": [
+                [
+                  "Instagram",
+                  "Katalogs sinhronizēts"
+                ],
+                [
+                  "Facebook",
+                  "Katalogs sinhronizēts"
+                ],
+                [
+                  "Pielāgots domēns",
+                  "Savienots"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "bento": {
+      "eyebrow": "Kas ir iekšā",
+      "title": "Viss uz vienām sliedēm.",
+      "lead": "Dizains, ražošana, izcelsme un interneta veikals — viens patiesības avots abām darījuma pusēm.",
+      "cells": [
+        {
+          "demo": "journey",
+          "title": "Skice → piegāde",
+          "desc": "Viens apģērbs cauri visai sistēmai, no pirmās idejas līdz pēdējam kilometram."
+        },
+        {
+          "demo": "passport",
+          "title": "Digitālā produkta pase",
+          "desc": "Amatnieks, ciems, materiāla partija — pārbaudāmi katrā produkta lapā.",
+          "passport": {
+            "badge": "EU ESPR",
+            "rows": [
+              [
+                "Materiāls",
+                "Kašmirs 80 / Zīds 20"
+              ],
+              [
+                "Meistars",
+                "Rukmini · Bagru, IN"
+              ],
+              [
+                "Partija",
+                "LOT-CSH-0098"
+              ],
+              [
+                "Sertifikācija",
+                "GOTS pārbaudīts"
+              ]
+            ]
+          }
+        },
+        {
+          "demo": "runs",
+          "title": "Ražošanas partijas",
+          "desc": "Pieņem → sāc → pabeidz, izsekots dūrienu pa dūrienam, izmaksas aprēķinātas par katru gabalu.",
+          "rows": [
+            [
+              "Piegriešana un sagatavošana",
+              "ok",
+              "Pabeigts"
+            ],
+            [
+              "Krāsošana — indigo",
+              "ok",
+              "Pabeigts"
+            ],
+            [
+              "Rokaušana",
+              "warn",
+              "Procesā"
+            ],
+            [
+              "Apdare un KP"
+            ]
+          ]
+        },
+        {
+          "demo": "inventory",
+          "title": "Krājumi pa atrašanās vietām",
+          "desc": "Izejvielas izsekotas visos centros, ar papildināšanas brīdinājumiem, kas nostrādā paši.",
+          "rows": [
+            [
+              "Kašmira dzija · Bagru",
+              null,
+              "84 kg"
+            ],
+            [
+              "Zīdkoka zīds · Florence"
+            ],
+            [
+              "Indigo krāsviela · Bagru",
+              "warn",
+              "Maz · 6 kg"
+            ]
+          ]
+        },
+        {
+          "demo": "storefront",
+          "title": "Interneta veikals tavā domēnā",
+          "desc": "Headless komercija, pielāgoti domēni, sinhronizēti kanāli — publicē bez pārbūves.",
+          "rows": [
+            [
+              "cicilabel.com",
+              "ok",
+              "Aktīvs"
+            ],
+            [
+              "Instagram",
+              null,
+              "Katalogs sinhronizēts"
+            ],
+            [
+              "Facebook",
+              null,
+              "Katalogs sinhronizēts"
+            ]
+          ]
+        }
+      ]
+    },
+    "brands": {
+      "eyebrow": "Partneri Luna",
+      "title": "Īsti meistari. Savi veikali.",
+      "lead": "Katrs no viņiem vada savu veikalu, ražošanu un izmaksas Luna.",
+      "stores": [
+        {
+          "line": "Rokām austs bioloģisks audums tieši no audējiem.",
+          "where": "Rietumbengāle"
+        },
+        {
+          "line": "Zemes toņu silueti, iedvesmoti no Himalaju mantojuma.",
+          "where": "Himāčalpradēša"
+        },
+        {
+          "line": "Rokām darināti kilimu paklāji, durijas un mājas dekors.",
+          "where": "Radžastāna"
+        },
+        {
+          "line": "GI sertificēta Kašmiras pašmina, austa ielejā.",
+          "where": "Kašmira"
+        }
+      ],
+      "moreLabel": "Luna pārdod arī",
+      "hideDomains": [
+        "jaalyantra.com",
+        "shop.cicilabel.com",
+        "saransh.cicilabel.com",
+        "perennial.cicilabel.com",
+        "raja-shawls.cicilabel.com"
+      ],
+      "testimonials": [
+        {
+          "quote": "No paraugu telpas līdz interneta veikalam uz vienām sliedēm. Mēs vairs nesaskaņojam izklājlapas.",
+          "brand": "LeAtelier",
+          "role": "Dibinātāja"
+        },
+        {
+          "quote": "Mūsu partneri saņem uzdevumus savos telefonos. Ražošanas laiks samazinājās par 40%.",
+          "brand": "Cici Label",
+          "role": "Ražošanas vadītāja"
+        },
+        {
+          "quote": "Platforma ļauj mums pārdot tieši klientam ar izgatavošanu pēc pasūtījuma — dzīve kļūst vieglāka.",
+          "brand": "Gof Asia",
+          "role": "Dibinātājs"
+        }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Cenas",
+      "title": "Sāc bez maksas. Maksā, kad pārdod.",
+      "lead": "Pamatplānam nav ikmēneša maksas. Mēs nopelnām, kad nopelni tu.",
+      "note": "Katra maksa ar aprēķinu piemēriem ir norādīta cenu lapā.",
+      "more": {
+        "label": "Skatīt visas cenas"
+      },
+      "rolesTitle": "Izgatavo pats vai pasūti izgatavošanu?",
+      "roles": [
+        {
+          "tag": "Ražotājs",
+          "desc": "Vai ₹10,000 gadā. Iekļauts plānā ar savu maksājumu kontu.",
+          "features": [
+            "Lūdz meistariem tāmes un salīdzini tās",
+            "Samaksā avansu, lai sāktu, atlikumu — pēc savas kvalitātes pārbaudes",
+            "Nav komisijas par meistara darbu: pieņemtā cena ir tā, ko tu maksā",
+            "Iekļauti 5 sūtījumi mēnesī caur JYT (katrs līdz 1 kg)"
+          ],
+          "cta": {
+            "label": "Reģistrējies kā ražotājs"
+          }
+        },
+        {
+          "tag": "Meistars",
+          "price": "Bez maksas",
+          "desc": "Nav ikmēneša rēķina. JYT patur 15% no tavas cenas par katru darbu.",
+          "features": [
+            "Saņem pieprasījumus ar cenu no ražotājiem",
+            "Piedāvā ₹10,000, saņem ₹8,500, kad viņu pārbaude ir izturēta",
+            "Samaksa kā izmaksa, mūsu daļa jau atskaitīta"
+          ],
+          "cta": {
+            "label": "Reģistrējies kā meistars"
+          }
+        }
+      ],
+      "plans": [
+        {
+          "tag": "Lielākajai daļai pārdevēju",
+          "desc": "Pircēji maksā caur JYT, un mēs samaksājam tev.",
+          "features": [
+            "2% par maksājumiem no pasūtījuma kopsummas",
+            "15% komisija, ieturēta no tavas izmaksas",
+            "Piegāde nav iekļauta: izmantojot mūsu piegādi, kurjera izmaksas tiek iekasētas par katru sūtījumu",
+            "Mēs kārtojam atmaksas un nodokļus par šiem pārdevumiem",
+            "Izmaksa 7 dienas pēc tam, kad pircējs ir saņēmis visu"
+          ],
+          "cta": {
+            "label": "Pievienojies kā pārdevējs",
+            "variant": "primary"
+          }
+        },
+        {
+          "tag": "Savi maksājumi",
+          "desc": "Nauda tieši tavā PayU vai Stripe kontā. Vai ₹10,000 gadā.",
+          "features": [
+            "15% no pārdevumiem tavā JYT veikalā un pircējiem, kurus tev atved JYT",
+            "15% no precēm, ko izgatavojuši vai nosūtījuši JYT pievienoti meistari",
+            "Iekļauti 5 sūtījumi mēnesī caur JYT (katrs līdz 1 kg)",
+            "Tu maksā sava maksājumu pakalpojumu sniedzēja komisijas",
+            "Atmaksas, nodokļi un norēķini ar meistariem ir tavā ziņā"
+          ],
+          "cta": {
+            "label": "Sazinies ar mums",
+            "variant": "secondary"
+          }
+        },
+        {
+          "tag": "Atsevišķs",
+          "price": "Pēc vienošanās",
+          "desc": "Lielākiem zīmoliem, kuri vēlas savu platformas kopiju.",
+          "features": [
+            "Platformas maksa par instanci, saskaņota ar tevi",
+            "15% no pārdevumiem pircējiem, kurus tev atved JYT",
+            "15% no precēm, ko izgatavojuši vai nosūtījuši JYT pievienoti meistari",
+            "Savs maksājumu konts un domēns"
+          ],
+          "cta": {
+            "label": "Sazinies ar mums",
+            "variant": "secondary"
+          }
+        }
+      ]
+    },
+    "capture": {
+      "eyebrow": "Esi starp pirmajiem",
+      "title": "Pirmie 100 zīmoli — bez maksas. Uz visiem laikiem.",
+      "lead": "Reģistrējies tagad, un tev nekad nebūs jāmaksā ikmēneša maksa par veikala, ražošanas un izmaksu vadīšanu Luna.",
+      "cta": {
+        "label": "Reģistrējies bez maksas"
+      },
+      "secondary": {
+        "label": "Skatīt cenas"
+      },
+      "placeholder": "you@somewhere.com",
+      "submitLabel": "Pievienoties →",
+      "note": "Viens e-pasts ceturksnī — bez mārketinga drazas."
+    },
+    "faq": {
+      "eyebrow": "BUJ",
+      "title": "Jautājumi un atbildes.",
+      "more": {
+        "label": "Visi jautājumi"
+      },
+      "askTitle": "Vēl ir jautājums?",
+      "contact": {
+        "label": "Sazinies ar mums"
+      },
+      "discord": {
+        "label": "Pievienojies mums Discord"
+      },
+      "items": [
+        {
+          "q": "Kā izcelsme tiek patiešām pārbaudīta?",
+          "a": "Katram izstrādājumam ir digitālā produkta pase, kas sasaista amatnieku, ciemu, materiāla partiju un sertifikāciju — pārbaudāma produkta lapā, gatava EU ESPR prasībām."
+        },
+        {
+          "q": "Vai meistariem vajag mājaslapu?",
+          "a": "Nē. Viņu interneta veikals, maksājumi un piegāde tiek ieslēgti jau pirmajā dienā, viņu pašu domēnā, no mobilajam veidota portāla."
+        },
+        {
+          "q": "Kam paliek peļņa?",
+          "a": "Meistaram. Pircēji darbojas tieši — platforma ņem nelielu komisiju, nevis aģentu ķēde."
+        },
+        {
+          "q": "Vai varu pasūtīt individuālu izstrādājumu?",
+          "a": "Jā — apraksti to, izvēlies darbnīcu un seko tam no skices līdz piegādei."
+        }
+      ]
+    },
+    "plate": {
+      "eyebrow": "Luna · kopš 2025",
+      "title": "Vadi savu darbnīcu.",
+      "body": "Meistari un zīmoli visā Indijā jau pārdod Luna. Reģistrējies bez maksas un izveido savu veikalu jau šodien.",
+      "ctaPrimary": {
+        "label": "Reģistrēties"
+      },
+      "ctaSecondary": {
+        "label": "Iepazīt platformu"
+      }
+    }
+  }
+}

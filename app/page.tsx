@@ -1,5 +1,6 @@
 import { VessaHome } from '@/components/vessa-home'
 import { featuresPhotoCount, getHeroCardPhotos, getHomeContent, getLatestJournalPost } from '@/lib/home-content'
+import { requestLocale } from '@/lib/i18n/request-locale'
 
 /**
  * Home — the vessa-style landing. Its content is the jaalyantra.com "home"
@@ -12,7 +13,7 @@ export const revalidate = 3600
 type PhotoSlot = 'hero' | 'problem' | 'features'
 
 export default async function HomePage() {
-  const { content } = await getHomeContent()
+  const { content } = await getHomeContent(await requestLocale())
 
   // Section photos from the media library: each section names an album and
   // needs N photos. Sections sharing an album share ONE fetch, handed out in
