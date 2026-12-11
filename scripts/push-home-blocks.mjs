@@ -10,7 +10,7 @@
  *   2. GET  /admin/websites/:wid/pages           -> find the Home page
  *   3. GET  /admin/websites/:wid/pages/:pid/blocks
  *   4. For each block in home-blocks.json:
- *        - an existing block of the same type  -> PUT  .../blocks/:bid  (update)
+ *        - an existing block of the same type AND name -> PUT .../blocks/:bid (update)
  *        - otherwise                           -> POST .../blocks      (create, { blocks: [...] })
  *      Blocks whose type is NOT owned by the file (Footer, Header, Feature…)
  *      are left untouched.
@@ -57,14 +57,24 @@ const BASE = RAW.replace(/\/web$/, '')
 const DOMAIN = process.env.BRAND_DOMAIN || 'jaalyantra.com'
 const PAGE_SLUG = process.env.PAGE_SLUG || 'home'
 
-function authHeaders() {
+async function authHeaders() {
+  // Local dev: sign in as an admin user instead of minting a secret key.
+  if (!process.env.ADMIN_API_TOKEN && process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
+    const res = await fetch(`${BASE}/auth/user/emailpass`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: process.env.ADMIN_EMAIL, password: process.env.ADMIN_PASSWORD }),
+    })
+    if (!res.ok) throw new Error(`admin sign-in failed: ${res.status}`)
+    return { authorization: `Bearer ${(await res.json()).token}` }
+  }
   const token = process.env.ADMIN_API_TOKEN
-  if (!token) throw new Error('ADMIN_API_TOKEN is not set — nothing to authenticate with.')
+  if (!token) throw new Error('ADMIN_API_TOKEN (or ADMIN_EMAIL + ADMIN_PASSWORD) is not set — nothing to authenticate with.')
   const mode = (process.env.CMS_AUTH_MODE || 'basic').toLowerCase()
   if (mode === 'bearer') return { authorization: `Bearer ${token}` }
   return { authorization: `Basic ${Buffer.from(token).toString('base64')}` } // Medusa secret keys: HTTP Basic
 }
-const AUTH = authHeaders()
+const AUTH = await authHeaders()
 
 async function api(path, opts = {}) {
   const res = await fetch(`${BASE}${path}`, { ...opts, headers: { 'content-type': 'application/json', ...AUTH, ...(opts.headers || {}) } })
@@ -80,8 +90,12 @@ const FEATURE = 'Feature'
 
 const home = JSON.parse(readFileSync(resolve(ROOT, 'data/home-blocks.json'), 'utf8'))
 
+// Listed in page order: each block's `order` is its index here, so the CMS
+// (and its admin list) shows the sections in the order the page renders them.
 const OURS = [
   { type: 'Hero', name: 'Hero Section', cmsType: 'Hero', content: home.hero },
+  { type: 'Problem', name: 'Problem Section', cmsType: FEATURE, content: home.problem },
+  { type: 'Features', name: 'Features Section', cmsType: FEATURE, content: home.features },
   { type: 'Trace', name: 'Trace Section', cmsType: FEATURE, content: home.trace },
   { type: 'HowItWorks', name: 'HowItWorks Section', cmsType: FEATURE, content: home.how },
   { type: 'Bento', name: 'Bento Section', cmsType: FEATURE, content: home.bento },
@@ -111,7 +125,8 @@ const OURS = [
 ]
 
 // The types we own on the page: registered ones by type, Feature ones by name.
-const isOurs = (b) => b.type === 'Hero' || b.type === 'Testimonial' || (b.type === FEATURE && OURS.some((o) => o.name === b.name))
+const isOurs = (b) => OURS.some((o) => o.cmsType === b.type && o.name === b.name)
+const orderOf = (block) => OURS.indexOf(block) + 1
 
 async function main() {
   // 1. website by domain
@@ -148,7 +163,7 @@ async function main() {
   const creates = []
   for (const block of OURS) {
     const existing = remote.find(
-      (b) => !claimed.has(b.id) && (block.cmsType === FEATURE ? b.type === FEATURE && b.name === block.name : b.type === block.cmsType),
+      (b) => !claimed.has(b.id) && b.type === block.cmsType && b.name === block.name,
     )
     if (existing) {
       claimed.add(existing.id)
@@ -176,7 +191,7 @@ async function main() {
   for (const { block, existing } of updates) {
     await api(`${blocksPath}/${existing.id}`, {
       method: 'PUT',
-      body: JSON.stringify({ name: block.name, type: block.cmsType, content: block.content }),
+      body: JSON.stringify({ name: block.name, type: block.cmsType, content: block.content, order: orderOf(block) }),
     })
     console.log(`✓ updated ${block.type} (${existing.id})`)
   }
@@ -184,7 +199,7 @@ async function main() {
     await api(blocksPath, {
       method: 'POST',
       body: JSON.stringify({
-        blocks: creates.map((b) => ({ name: b.name, type: b.cmsType, content: b.content, status: 'Active' })),
+        blocks: creates.map((b) => ({ name: b.name, type: b.cmsType, content: b.content, order: orderOf(b), status: 'Active' })),
       }),
     })
     console.log(`✓ created ${creates.length} block(s): ${creates.map((c) => c.type).join(', ')}`)

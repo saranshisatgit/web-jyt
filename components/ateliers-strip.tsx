@@ -27,7 +27,7 @@ export function AteliersStrip({ label }: { label: string }) {
   // Doubled so the marquee can loop without a gap.
   const loop = [...domains, ...domains]
   return (
-    <section className="ateliers-strip" aria-label={label}>
+    <section className="ateliers-strip" id="ateliers" aria-label={label}>
       <div className="wrap ateliers-head">
         <span className="eyebrow">{label}</span>
         <span className="ateliers-count">{domains.length} live</span>

@@ -20,7 +20,8 @@ import { ProblemPains } from '@/components/problem-pains'
 import { ProblemSlides } from '@/components/problem-slides'
 import { AteliersStrip } from '@/components/ateliers-strip'
 import { HandoffArt, ThreadDrop } from '@/components/thread-art'
-import homeBlocks from '@/data/home-blocks.json'
+import { HomeHero } from '@/components/home-hero'
+import type { HomeContent, JournalTeaser } from '@/lib/home-content'
 
 /**
  * VESSA-STYLE HOME — a clean SaaS landing layout applied to the brand
@@ -29,7 +30,9 @@ import homeBlocks from '@/data/home-blocks.json'
  * in styles/vessa-home.css (scoped under `.vh`). ALL section content —
  * hero, trace, how, bento, brands, pricing, capture, faq, plate, journey,
  * both mega menus and the pixelation imagery — is data from
- * data/home-blocks.json (push it to the CMS with scripts/push-home-blocks.mjs).
+ * the backend blocks of the jaalyantra.com home page, read on the server by
+ * lib/home-content.ts (data/home-blocks.json is the per-section fallback)
+ * and passed in as `content`.
  */
 
 type HeroVideo = { url: string; mime_type?: string; width?: number; height?: number; alt: string; credit: string | null }
@@ -47,25 +50,8 @@ function useHeroVideos() {
   })
 }
 
-// Section content — straight from the JSON blocks.
-const HERO = homeBlocks.hero
 // Hero headline: "Design the next" + a word that cycles beneath it + "and sell."
 const HERO_WORDS = ['garment', 'fabric', 'dream', 'fashion', 'handloom']
-const PROBLEM = homeBlocks.problem
-// Problem headline: "Your store sells" + a word that cycles in place.
-const PROBLEM_WORDS: string[] = PROBLEM.titleWords ?? ['cloth.']
-const TRACE_BLOCK = homeBlocks.trace
-const TRACE = TRACE_BLOCK.items
-const HOW = homeBlocks.how
-const SURFACES = HOW.surfaces
-const FEATURES = homeBlocks.features
-const BRANDS_BLOCK = homeBlocks.brands
-const BRANDS = BRANDS_BLOCK.testimonials
-const PRICING = homeBlocks.pricing
-const CAPTURE = homeBlocks.capture
-const FAQ_BLOCK = homeBlocks.faq
-const FAQS = FAQ_BLOCK.items
-const PLATE = homeBlocks.plate
 
 // "Get a demo" opens the contact form with a demo brief (form `contact`, which
 // emails the team) instead of looping to the consumer waitlist.
@@ -77,7 +63,7 @@ const DEMO_HREF =
 type CaptureState = 'idle' | 'sending' | 'done' | 'error'
 
 /** Waitlist email capture. Posts to /api/waitlist (backend form `waitlist`). */
-function CaptureForm() {
+function CaptureForm({ CAPTURE }: { CAPTURE: HomeContent['capture'] }) {
   const [state, setState] = useState<CaptureState>('idle')
   const [error, setError] = useState('')
 
@@ -119,7 +105,36 @@ function CaptureForm() {
 
 // /vessa navbar CTAs live in the shared VessaNavbar's right slot.
 
-export function VessaHome() {
+export function VessaHome({
+  content: homeBlocks,
+  journal = null,
+  cardPhotos = [],
+}: {
+  content: HomeContent
+  journal?: JournalTeaser | null
+  cardPhotos?: string[]
+}) {
+  // Section content — from the CMS blocks, or the JSON fallback per section.
+  const HERO = homeBlocks.hero
+  // 'split' = the video story card + cards (components/home-hero.tsx);
+  // anything else keeps the full-bleed video hero below.
+  const SPLIT_HERO = HERO.layout === 'split'
+  const PROBLEM = homeBlocks.problem
+  // Problem headline: "Your store sells" + a word that cycles in place.
+  const PROBLEM_WORDS: string[] = PROBLEM.titleWords ?? ['cloth.']
+  const TRACE_BLOCK = homeBlocks.trace
+  const TRACE = TRACE_BLOCK.items
+  const HOW = homeBlocks.how
+  const SURFACES = HOW.surfaces
+  const FEATURES = homeBlocks.features
+  const BRANDS_BLOCK = homeBlocks.brands
+  const BRANDS = BRANDS_BLOCK.testimonials
+  const PRICING = homeBlocks.pricing
+  const CAPTURE = homeBlocks.capture
+  const FAQ_BLOCK = homeBlocks.faq
+  const FAQS = FAQ_BLOCK.items
+  const PLATE = homeBlocks.plate
+
   const [active, setActive] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -177,7 +192,7 @@ export function VessaHome() {
     if (PROBLEM_WORDS.length < 2) return
     const t = setInterval(() => setProblemIdx((i) => (i + 1) % PROBLEM_WORDS.length), 2400)
     return () => clearInterval(t)
-  }, [])
+  }, [PROBLEM_WORDS.length])
 
   // pixelated dither texture, injected once (client-only)
   useEffect(() => {
@@ -199,7 +214,7 @@ export function VessaHome() {
   const s = SURFACES[active]
 
   return (
-    <div className={hasVideo ? 'vh is-video-hero' : 'vh'}>
+    <div className={hasVideo && !SPLIT_HERO ? 'vh is-video-hero' : 'vh'}>
       <div className="top-glow" aria-hidden />
 
       {/* header — the shared vessa chrome (bar + Solutions mega menu) */}
@@ -232,6 +247,9 @@ export function VessaHome() {
 
       <div className="vh-main">
         {/* hero */}
+        {SPLIT_HERO ? (
+          <HomeHero hero={HERO} journal={journal} cardPhotos={cardPhotos} />
+        ) : (
         <section className={`hero${hasVideo ? ' has-video' : ''}`}>
           {hasVideo && current && (
             <>
@@ -292,6 +310,7 @@ export function VessaHome() {
             </div>
           </div>
         </section>
+        )}
 
         {/* the problem: the pains, asked big, then the way out */}
         <section className="section wrap hairline problem" id="problem">
@@ -533,7 +552,7 @@ export function VessaHome() {
               {CAPTURE.lead}
             </p>
           </div>
-          <CaptureForm />
+          <CaptureForm CAPTURE={CAPTURE} />
         </section>
 
         {/* faq */}

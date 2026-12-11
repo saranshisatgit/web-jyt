@@ -126,6 +126,21 @@
     "ctaPrimary": { "label": "Let's Start", "href": "#waitlist" },
     "ctaSecondary": { "label": "See how it works", "href": "#how" },
     "note": "First 100 get a fitting — your email is never shared.",
+    "layout": "split",
+    "headline": { "lead": "Design the next", "words": ["garment", "fabric", "dream", "fashion", "handloom"], "tail": "and sell everywhere." },
+    "poster": "",
+    "cardPhotos": { "album_id": "01KS74M4JABCFKHB4WTF90KQYS", "opacity": 0.32 },
+    "steps": [
+      { "label": "Design", "text": "Sketch it, or start from a moodboard." },
+      { "label": "Add material", "text": "Pick fabric and dye from vetted mills." },
+      { "label": "Get it produced", "text": "Artisans make it. You follow every stitch." }
+    ],
+    "cards": [
+      { "kind": "journal", "eyebrow": "From the Journal", "title": "Field notes from the looms", "href": "/blog" },
+      { "kind": "stat", "value": "150+", "label": "artisans onboarded", "caption": "Florence · Bagru · Sydney" },
+      { "kind": "feature", "eyebrow": "Your store", "title": "Your brand, on your own address", "body": "Every design you make goes live on a storefront that is yours.", "image": "/storefront-previews/sharlho.png", "href": "/solutions/ecommerce" },
+      { "kind": "store", "eyebrow": "Live on Luna", "title": "Ateliers already selling", "href": "#ateliers" }
+    ],
     "proof": [
       { "value": "150+", "label": "artisans onboarded" },
       { "value": "3+", "label": "brands shipping" },
