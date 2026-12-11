@@ -57,3 +57,13 @@
 @media (prefers-reduced-motion: reduce) {
   .vh .fp-panel-media img, .vh .fp-spot-photo { transition: none; }
 }
+
+/* the two-hands print, centred under the heading (thread art from
+   components/thread-art.tsx; the night band colours it red and ink) */
+.vh .fp-handoff { max-width: 300px; margin: clamp(8px, 2vw, 20px) auto 0; }
+.vh .fp-handoff::before {
+  content: ""; position: absolute; inset: -10% -18%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, #e0483c22, transparent 75%);
+}
+.vh .fp-handoff + .fp-panels { margin-top: clamp(12px, 2vw, 24px); }
+@media (max-width: 560px) { .vh .fp-handoff { max-width: 220px; } }

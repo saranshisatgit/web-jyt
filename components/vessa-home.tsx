@@ -370,14 +370,19 @@ export function VessaHome({
         {/* the night band: dark in both themes; the handoff print, a thread
             dropping in from above, and a thread strung through the cards */}
         <section className="section wrap features is-night" id="features">
-          {FEATURES.layout === 'panels' ? null : <ThreadDrop />}
+          <ThreadDrop />
           <div className="sec-head features-head">
             <div className="eyebrow">{FEATURES.eyebrow}</div>
             <h2 className="h2 features-title">{FEATURES.title}</h2>
             <p className="lead">{FEATURES.lead}</p>
           </div>
           {FEATURES.layout === 'panels' ? (
-            <FeaturesPanels features={FEATURES} photos={featuresPhotos} />
+            <>
+              {/* the handoff print between the heading and the panels: the thread
+                  dropping in from the top runs down into the open palm */}
+              <HandoffArt className="fp-handoff" />
+              <FeaturesPanels features={FEATURES} photos={featuresPhotos} />
+            </>
           ) : (
             <>
           {/* the handoff print in the centre, the four cards around it, each
