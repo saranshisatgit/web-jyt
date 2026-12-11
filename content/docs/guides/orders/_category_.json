@@ -1,0 +1,8 @@
+{
+  "label": "Orders (admin)",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "For admins: getting an order out of the door, from the label to the doorstep."
+  }
+}
