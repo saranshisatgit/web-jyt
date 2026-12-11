@@ -236,21 +236,8 @@
 .kt-footer--vessa .kt-foot-affil .kt-eyebrow,
 .kt-footer--vessa .kt-foot-ateliers .kt-eyebrow { font-family: var(--font-sans); color: var(--ink); }
 
-/* Building column — typography lift: serif heading, tighter links, and a
-   hairline-dashed feel so the column stands out from its siblings. */
-.kt-footer--vessa .kt-foot-grid .kt-foot-col--building h4 {
-  font-family: var(--font-serif);
-  font-size: 20px;
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1.2;
-}
-.kt-footer--vessa .kt-foot-grid .kt-foot-col--building a {
-  font-size: 13px;
-}
-.kt-footer--vessa .kt-foot-grid .kt-foot-col--building .kt-foot-about {
-  font-size: 13px;
-}
+/* Building column: same heading and link size as its siblings; only the
+   About sub-menu is indented. */
 .kt-footer--vessa .kt-foot-grid .kt-foot-col--building .kt-foot-submenu {
   gap: 5px;
 }
@@ -258,7 +245,12 @@
   font-size: 13px;
 }
 
-@media (max-width: 520px) {
-  .kt-footer--vessa .kt-foot-grid { grid-template-columns: 1fr; gap: 24px; }
-  .kt-footer--vessa .kt-foot-grid .kt-foot-col--building a { font-size: 12.5px; }
+/* phones: brand line full width, link columns two by two */
+@media (max-width: 760px) {
+  .kt-footer--vessa .kt-foot-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  .kt-footer--vessa .kt-foot-grid > :first-child { grid-column: 1 / -1; }
+  .kt-footer--vessa .kt-foot-bottom { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .kt-footer--vessa .kt-foot-badge { white-space: normal; }
+  .kt-footer--vessa .kt-foot-ateliers-list { gap: 10px 18px; }
+  .kt-footer--vessa .kt-foot-ateliers-domain { display: none; }
 }

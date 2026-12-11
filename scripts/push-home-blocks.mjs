@@ -106,7 +106,7 @@ const OURS = [
     name: 'Testimonials Section',
     cmsType: 'Testimonial',
     content: {
-      title: home.brands.title,
+      ...home.brands,
       testimonials: home.brands.testimonials.map((t) => ({
         name: t.brand,
         quote: t.quote,

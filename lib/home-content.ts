@@ -55,6 +55,7 @@ function readBrands(content: any): HomeContent['brands'] | null {
   if (!isObject(content) || !Array.isArray(content.testimonials) || !content.testimonials.length) return null
   return {
     ...homeBlocks.brands,
+    ...content,
     ...(typeof content.title === 'string' ? { title: content.title } : {}),
     ...(typeof content.eyebrow === 'string' ? { eyebrow: content.eyebrow } : {}),
     testimonials: content.testimonials.map((t: any) => ({

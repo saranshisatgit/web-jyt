@@ -25,7 +25,14 @@ function SiteFooter() {
   const { locale, setLocale: setAppLocale } = useLocale()
   const year = new Date().getFullYear()
   const { data } = useWebsites()
-  const websites = data?.websites ?? []
+  // Live partner stores only: no test/e2e domains, no duplicates, a dozen at most.
+  const websites = (data?.websites ?? [])
+    .filter((w, i, all) => {
+      const d = (w.domain || '').trim().toLowerCase()
+      if (!d || /(\.test|\.local|\.localhost|localhost)$/i.test(d) || /^e2e[-.]/i.test(d)) return false
+      return all.findIndex((x) => (x.domain || '').trim().toLowerCase() === d) === i
+    })
+    .slice(0, 12)
   const currentLocation = LOCALES.find((l) => l.code === locale) ?? LOCALES[0]
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
@@ -58,12 +65,7 @@ function SiteFooter() {
 
   // Programs / councils JYT was part of. Text-only credibility badges —
   // no links (per design decision); swap for logos later if needed.
-  const AFFILIATIONS = [
-    'Digital Hatch',
-    'is part of Startup India',
-    '&  Startup Latvia',
-    '& Indian Handloom Council',
-  ]
+  const AFFILIATIONS = ['Digital Hatch', 'Startup India', 'Startup Latvia', 'Indian Handloom Council']
 
   return (
     <footer className="kt-footer kt-footer--vessa" ref={footerRef}>
@@ -128,7 +130,8 @@ function SiteFooter() {
                 </ul>
               </li>
               <li><Link href="/company">{t("footer.company")}</Link></li>
-              <li><Link href="/contact">{t("footer.getADemo")}</Link></li>
+              <li><a href="https://partner.jaalyantra.com/register">{t("footer.signUp")}</a></li>
+              <li><Link href="/faq">FAQ</Link></li>
               <li>
                 <a href="https://github.com/Jaal-Yantra-Textiles/v2" target="_blank" rel="noopener noreferrer">
                   GitHub

@@ -25,6 +25,7 @@ import { ProblemBands, ProblemCards } from '@/components/problem-cards'
 import { FeaturesPanels } from '@/components/features-panels'
 import { HowScreens } from '@/components/how-screens'
 import { TraceStories, type TraceStory } from '@/components/trace-stories'
+import { BrandStores, type BrandStore } from '@/components/brand-stores'
 import type { HomeContent, JournalTeaser } from '@/lib/home-content'
 
 /**
@@ -57,12 +58,8 @@ function useHeroVideos() {
 // Hero headline: "Design the next" + a word that cycles beneath it + "and sell."
 const HERO_WORDS = ['garment', 'fabric', 'dream', 'fashion', 'handloom']
 
-// "Get a demo" opens the contact form with a demo brief (form `contact`, which
-// emails the team) instead of looping to the consumer waitlist.
-const DEMO_HREF =
-  '/contact?prompt=' +
-  encodeURIComponent("I'd like a demo of Luna. We make: ") +
-  '&utm_source=home&utm_content=get-a-demo'
+// The header's main action: sign up on the partner portal.
+const SIGNUP_HREF = 'https://partner.jaalyantra.com/register'
 
 type CaptureState = 'idle' | 'sending' | 'done' | 'error'
 
@@ -141,6 +138,11 @@ export function VessaHome({
   const CAPTURE = homeBlocks.capture
   const FAQ_BLOCK = homeBlocks.faq
   const FAQS = FAQ_BLOCK.items
+  // Newer, optional block fields (layout switches, extra rows) read loosely.
+  const BRANDS_X = BRANDS_BLOCK as Record<string, any>
+  const PRICING_X = PRICING as Record<string, any>
+  const CAPTURE_X = CAPTURE as Record<string, any>
+  const FAQ_X = FAQ_BLOCK as Record<string, any>
   const PLATE = homeBlocks.plate
 
   const [active, setActive] = useState(0)
@@ -234,7 +236,7 @@ export function VessaHome({
               <Link href="/login">Sign in</Link>
             </Button>
             <Button asChild variant="primary" size="small">
-              <Link href={DEMO_HREF}>Get a demo</Link>
+              <Link href={SIGNUP_HREF}>Sign up</Link>
             </Button>
             <button
               type="button"
@@ -546,14 +548,25 @@ export function VessaHome({
         <section className="section wrap hairline" id="journal">
           <div className="eyebrow">{BRANDS_BLOCK.eyebrow}</div>
           <h2 className="h2">{BRANDS_BLOCK.title}</h2>
-          <div className="brands-grid">
-            {BRANDS.map((b) => (
-              <div className="brand-card" key={b.brand}>
-                <p className="q">&ldquo;{b.quote}&rdquo;</p>
-                <div className="who"><b>{b.brand}</b><span>{b.role}</span></div>
-              </div>
-            ))}
-          </div>
+          {BRANDS_X.layout === 'stores' && Array.isArray(BRANDS_X.stores) ? (
+            <>
+              {BRANDS_X.lead ? <p className="lead">{BRANDS_X.lead}</p> : null}
+              <BrandStores
+                stores={BRANDS_X.stores as BrandStore[]}
+                moreLabel={BRANDS_X.moreLabel}
+                hideDomains={BRANDS_X.hideDomains}
+              />
+            </>
+          ) : (
+            <div className="brands-grid">
+              {BRANDS.map((b) => (
+                <div className="brand-card" key={b.brand}>
+                  <p className="q">&ldquo;{b.quote}&rdquo;</p>
+                  <div className="who"><b>{b.brand}</b><span>{b.role}</span></div>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
 
         {/* pricing */}
@@ -583,6 +596,33 @@ export function VessaHome({
               </div>
             ))}
           </div>
+          {Array.isArray(PRICING_X.roles) && PRICING_X.roles.length ? (
+            <>
+              {PRICING_X.rolesTitle ? <h3 className="pricing-roles-title">{PRICING_X.rolesTitle}</h3> : null}
+              <div className="pricing-roles">
+                {PRICING_X.roles.map((r: any) => (
+                  <div className="plan" key={r.tag}>
+                    <span className="tag">{r.tag}</span>
+                    <h3>{r.name}</h3>
+                    <div className="price">{r.price} <span>{r.period}</span></div>
+                    <p className="desc">{r.desc}</p>
+                    <ul>
+                      {(r.features ?? []).map((f: string) => (
+                        <li key={f}>{f}</li>
+                      ))}
+                    </ul>
+                    {r.cta ? (
+                      <div className="btn-wrap">
+                        <Button asChild variant="secondary">
+                          <Link href={r.cta.href}>{r.cta.label}</Link>
+                        </Button>
+                      </div>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+            </>
+          ) : null}
           <p className="pricing-note">
             {PRICING.note}
             {(PRICING as Record<string, any>).more ? (
@@ -604,7 +644,20 @@ export function VessaHome({
               {CAPTURE.lead}
             </p>
           </div>
-          <CaptureForm CAPTURE={CAPTURE} />
+          {CAPTURE_X.layout === 'signup' && CAPTURE_X.cta ? (
+            <div className="capture-actions">
+              <Button asChild variant="primary" size="large">
+                <Link href={CAPTURE_X.cta.href}>{CAPTURE_X.cta.label}</Link>
+              </Button>
+              {CAPTURE_X.secondary ? (
+                <Button asChild variant="secondary" size="large">
+                  <Link href={CAPTURE_X.secondary.href}>{CAPTURE_X.secondary.label}</Link>
+                </Button>
+              ) : null}
+            </div>
+          ) : (
+            <CaptureForm CAPTURE={CAPTURE} />
+          )}
         </section>
 
         {/* faq */}
@@ -615,12 +668,17 @@ export function VessaHome({
               <h2 className="h2">{FAQ_BLOCK.title}</h2>
             </div>
             <div>
-              {FAQS.map((f) => (
+              {(FAQ_X.layout === 'teaser' ? FAQS.slice(0, FAQ_X.teaserCount ?? 3) : FAQS).map((f) => (
                 <details key={f.q}>
                   <summary>{f.q}</summary>
                   <p className="a">{f.a}</p>
                 </details>
               ))}
+              {FAQ_X.more ? (
+                <Link className="faq-more" href={FAQ_X.more.href}>
+                  {FAQ_X.more.label} <ArrowRight aria-hidden />
+                </Link>
+              ) : null}
             </div>
           </div>
         </section>
