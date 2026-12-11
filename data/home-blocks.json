@@ -290,7 +290,50 @@
   "trace": {
     "eyebrow": "End-to-end tracing",
     "title": "Producing artisanal clothing, traced end to end.",
-    "lead": "Made simple — follow who made it, where it came from, and how it was produced.",
+    "lead": "Real pieces from the shop, with the people and materials behind each one.",
+    "layout": "stories",
+    "storyLabel": "Production story",
+    "stories": [
+      {
+        "title": "Handwoven Shawl",
+        "photo": "https://automatic.jaalyantra.com/cdn-cgi/image/width=900,quality=75,fit=cover,format=auto/automatica/DSC_0659-2258425d2199593b.JPG",
+        "href": "https://cicilabel.com/products/handwoven-cotton-silk-linen-shawl",
+        "line": "Kala cotton, linen and mulberry silk, woven by hand.",
+        "rows": [
+          ["Made by", "Ksaman Naturals · Sharlho"],
+          ["Yarn from", "Ghosh and Organic Fashionary"],
+          ["Materials", "Kala cotton · Linen · Mulberry silk"],
+          ["Steps logged", "11"],
+          ["Brief to finished", "29 days"]
+        ]
+      },
+      {
+        "title": "Tangaliya Weave Skirt",
+        "photo": "https://automatic.jaalyantra.com/cdn-cgi/image/width=900,quality=75,fit=cover,format=jpeg/automatica/IMG_0866-1f23778c27f84cf4.HEIC",
+        "href": "https://cicilabel.com/products/tangaliya-weave-skirt-3",
+        "line": "Tangaliya cotton from a Gujarat weaver, stitched and embroidered.",
+        "rows": [
+          ["Made by", "Prince Tailors"],
+          ["Fabric from", "Parmar Mukeshbhai Lavjibhai"],
+          ["Materials", "Tangaliya weave · 100% cotton"],
+          ["Energy per piece", "12 kWh"],
+          ["Brief to finished", "23 days"]
+        ]
+      },
+      {
+        "title": "Handloom Full-Bib Apron",
+        "photo": "https://automatic.jaalyantra.com/cdn-cgi/image/width=900,quality=75,fit=cover,format=auto/automatica/barako_4.jpg",
+        "href": "https://cicilabel.com/products/handloom-full-bib-apron",
+        "line": "Handloom denim, three workshops, one apron.",
+        "rows": [
+          ["Made by", "Embroprint · Sharlho · Prince Tailors"],
+          ["Fabric from", "Shramdaan · Woven Fabric Studio"],
+          ["Materials", "Handloom denim · Cotton"],
+          ["Steps logged", "11"],
+          ["Pieces made", "4"]
+        ]
+      }
+    ],
     "items": [
       {
         "term": "Who made it",
@@ -450,39 +493,55 @@
   },
   "pricing": {
     "eyebrow": "Pricing",
-    "title": "Pay once. Your client never does.",
-    "lead": "One price for the rails. Fair splits for the makers.",
-    "note": "Not for you? Email us and we'll sort it.",
+    "title": "Free to start. Pay as you sell.",
+    "lead": "No monthly fee on the main plan. We earn when you do.",
+    "note": "Every charge, with worked examples, is on the pricing page.",
+    "more": { "label": "See full pricing", "href": "/pricing" },
     "plans": [
       {
-        "tag": "Maker",
-        "name": "For the atelier of one",
-        "price": "Free",
-        "period": "/ to start",
-        "desc": "Solo artisans and small studios. Pay as you sell.",
+        "tag": "Most sellers",
+        "name": "JYT takes the payment",
+        "price": "₹0",
+        "period": "/ month",
+        "desc": "Buyers pay through JYT, and we pay you.",
         "features": [
-          "Storefront on your own domain",
-          "Mobile partner portal",
-          "Payments & payouts in your currency",
-          "Digital Product Passport per SKU"
+          "2% for payments, on the order total",
+          "15% commission, taken from your payout",
+          "We handle refunds and tax on these sales",
+          "Paid 7 days after the buyer has everything"
         ],
-        "cta": { "label": "Let's Start", "href": "#waitlist", "variant": "secondary" },
+        "cta": { "label": "Join as a seller", "href": "https://partner.jaalyantra.com/register", "variant": "primary" },
+        "featured": true
+      },
+      {
+        "tag": "Own payments",
+        "name": "Your own payment account",
+        "price": "₹1,000",
+        "period": "/ month",
+        "desc": "Money straight into your own PayU or Stripe. Or ₹10,000 a year.",
+        "features": [
+          "15% on sales through your JYT store, and to buyers JYT brings you",
+          "15% on goods made or shipped by makers JYT onboarded",
+          "You pay your payment provider's own fees",
+          "Refunds, tax and paying makers are yours"
+        ],
+        "cta": { "label": "Talk to us", "href": "/contact", "variant": "secondary" },
         "featured": false
       },
       {
-        "tag": "Maison",
-        "name": "For brands & houses",
-        "price": "Custom",
-        "period": "/ per brand",
-        "desc": "Heritage houses and multi-atelier production.",
+        "tag": "Dedicated",
+        "name": "Your own JYT instance",
+        "price": "Agreed",
+        "period": "/ with you",
+        "desc": "For larger brands that want their own copy of the platform.",
         "features": [
-          "Everything in Maker",
-          "Multi-atelier routing",
-          "EU ESPR / DPP compliance by default",
-          "Dedicated onboarding"
+          "A platform fee for the instance, agreed with you",
+          "15% on sales to buyers JYT brings you",
+          "15% on goods made or shipped by makers JYT onboarded",
+          "Your own payment account and domain"
         ],
-        "cta": { "label": "Get a demo", "href": "/contact?prompt=I%27d%20like%20a%20demo%20of%20Luna.%20We%20make%3A%20&utm_source=home&utm_content=get-a-demo", "variant": "primary" },
-        "featured": true
+        "cta": { "label": "Talk to us", "href": "/contact", "variant": "secondary" },
+        "featured": false
       }
     ]
   },

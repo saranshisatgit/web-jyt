@@ -24,6 +24,7 @@ import { HomeHero } from '@/components/home-hero'
 import { ProblemBands, ProblemCards } from '@/components/problem-cards'
 import { FeaturesPanels } from '@/components/features-panels'
 import { HowScreens } from '@/components/how-screens'
+import { TraceStories, type TraceStory } from '@/components/trace-stories'
 import type { HomeContent, JournalTeaser } from '@/lib/home-content'
 
 /**
@@ -505,6 +506,9 @@ export function VessaHome({
             <h2 className="h2">{TRACE_BLOCK.title}</h2>
             <p className="lead">{TRACE_BLOCK.lead}</p>
           </div>
+          {(TRACE_BLOCK as Record<string, any>).layout === 'stories' && Array.isArray((TRACE_BLOCK as Record<string, any>).stories) ? (
+            <TraceStories stories={(TRACE_BLOCK as Record<string, any>).stories as TraceStory[]} label={(TRACE_BLOCK as Record<string, any>).storyLabel} />
+          ) : (
           <div className="trace-cards">
             {TRACE.map((item, i) => (
               <article className="trace-card" key={item.term}>
@@ -535,6 +539,7 @@ export function VessaHome({
               </article>
             ))}
           </div>
+          )}
         </section>
 
         {/* brands */}
@@ -578,7 +583,15 @@ export function VessaHome({
               </div>
             ))}
           </div>
-          <p className="pricing-note">{PRICING.note}</p>
+          <p className="pricing-note">
+            {PRICING.note}
+            {(PRICING as Record<string, any>).more ? (
+              <>
+                {' '}
+                <Link href={(PRICING as Record<string, any>).more.href}>{(PRICING as Record<string, any>).more.label} →</Link>
+              </>
+            ) : null}
+          </p>
         </section>
 
         {/* capture */}
