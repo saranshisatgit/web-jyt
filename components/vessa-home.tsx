@@ -21,6 +21,7 @@ import { ProblemSlides } from '@/components/problem-slides'
 import { AteliersStrip } from '@/components/ateliers-strip'
 import { HandoffArt, ThreadDrop } from '@/components/thread-art'
 import { HomeHero } from '@/components/home-hero'
+import { ProblemCards } from '@/components/problem-cards'
 import type { HomeContent, JournalTeaser } from '@/lib/home-content'
 
 /**
@@ -109,10 +110,12 @@ export function VessaHome({
   content: homeBlocks,
   journal = null,
   cardPhotos = [],
+  problemPhotos = [],
 }: {
   content: HomeContent
   journal?: JournalTeaser | null
   cardPhotos?: string[]
+  problemPhotos?: string[]
 }) {
   // Section content — from the CMS blocks, or the JSON fallback per section.
   const HERO = homeBlocks.hero
@@ -331,14 +334,24 @@ export function VessaHome({
             <span className="vh-sr">{`${PROBLEM.title} ${PROBLEM_WORDS[0]}`}</span>{' '}
             <span className="problem-twist">{PROBLEM.titleTwist}</span>
           </h2>
-          <ProblemPains pains={PROBLEM.pains} exampleLabel={PROBLEM.exampleLabel} />
+          {PROBLEM.layout === 'cards' ? (
+            <>
+              {/* simple layout: the turn as a lead, then pain → answer cards */}
+              <p className="lead problem-lead">{PROBLEM.turn}</p>
+              <ProblemCards problem={PROBLEM} photos={problemPhotos} />
+            </>
+          ) : (
+            <>
+              <ProblemPains pains={PROBLEM.pains} exampleLabel={PROBLEM.exampleLabel} />
 
-          <div className="problem-turn">
-            <div className="eyebrow">{PROBLEM.turnEyebrow}</div>
-            <p className="problem-turn-line">{PROBLEM.turn}</p>
-          </div>
+              <div className="problem-turn">
+                <div className="eyebrow">{PROBLEM.turnEyebrow}</div>
+                <p className="problem-turn-line">{PROBLEM.turn}</p>
+              </div>
 
-          <ProblemSlides answers={PROBLEM.answers} />
+              <ProblemSlides answers={PROBLEM.answers} />
+            </>
+          )}
           <p className="problem-close">{PROBLEM.close}</p>
         </section>
 

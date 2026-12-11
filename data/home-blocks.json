@@ -199,7 +199,10 @@
       }
     ],
     "close": "Sell anywhere, keep a fair share, and skip the corporate overhead.",
-    "exampleLabel": "For example"
+    "exampleLabel": "For example",
+    "layout": "cards",
+    "todayLabel": "Today",
+    "cardPhotos": { "album_id": "01KS74M4JABCFKHB4WTF90KQYS", "opacity": 0.3 }
   },
   "features": {
     "ateliersLabel": "Ateliers already selling on Luna",
