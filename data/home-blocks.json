@@ -125,7 +125,22 @@
     "subtitleHtml": "Design with vetted artisans, track every stitch, and sell on your own storefront — custom clothing with <strong>verifiable provenance on the same rails</strong> brands like LeAtelier and Cici Label already trust.",
     "ctaPrimary": { "label": "Let's Start", "href": "#waitlist" },
     "ctaSecondary": { "label": "See how it works", "href": "#how" },
-    "note": "First 100 get a fitting — your email is never shared.",
+    "note": "The first 100 brands run free, forever.",
+    "layout": "split",
+    "headline": { "lead": "Design the next", "words": ["garment", "fabric", "dream", "fashion", "handloom"], "tail": "and sell everywhere." },
+    "poster": "",
+    "cardPhotos": { "album_id": "01KS74M4JABCFKHB4WTF90KQYS", "opacity": 0.32 },
+    "steps": [
+      { "label": "Design", "text": "Sketch it, or start from a moodboard." },
+      { "label": "Add material", "text": "Pick fabric and dye from vetted mills." },
+      { "label": "Get it produced", "text": "Artisans make it. You follow every stitch." }
+    ],
+    "cards": [
+      { "kind": "journal", "eyebrow": "From the Journal", "title": "Field notes from the looms", "href": "/blog" },
+      { "kind": "stat", "value": "150+", "label": "artisans onboarded", "caption": "Florence · Bagru · Sydney" },
+      { "kind": "feature", "eyebrow": "Your store", "title": "Your brand, on your own address", "body": "Every design you make goes live on a storefront that is yours.", "image": "/storefront-previews/sharlho.png", "href": "/solutions/ecommerce" },
+      { "kind": "store", "eyebrow": "Live on Luna", "title": "Ateliers already selling", "href": "#ateliers" }
+    ],
     "proof": [
       { "value": "150+", "label": "artisans onboarded" },
       { "value": "3+", "label": "brands shipping" },
@@ -184,13 +199,18 @@
       }
     ],
     "close": "Sell anywhere, keep a fair share, and skip the corporate overhead.",
-    "exampleLabel": "For example"
+    "exampleLabel": "For example",
+    "layout": "bands",
+    "todayLabel": "Today",
+    "cardPhotos": { "album_id": "01KS74M4JABCFKHB4WTF90KQYS", "opacity": 0.3 }
   },
   "features": {
     "ateliersLabel": "Ateliers already selling on Luna",
     "eyebrow": "Features",
     "title": "Make your range. Run your store.",
     "lead": "One system for the textiles you produce and the shop you sell them in.",
+    "layout": "panels",
+    "cardPhotos": { "album_id": "01KS74M4JABCFKHB4WTF90KQYS", "opacity": 0.3 },
     "spotlight": [
       {
         "key": "chat",
@@ -221,6 +241,7 @@
       {
         "label": "Make your range",
         "art": "designer",
+        "mock": "production",
         "items": [
           {
             "title": "Designs to tech packs",
@@ -243,6 +264,8 @@
       {
         "label": "Run your store",
         "art": "online-shop",
+        "photo": "/storefront-previews/gof-asia.png",
+        "mock": "orders",
         "items": [
           {
             "title": "A storefront on your domain",
@@ -267,7 +290,50 @@
   "trace": {
     "eyebrow": "End-to-end tracing",
     "title": "Producing artisanal clothing, traced end to end.",
-    "lead": "Made simple — follow who made it, where it came from, and how it was produced.",
+    "lead": "Real pieces from the shop, with the people and materials behind each one.",
+    "layout": "stories",
+    "storyLabel": "Production story",
+    "stories": [
+      {
+        "title": "Handwoven Shawl",
+        "photo": "https://automatic.jaalyantra.com/cdn-cgi/image/width=900,quality=75,fit=cover,format=auto/automatica/DSC_0659-2258425d2199593b.JPG",
+        "href": "https://cicilabel.com/products/handwoven-cotton-silk-linen-shawl",
+        "line": "Kala cotton, linen and mulberry silk, woven by hand.",
+        "rows": [
+          ["Made by", "Ksaman Naturals · Sharlho"],
+          ["Yarn from", "Ghosh and Organic Fashionary"],
+          ["Materials", "Kala cotton · Linen · Mulberry silk"],
+          ["Steps logged", "11"],
+          ["Brief to finished", "29 days"]
+        ]
+      },
+      {
+        "title": "Tangaliya Weave Skirt",
+        "photo": "https://automatic.jaalyantra.com/cdn-cgi/image/width=900,quality=75,fit=cover,format=jpeg/automatica/IMG_0866-1f23778c27f84cf4.HEIC",
+        "href": "https://cicilabel.com/products/tangaliya-weave-skirt-3",
+        "line": "Tangaliya cotton from a Gujarat weaver, stitched and embroidered.",
+        "rows": [
+          ["Made by", "Prince Tailors"],
+          ["Fabric from", "Parmar Mukeshbhai Lavjibhai"],
+          ["Materials", "Tangaliya weave · 100% cotton"],
+          ["Energy per piece", "12 kWh"],
+          ["Brief to finished", "23 days"]
+        ]
+      },
+      {
+        "title": "Handloom Full-Bib Apron",
+        "photo": "https://automatic.jaalyantra.com/cdn-cgi/image/width=900,quality=75,fit=cover,format=auto/automatica/barako_4.jpg",
+        "href": "https://cicilabel.com/products/handloom-full-bib-apron",
+        "line": "Handloom denim, three workshops, one apron.",
+        "rows": [
+          ["Made by", "Embroprint · Sharlho · Prince Tailors"],
+          ["Fabric from", "Shramdaan · Woven Fabric Studio"],
+          ["Materials", "Handloom denim · Cotton"],
+          ["Steps logged", "11"],
+          ["Pieces made", "4"]
+        ]
+      }
+    ],
     "items": [
       {
         "term": "Who made it",
@@ -311,9 +377,14 @@
     "eyebrow": "The product, live",
     "title": "One system. Every surface.",
     "lead": "Design, production, inventory and storefront — the real screens, running.",
+    "layout": "screens",
+    "autoplayMs": 6500,
     "surfaces": [
       {
         "stage": "Admin",
+        "screenshot": "/docs-img/guides/producer-estimates/06-producer-compare.png",
+        "address": "Luna · Designs · Maker estimates",
+        "mock": "production",
         "title": "For the brand.",
         "blurb": "Run the whole operation from one place — design through fulfilment, without a spreadsheet in sight.",
         "items": ["Design boards & collections", "Production tasks & routing", "Inventory by location", "Orders, payments, fulfilment"],
@@ -325,6 +396,9 @@
       },
       {
         "stage": "Partners",
+        "screenshot": "/docs-img/guides/producer-estimates/12-maker-job.png",
+        "address": "Luna partner app · Job #344",
+        "mock": "chat",
         "title": "For the makers.",
         "blurb": "Work lands on their phone — accept, update, get paid. No portals to learn, no middlemen.",
         "items": ["Mobile-first portal", "Task accept / decline", "Live progress & chat", "Payouts in their currency"],
@@ -336,6 +410,9 @@
       },
       {
         "stage": "Storefront",
+        "screenshot": "/storefront-previews/jayruparam-and-sons.png",
+        "address": "Your shop · your own domain",
+        "mock": "orders",
         "title": "For the wearer.",
         "blurb": "A storefront on their own domain — with the maker's name on every product page.",
         "items": ["Headless e-commerce", "Product passport per SKU", "Instagram & FB sync", "Custom domains"],
@@ -406,8 +483,18 @@
     ]
   },
   "brands": {
-    "eyebrow": "Brands shipping on it",
-    "title": "Same rails. Their stories.",
+    "eyebrow": "Partners on Luna",
+    "title": "Real makers. Their own stores.",
+    "lead": "Each of these runs its shop, production and payouts on Luna.",
+    "layout": "stores",
+    "stores": [
+      { "name": "Ghosh & Organic Fashionary", "line": "Handwoven organic fabric, straight from the weavers.", "where": "West Bengal", "domain": "gof-asia.cicilabel.com", "screenshot": "/storefront-previews/gof-asia.png" },
+      { "name": "Sharlho", "line": "Earthy silhouettes, inspired by Himalayan heritage.", "where": "Himachal Pradesh", "domain": "sharlho.cicilabel.com", "screenshot": "/storefront-previews/sharlho.png" },
+      { "name": "Ielo craft", "line": "Handmade kilim rugs, durries and home decor.", "where": "Rajasthan", "domain": "jayruparam-and-sons.cicilabel.com", "screenshot": "/storefront-previews/jayruparam-and-sons.png" },
+      { "name": "Unique Pashmina", "line": "GI-certified Kashmiri pashmina, woven in the Valley.", "where": "Kashmir", "domain": "uniquepashmina.cicilabel.com", "screenshot": "/storefront-previews/uniquepashmina.png" }
+    ],
+    "moreLabel": "Also selling on Luna",
+    "hideDomains": ["jaalyantra.com", "shop.cicilabel.com", "saransh.cicilabel.com", "perennial.cicilabel.com", "raja-shawls.cicilabel.com"],
     "testimonials": [
       { "quote": "From sample room to storefront on one rail. We stopped reconciling spreadsheets.", "brand": "LeAtelier", "role": "Founder" },
       { "quote": "Our partners get tasks on their phones. Production lead time dropped 40%.", "brand": "Cici Label", "role": "Production lead" },
@@ -416,46 +503,97 @@
   },
   "pricing": {
     "eyebrow": "Pricing",
-    "title": "Pay once. Your client never does.",
-    "lead": "One price for the rails. Fair splits for the makers.",
-    "note": "Not for you? Email us and we'll sort it.",
-    "plans": [
+    "title": "Free to start. Pay as you sell.",
+    "lead": "No monthly fee on the main plan. We earn when you do.",
+    "note": "Every charge, with worked examples, is on the pricing page.",
+    "more": { "label": "See full pricing", "href": "/pricing" },
+    "rolesTitle": "Making, or having things made?",
+    "roles": [
+      {
+        "tag": "Producer",
+        "name": "You design, makers make it",
+        "price": "₹1,000",
+        "period": "/ month",
+        "desc": "Or ₹10,000 a year. Comes with the own-payment-account plan.",
+        "features": [
+          "Ask makers for estimates and compare them",
+          "Pay a deposit to start, the balance after your quality check",
+          "No commission on a maker's job: the price you accept is what you pay",
+          "5 shipments a month through JYT included (up to 1 kg each)"
+        ],
+        "cta": { "label": "Sign up as a producer", "href": "https://partner.jaalyantra.com/register" }
+      },
       {
         "tag": "Maker",
-        "name": "For the atelier of one",
+        "name": "You make for producers",
         "price": "Free",
-        "period": "/ to start",
-        "desc": "Solo artisans and small studios. Pay as you sell.",
+        "period": "/ to join",
+        "desc": "No monthly bill. JYT keeps 15% of your price on each job.",
         "features": [
-          "Storefront on your own domain",
-          "Mobile partner portal",
-          "Payments & payouts in your currency",
-          "Digital Product Passport per SKU"
+          "Get priced requests from producers",
+          "Quote ₹10,000, get ₹8,500 once their check passes",
+          "Paid as a payout, our share already taken off"
         ],
-        "cta": { "label": "Let's Start", "href": "#waitlist", "variant": "secondary" },
+        "cta": { "label": "Sign up as a maker", "href": "https://partner.jaalyantra.com/register" }
+      }
+    ],
+    "plans": [
+      {
+        "tag": "Most sellers",
+        "name": "JYT takes the payment",
+        "price": "₹0",
+        "period": "/ month",
+        "desc": "Buyers pay through JYT, and we pay you.",
+        "features": [
+          "2% for payments, on the order total",
+          "15% commission, taken from your payout",
+          "Shipping not included: through our shipping, the courier cost is charged per parcel",
+          "We handle refunds and tax on these sales",
+          "Paid 7 days after the buyer has everything"
+        ],
+        "cta": { "label": "Join as a seller", "href": "https://partner.jaalyantra.com/register", "variant": "primary" },
+        "featured": true
+      },
+      {
+        "tag": "Own payments",
+        "name": "Your own payment account",
+        "price": "₹1,000",
+        "period": "/ month",
+        "desc": "Money straight into your own PayU or Stripe. Or ₹10,000 a year.",
+        "features": [
+          "15% on sales through your JYT store, and to buyers JYT brings you",
+          "15% on goods made or shipped by makers JYT onboarded",
+          "5 shipments a month through JYT included (up to 1 kg each)",
+          "You pay your payment provider's own fees",
+          "Refunds, tax and paying makers are yours"
+        ],
+        "cta": { "label": "Talk to us", "href": "/contact", "variant": "secondary" },
         "featured": false
       },
       {
-        "tag": "Maison",
-        "name": "For brands & houses",
-        "price": "Custom",
-        "period": "/ per brand",
-        "desc": "Heritage houses and multi-atelier production.",
+        "tag": "Dedicated",
+        "name": "Your own JYT instance",
+        "price": "Agreed",
+        "period": "/ with you",
+        "desc": "For larger brands that want their own copy of the platform.",
         "features": [
-          "Everything in Maker",
-          "Multi-atelier routing",
-          "EU ESPR / DPP compliance by default",
-          "Dedicated onboarding"
+          "A platform fee for the instance, agreed with you",
+          "15% on sales to buyers JYT brings you",
+          "15% on goods made or shipped by makers JYT onboarded",
+          "Your own payment account and domain"
         ],
-        "cta": { "label": "Get a demo", "href": "/contact?prompt=I%27d%20like%20a%20demo%20of%20Luna.%20We%20make%3A%20&utm_source=home&utm_content=get-a-demo", "variant": "primary" },
-        "featured": true
+        "cta": { "label": "Talk to us", "href": "/contact", "variant": "secondary" },
+        "featured": false
       }
     ]
   },
   "capture": {
     "eyebrow": "Be early",
-    "title": "First 100 get a fitting.",
-    "lead": "Let's start — we'll pair you with an atelier and a piece — yours, made by name, made by hand.",
+    "title": "The first 100 brands run free. Forever.",
+    "lead": "Sign up now and you never pay a monthly fee to run your store, production and payouts on Luna.",
+    "layout": "signup",
+    "cta": { "label": "Sign up free", "href": "https://partner.jaalyantra.com/register" },
+    "secondary": { "label": "See pricing", "href": "#about" },
     "placeholder": "you@somewhere.com",
     "submitLabel": "Join →",
     "note": "One email per quarter — no marketing slop."
@@ -463,6 +601,12 @@
   "faq": {
     "eyebrow": "FAQ",
     "title": "Questions, answered.",
+    "layout": "teaser",
+    "teaserCount": 3,
+    "more": { "label": "All questions", "href": "/faq" },
+    "askTitle": "Still have a question?",
+    "contact": { "label": "Contact us", "href": "/contact" },
+    "discord": { "label": "Join us on Discord", "href": "" },
     "items": [
       { "q": "How is provenance actually verified?", "a": "Every piece carries a Digital Product Passport linking artisan, village, material lot and certification — auditable on the product page, EU ESPR-ready." },
       { "q": "Do makers need a website?", "a": "No. Their storefront, payments and shipping are switched on day one, on their own domain, from a phone-first portal." },
@@ -473,8 +617,8 @@
   "plate": {
     "eyebrow": "Luna · since 2025",
     "title": "Run your atelier.",
-    "body": "15+ happy customers, 3+ brands shipping. Tell us what you're making and we'll show you the platform live.",
-    "ctaPrimary": { "label": "Get a demo", "href": "/contact?prompt=I%27d%20like%20a%20demo%20of%20Luna.%20We%20make%3A%20&utm_source=home&utm_content=get-a-demo" },
+    "body": "Makers and brands across India already sell on Luna. Sign up free and set up your store today.",
+    "ctaPrimary": { "label": "Sign up", "href": "https://partner.jaalyantra.com/register" },
     "ctaSecondary": { "label": "See the platform", "href": "#how" }
   }
 }

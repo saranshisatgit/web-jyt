@@ -1,0 +1,45 @@
+/* Trace as real pieces with their production story (components/trace-stories.tsx). */
+
+.vh .ts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: clamp(28px, 4vw, 44px); }
+.vh .ts-card {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 20px; border: 1px solid var(--vh-hairline); background: var(--vh-surface);
+  color: inherit; text-decoration: none;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.vh a.ts-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .35); }
+.vh .ts-photo { position: relative; aspect-ratio: 4 / 4.2; overflow: hidden; background: var(--vh-paper); }
+.vh .ts-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); transition: transform 1.4s cubic-bezier(.2, .7, .2, 1); }
+.vh .ts-card.is-seen .ts-photo img { transform: scale(1); }
+.vh a.ts-card:hover .ts-photo img { transform: scale(1.03); }
+.vh .ts-n { position: absolute; top: 14px; left: 14px; padding: 4px 9px; border-radius: 999px; background: rgba(255, 255, 255, .88); color: #111; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; }
+
+/* the passport sits over the bottom of the photo */
+.vh .ts-passport {
+  position: relative; margin: -56px 14px 14px; padding: 16px 16px 14px;
+  border-radius: 14px; background: var(--vh-surface); border: 1px solid var(--vh-hairline);
+  box-shadow: 0 18px 36px -22px rgba(0, 0, 0, .35);
+  display: flex; flex-direction: column; flex: 1;
+}
+.vh .ts-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.vh .ts-label { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--vh-ink-mute); }
+.vh .ts-ok { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #e7f4ea; color: #1f6b35; opacity: 0; transform: scale(.8); transition: opacity .3s ease 1s, transform .3s ease 1s; }
+.vh .ts-card.is-seen .ts-ok { opacity: 1; transform: none; }
+.vh .ts-passport h3 { margin: 0 0 4px; font-family: var(--font-serif); font-weight: 400; font-size: 1.6rem; line-height: 1.05; letter-spacing: -.02em; }
+.vh .ts-passport p { margin: 0 0 12px; color: var(--vh-ink-soft); font-size: 14px; line-height: 1.45; }
+.vh .ts-passport dl { margin: 0; display: flex; flex-direction: column; }
+.vh .ts-row {
+  display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px dashed var(--vh-hairline);
+  font-size: 13px; opacity: 0; transform: translateY(6px); transition: opacity .35s ease, transform .35s ease;
+}
+.vh .ts-card.is-seen .ts-row { opacity: 1; transform: none; }
+.vh .ts-row dt { color: var(--vh-ink-mute); white-space: nowrap; }
+.vh .ts-row dd { margin: 0; text-align: right; font-weight: 500; }
+.vh .ts-link { margin-top: auto; padding-top: 12px; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; }
+
+@media (max-width: 900px) {
+  .vh .ts { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vh .ts-row, .vh .ts-ok, .vh .ts-photo img { transition: none; opacity: 1; transform: none; }
+}

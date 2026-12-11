@@ -163,7 +163,7 @@ const PRIVACY_POLICY_HTML = `
 `
 
 const SELLER_TERMS_HTML = `
-  <p><em>Last updated 7 December 2026.</em> These terms apply to every business that sells, makes or ships
+  <p><em>Last updated 11 December 2026.</em> These terms apply to every business that sells, makes or ships
   through Jaal Yantra Textiles Pvt. Ltd. ("JYT", "we"): sellers running a store on JYT, makers and weavers,
   producers and manufacturers, and suppliers who ship orders for sellers. They sit alongside our general
   <a href="/terms-of-service">Terms and conditions</a> and <a href="/privacy-policy">Privacy policy</a>.
@@ -252,13 +252,18 @@ const SELLER_TERMS_HTML = `
       charge stays on the whole order.</li>
     <li><strong>Cash on delivery:</strong> where offered, up to ₹15,000 per order, with a ₹200 charge to the buyer,
       only to places the courier serves for cash collection.</li>
-    <li><strong>Shipping:</strong> the buyer's shipping charge pays the courier and is not part of your share.</li>
+    <li><strong>Shipping:</strong> not included. When you ship through JYT, the courier cost is charged for each
+      parcel. The buyer's shipping charge goes towards it and is not part of your share.</li>
     <li>Plan or subscription charges, where you have chosen a paid plan, are as listed on your plan.</li>
   </ul>
   <h3>Sellers using their own payment account</h3>
   <ul>
     <li><strong>On a dedicated JYT instance:</strong> only the platform fee for that instance, as agreed with you.</li>
     <li><strong>Otherwise:</strong> a platform fee of <strong>₹1,000 a month</strong>.</li>
+    <li><strong>Shipping:</strong> the ₹1,000 plan includes <strong>5 shipments a month</strong> through JYT's
+      shipping, each weighing up to <strong>1 kg</strong>. Unused shipments do not carry over. A parcel over 1 kg,
+      and each shipment after the fifth in a month, is charged at the courier cost on your monthly bill. This
+      applies to parcels shipped from 1 January 2027.</li>
     <li><strong>Plus, in either case, a 15% commission</strong> on sales to buyers JYT brought to your store, and on
       goods made or shipped by makers JYT onboarded (for example, a maker who drop-ships for you).</li>
     <li>We invoice these monthly. You pay the payment provider's own fees directly.</li>

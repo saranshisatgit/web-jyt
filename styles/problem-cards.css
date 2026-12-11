@@ -1,0 +1,90 @@
+/* Problem section as picture cards (components/problem-cards.tsx).
+   2 wide cards over 3; scoped under .vh, monochrome --vh-* tokens. */
+
+.vh .pc-grid {
+  list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px;
+}
+.vh .pc-card {
+  grid-column: span 2;
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: 300px;
+  border-radius: 22px;
+  border: 1px solid var(--vh-hairline);
+  background: var(--vh-surface);
+  padding: 22px;
+  display: flex; flex-direction: column; gap: 14px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.vh .pc-card:nth-child(-n + 2) { grid-column: span 3; min-height: 340px; }
+.vh .pc-card:hover { transform: translateY(-2px); border-color: var(--vh-ink-mute); }
+
+.vh .pc-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: -2; pointer-events: none;
+  opacity: var(--pc-photo-opacity, 0.3); filter: grayscale(0.15);
+  transition: transform 0.6s ease;
+}
+.vh .pc-card:hover .pc-photo { transform: scale(1.04); }
+/* the surface washes over the photo at the top (the pain) and the bottom
+   (the answer), so both lines sit on calm ground */
+.vh .pc-card:has(.pc-photo)::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg,
+    color-mix(in oklab, var(--vh-surface) 85%, transparent) 0%,
+    color-mix(in oklab, var(--vh-surface) 25%, transparent) 45%,
+    color-mix(in oklab, var(--vh-surface) 88%, transparent) 100%);
+}
+
+.vh .pc-n { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--vh-ink-mute); }
+.vh .pc-pain { margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.45; color: var(--vh-ink-mute); max-width: 34ch; }
+.vh .pc-pain s { text-decoration-thickness: 1px; text-decoration-color: color-mix(in oklab, var(--vh-ink-mute) 70%, transparent); }
+.vh .pc-today { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.vh .pc-answer { margin-top: auto; }
+.vh .pc-answer h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif); font-weight: 400;
+  font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.05; letter-spacing: -0.02em;
+  color: var(--vh-ink);
+}
+.vh .pc-answer p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--vh-ink-soft); max-width: 40ch; }
+
+@media (max-width: 960px) {
+  .vh .pc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vh .pc-card, .vh .pc-card:nth-child(-n + 2) { grid-column: span 1; min-height: 260px; }
+  .vh .pc-card:first-child { grid-column: span 2; }
+}
+@media (max-width: 560px) {
+  .vh .pc-grid { grid-template-columns: 1fr; }
+  .vh .pc-card, .vh .pc-card:first-child, .vh .pc-card:nth-child(-n + 2) { grid-column: span 1; min-height: 220px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vh .pc-card, .vh .pc-photo { transition: none; }
+}
+
+.vh .problem-lead { max-width: 60ch; margin-top: 22px; }
+
+/* ---- bands: one pain → answer per band, photo beside, alternating ---- */
+.vh .pb-list { list-style: none; margin: clamp(32px, 5vw, 64px) 0 0; padding: 0; display: flex; flex-direction: column; }
+.vh .pb-band {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px); align-items: center;
+  padding: clamp(28px, 4vw, 56px) 0;
+  border-top: 1px dashed var(--vh-hairline);
+}
+.vh .pb-band.is-flipped .pb-media { order: 2; }
+.vh .pb-media { aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; background: var(--vh-surface); }
+.vh .pb-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s ease; }
+.vh .pb-band:hover .pb-media img { transform: scale(1.03); }
+.vh .pb-copy { display: flex; flex-direction: column; gap: 14px; max-width: 34rem; }
+.vh .pb-title {
+  margin: 6px 0 0; font-family: var(--font-serif); font-weight: 400;
+  font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1; letter-spacing: -0.03em; color: var(--vh-ink);
+}
+.vh .pb-line { margin: 0; font-size: 17px; line-height: 1.55; color: var(--vh-ink-soft); }
+.vh .pb-example { margin: 4px 0 0; padding-left: 14px; border-left: 2px solid var(--vh-hairline); font-size: 14px; line-height: 1.55; color: var(--vh-ink-mute); }
+@media (max-width: 860px) {
+  .vh .pb-band { grid-template-columns: 1fr; gap: 20px; }
+  .vh .pb-band.is-flipped .pb-media { order: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .vh .pb-media img { transition: none; } }

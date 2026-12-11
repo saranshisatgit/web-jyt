@@ -20,7 +20,13 @@ import { ProblemPains } from '@/components/problem-pains'
 import { ProblemSlides } from '@/components/problem-slides'
 import { AteliersStrip } from '@/components/ateliers-strip'
 import { HandoffArt, ThreadDrop } from '@/components/thread-art'
-import homeBlocks from '@/data/home-blocks.json'
+import { HomeHero } from '@/components/home-hero'
+import { ProblemBands, ProblemCards } from '@/components/problem-cards'
+import { FeaturesPanels } from '@/components/features-panels'
+import { HowScreens } from '@/components/how-screens'
+import { TraceStories, type TraceStory } from '@/components/trace-stories'
+import { BrandStores, type BrandStore } from '@/components/brand-stores'
+import type { HomeContent, JournalTeaser } from '@/lib/home-content'
 
 /**
  * VESSA-STYLE HOME — a clean SaaS landing layout applied to the brand
@@ -29,7 +35,9 @@ import homeBlocks from '@/data/home-blocks.json'
  * in styles/vessa-home.css (scoped under `.vh`). ALL section content —
  * hero, trace, how, bento, brands, pricing, capture, faq, plate, journey,
  * both mega menus and the pixelation imagery — is data from
- * data/home-blocks.json (push it to the CMS with scripts/push-home-blocks.mjs).
+ * the backend blocks of the jaalyantra.com home page, read on the server by
+ * lib/home-content.ts (data/home-blocks.json is the per-section fallback)
+ * and passed in as `content`.
  */
 
 type HeroVideo = { url: string; mime_type?: string; width?: number; height?: number; alt: string; credit: string | null }
@@ -47,37 +55,16 @@ function useHeroVideos() {
   })
 }
 
-// Section content — straight from the JSON blocks.
-const HERO = homeBlocks.hero
 // Hero headline: "Design the next" + a word that cycles beneath it + "and sell."
 const HERO_WORDS = ['garment', 'fabric', 'dream', 'fashion', 'handloom']
-const PROBLEM = homeBlocks.problem
-// Problem headline: "Your store sells" + a word that cycles in place.
-const PROBLEM_WORDS: string[] = PROBLEM.titleWords ?? ['cloth.']
-const TRACE_BLOCK = homeBlocks.trace
-const TRACE = TRACE_BLOCK.items
-const HOW = homeBlocks.how
-const SURFACES = HOW.surfaces
-const FEATURES = homeBlocks.features
-const BRANDS_BLOCK = homeBlocks.brands
-const BRANDS = BRANDS_BLOCK.testimonials
-const PRICING = homeBlocks.pricing
-const CAPTURE = homeBlocks.capture
-const FAQ_BLOCK = homeBlocks.faq
-const FAQS = FAQ_BLOCK.items
-const PLATE = homeBlocks.plate
 
-// "Get a demo" opens the contact form with a demo brief (form `contact`, which
-// emails the team) instead of looping to the consumer waitlist.
-const DEMO_HREF =
-  '/contact?prompt=' +
-  encodeURIComponent("I'd like a demo of Luna. We make: ") +
-  '&utm_source=home&utm_content=get-a-demo'
+// The header's main action: sign up on the partner portal.
+const SIGNUP_HREF = 'https://partner.jaalyantra.com/register'
 
 type CaptureState = 'idle' | 'sending' | 'done' | 'error'
 
 /** Waitlist email capture. Posts to /api/waitlist (backend form `waitlist`). */
-function CaptureForm() {
+function CaptureForm({ CAPTURE }: { CAPTURE: HomeContent['capture'] }) {
   const [state, setState] = useState<CaptureState>('idle')
   const [error, setError] = useState('')
 
@@ -119,7 +106,45 @@ function CaptureForm() {
 
 // /vessa navbar CTAs live in the shared VessaNavbar's right slot.
 
-export function VessaHome() {
+export function VessaHome({
+  content: homeBlocks,
+  journal = null,
+  cardPhotos = [],
+  problemPhotos = [],
+  featuresPhotos = [],
+}: {
+  content: HomeContent
+  journal?: JournalTeaser | null
+  cardPhotos?: string[]
+  problemPhotos?: string[]
+  featuresPhotos?: string[]
+}) {
+  // Section content — from the CMS blocks, or the JSON fallback per section.
+  const HERO = homeBlocks.hero
+  // 'split' = the video story card + cards (components/home-hero.tsx);
+  // anything else keeps the full-bleed video hero below.
+  const SPLIT_HERO = HERO.layout === 'split'
+  const PROBLEM = homeBlocks.problem
+  // Problem headline: "Your store sells" + a word that cycles in place.
+  const PROBLEM_WORDS: string[] = PROBLEM.titleWords ?? ['cloth.']
+  const TRACE_BLOCK = homeBlocks.trace
+  const TRACE = TRACE_BLOCK.items
+  const HOW = homeBlocks.how
+  const SURFACES = HOW.surfaces
+  const FEATURES = homeBlocks.features
+  const BRANDS_BLOCK = homeBlocks.brands
+  const BRANDS = BRANDS_BLOCK.testimonials
+  const PRICING = homeBlocks.pricing
+  const CAPTURE = homeBlocks.capture
+  const FAQ_BLOCK = homeBlocks.faq
+  const FAQS = FAQ_BLOCK.items
+  // Newer, optional block fields (layout switches, extra rows) read loosely.
+  const BRANDS_X = BRANDS_BLOCK as Record<string, any>
+  const PRICING_X = PRICING as Record<string, any>
+  const CAPTURE_X = CAPTURE as Record<string, any>
+  const FAQ_X = FAQ_BLOCK as Record<string, any>
+  const PLATE = homeBlocks.plate
+
   const [active, setActive] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -177,7 +202,7 @@ export function VessaHome() {
     if (PROBLEM_WORDS.length < 2) return
     const t = setInterval(() => setProblemIdx((i) => (i + 1) % PROBLEM_WORDS.length), 2400)
     return () => clearInterval(t)
-  }, [])
+  }, [PROBLEM_WORDS.length])
 
   // pixelated dither texture, injected once (client-only)
   useEffect(() => {
@@ -199,7 +224,7 @@ export function VessaHome() {
   const s = SURFACES[active]
 
   return (
-    <div className={hasVideo ? 'vh is-video-hero' : 'vh'}>
+    <div className={hasVideo && !SPLIT_HERO ? 'vh is-video-hero' : 'vh'}>
       <div className="top-glow" aria-hidden />
 
       {/* header — the shared vessa chrome (bar + Solutions mega menu) */}
@@ -211,7 +236,7 @@ export function VessaHome() {
               <Link href="/login">Sign in</Link>
             </Button>
             <Button asChild variant="primary" size="small">
-              <Link href={DEMO_HREF}>Get a demo</Link>
+              <Link href={SIGNUP_HREF}>Sign up</Link>
             </Button>
             <button
               type="button"
@@ -232,6 +257,9 @@ export function VessaHome() {
 
       <div className="vh-main">
         {/* hero */}
+        {SPLIT_HERO ? (
+          <HomeHero hero={HERO} journal={journal} cardPhotos={cardPhotos} />
+        ) : (
         <section className={`hero${hasVideo ? ' has-video' : ''}`}>
           {hasVideo && current && (
             <>
@@ -292,6 +320,7 @@ export function VessaHome() {
             </div>
           </div>
         </section>
+        )}
 
         {/* the problem: the pains, asked big, then the way out */}
         <section className="section wrap hairline problem" id="problem">
@@ -312,14 +341,29 @@ export function VessaHome() {
             <span className="vh-sr">{`${PROBLEM.title} ${PROBLEM_WORDS[0]}`}</span>{' '}
             <span className="problem-twist">{PROBLEM.titleTwist}</span>
           </h2>
-          <ProblemPains pains={PROBLEM.pains} exampleLabel={PROBLEM.exampleLabel} />
+          {PROBLEM.layout === 'cards' || PROBLEM.layout === 'bands' ? (
+            <>
+              {/* simple layouts: the turn as a lead, then pain → answer
+                  cards in a grid, or one band each */}
+              <p className="lead problem-lead">{PROBLEM.turn}</p>
+              {PROBLEM.layout === 'bands' ? (
+                <ProblemBands problem={PROBLEM} photos={problemPhotos} />
+              ) : (
+                <ProblemCards problem={PROBLEM} photos={problemPhotos} />
+              )}
+            </>
+          ) : (
+            <>
+              <ProblemPains pains={PROBLEM.pains} exampleLabel={PROBLEM.exampleLabel} />
 
-          <div className="problem-turn">
-            <div className="eyebrow">{PROBLEM.turnEyebrow}</div>
-            <p className="problem-turn-line">{PROBLEM.turn}</p>
-          </div>
+              <div className="problem-turn">
+                <div className="eyebrow">{PROBLEM.turnEyebrow}</div>
+                <p className="problem-turn-line">{PROBLEM.turn}</p>
+              </div>
 
-          <ProblemSlides answers={PROBLEM.answers} />
+              <ProblemSlides answers={PROBLEM.answers} />
+            </>
+          )}
           <p className="problem-close">{PROBLEM.close}</p>
         </section>
 
@@ -336,6 +380,15 @@ export function VessaHome() {
             <h2 className="h2 features-title">{FEATURES.title}</h2>
             <p className="lead">{FEATURES.lead}</p>
           </div>
+          {FEATURES.layout === 'panels' ? (
+            <>
+              {/* the handoff print between the heading and the panels: the thread
+                  dropping in from the top runs down into the open palm */}
+              <HandoffArt className="fp-handoff" />
+              <FeaturesPanels features={FEATURES} photos={featuresPhotos} />
+            </>
+          ) : (
+            <>
           {/* the handoff print in the centre, the four cards around it, each
               tied to it by a short thread; the line art is a mask so it takes
               a thread colour instead of grey */}
@@ -381,6 +434,8 @@ export function VessaHome() {
               </div>
             ))}
           </div>
+            </>
+          )}
         </section>
 
         {/* surfaces (tabs) */}
@@ -395,6 +450,10 @@ export function VessaHome() {
             <ArrowRight aria-hidden />
           </Link>
 
+          {HOW.layout === 'screens' ? (
+            <HowScreens how={HOW} />
+          ) : (
+            <>
           <div className="tabbar" role="tablist" aria-label="Surfaces">
             {SURFACES.map((surf, i) => (
               <button
@@ -437,6 +496,8 @@ export function VessaHome() {
               </div>
             </div>
           </div>
+            </>
+          )}
         </section>
 
 
@@ -447,6 +508,9 @@ export function VessaHome() {
             <h2 className="h2">{TRACE_BLOCK.title}</h2>
             <p className="lead">{TRACE_BLOCK.lead}</p>
           </div>
+          {(TRACE_BLOCK as Record<string, any>).layout === 'stories' && Array.isArray((TRACE_BLOCK as Record<string, any>).stories) ? (
+            <TraceStories stories={(TRACE_BLOCK as Record<string, any>).stories as TraceStory[]} label={(TRACE_BLOCK as Record<string, any>).storyLabel} />
+          ) : (
           <div className="trace-cards">
             {TRACE.map((item, i) => (
               <article className="trace-card" key={item.term}>
@@ -477,20 +541,32 @@ export function VessaHome() {
               </article>
             ))}
           </div>
+          )}
         </section>
 
         {/* brands */}
         <section className="section wrap hairline" id="journal">
           <div className="eyebrow">{BRANDS_BLOCK.eyebrow}</div>
           <h2 className="h2">{BRANDS_BLOCK.title}</h2>
-          <div className="brands-grid">
-            {BRANDS.map((b) => (
-              <div className="brand-card" key={b.brand}>
-                <p className="q">&ldquo;{b.quote}&rdquo;</p>
-                <div className="who"><b>{b.brand}</b><span>{b.role}</span></div>
-              </div>
-            ))}
-          </div>
+          {BRANDS_X.layout === 'stores' && Array.isArray(BRANDS_X.stores) ? (
+            <>
+              {BRANDS_X.lead ? <p className="lead">{BRANDS_X.lead}</p> : null}
+              <BrandStores
+                stores={BRANDS_X.stores as BrandStore[]}
+                moreLabel={BRANDS_X.moreLabel}
+                hideDomains={BRANDS_X.hideDomains}
+              />
+            </>
+          ) : (
+            <div className="brands-grid">
+              {BRANDS.map((b) => (
+                <div className="brand-card" key={b.brand}>
+                  <p className="q">&ldquo;{b.quote}&rdquo;</p>
+                  <div className="who"><b>{b.brand}</b><span>{b.role}</span></div>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
 
         {/* pricing */}
@@ -520,7 +596,42 @@ export function VessaHome() {
               </div>
             ))}
           </div>
-          <p className="pricing-note">{PRICING.note}</p>
+          {Array.isArray(PRICING_X.roles) && PRICING_X.roles.length ? (
+            <>
+              {PRICING_X.rolesTitle ? <h3 className="pricing-roles-title">{PRICING_X.rolesTitle}</h3> : null}
+              <div className="pricing-roles">
+                {PRICING_X.roles.map((r: any) => (
+                  <div className="plan" key={r.tag}>
+                    <span className="tag">{r.tag}</span>
+                    <h3>{r.name}</h3>
+                    <div className="price">{r.price} <span>{r.period}</span></div>
+                    <p className="desc">{r.desc}</p>
+                    <ul>
+                      {(r.features ?? []).map((f: string) => (
+                        <li key={f}>{f}</li>
+                      ))}
+                    </ul>
+                    {r.cta ? (
+                      <div className="btn-wrap">
+                        <Button asChild variant="secondary">
+                          <Link href={r.cta.href}>{r.cta.label}</Link>
+                        </Button>
+                      </div>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+            </>
+          ) : null}
+          <p className="pricing-note">
+            {PRICING.note}
+            {(PRICING as Record<string, any>).more ? (
+              <>
+                {' '}
+                <Link href={(PRICING as Record<string, any>).more.href}>{(PRICING as Record<string, any>).more.label} →</Link>
+              </>
+            ) : null}
+          </p>
         </section>
 
         {/* capture */}
@@ -533,7 +644,20 @@ export function VessaHome() {
               {CAPTURE.lead}
             </p>
           </div>
-          <CaptureForm />
+          {CAPTURE_X.layout === 'signup' && CAPTURE_X.cta ? (
+            <div className="capture-actions">
+              <Button asChild variant="primary" size="large">
+                <Link href={CAPTURE_X.cta.href}>{CAPTURE_X.cta.label}</Link>
+              </Button>
+              {CAPTURE_X.secondary ? (
+                <Button asChild variant="secondary" size="large">
+                  <Link href={CAPTURE_X.secondary.href}>{CAPTURE_X.secondary.label}</Link>
+                </Button>
+              ) : null}
+            </div>
+          ) : (
+            <CaptureForm CAPTURE={CAPTURE} />
+          )}
         </section>
 
         {/* faq */}
@@ -542,14 +666,20 @@ export function VessaHome() {
             <div>
               <div className="eyebrow">{FAQ_BLOCK.eyebrow}</div>
               <h2 className="h2">{FAQ_BLOCK.title}</h2>
+              <FaqAsk faq={FAQ_X} />
             </div>
             <div>
-              {FAQS.map((f) => (
+              {(FAQ_X.layout === 'teaser' ? FAQS.slice(0, FAQ_X.teaserCount ?? 3) : FAQS).map((f) => (
                 <details key={f.q}>
                   <summary>{f.q}</summary>
                   <p className="a">{f.a}</p>
                 </details>
               ))}
+              {FAQ_X.more ? (
+                <Link className="faq-more" href={FAQ_X.more.href}>
+                  {FAQ_X.more.label} <ArrowRight aria-hidden />
+                </Link>
+              ) : null}
             </div>
           </div>
         </section>
@@ -579,6 +709,26 @@ export function VessaHome() {
             </div>
           </div>
         </section>
+      </div>
+    </div>
+  )
+}
+
+/** "Still have a question?" — contact link, plus Discord once its href is set in the Faq block. */
+function FaqAsk({ faq }: { faq: Record<string, any> }) {
+  const links = [faq.contact, faq.discord].filter((l) => l && typeof l.href === 'string' && l.href.trim())
+  if (!links.length) return null
+  return (
+    <div className="faq-ask">
+      {faq.askTitle ? <p>{faq.askTitle}</p> : null}
+      <div className="faq-ask-links">
+        {links.map((l: { label: string; href: string }) => (
+          <Button asChild variant="secondary" size="small" key={l.href}>
+            <a href={l.href} {...(/^https?:/.test(l.href) ? { target: '_blank', rel: 'noopener' } : {})}>
+              {l.label}
+            </a>
+          </Button>
+        ))}
       </div>
     </div>
   )

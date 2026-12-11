@@ -1,0 +1,69 @@
+/* Features band, photo-led (components/features-panels.tsx). Lives inside
+   the .features.is-night band, so --vh-* are the night tokens. */
+
+.vh .fp-panels {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+  margin-top: clamp(28px, 4vw, 48px);
+}
+.vh .fp-panel {
+  border-radius: 22px; overflow: hidden;
+  background: var(--vh-surface); border: 1px solid var(--vh-hairline);
+  display: flex; flex-direction: column;
+}
+.vh .fp-panel-media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--vh-paper-2); }
+.vh .fp-panel-media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform 0.8s ease; }
+.vh .fp-panel:hover .fp-panel-media img { transform: scale(1.03); }
+.vh .fp-panel-body { padding: clamp(20px, 2.6vw, 32px); display: flex; flex-direction: column; gap: 20px; }
+.vh .fp-panel-title {
+  margin: 0; font-family: var(--font-serif); font-weight: 400;
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem); line-height: 1; letter-spacing: -0.03em; color: var(--vh-ink);
+}
+.vh .fp-items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px; }
+.vh .fp-items li { padding-top: 12px; border-top: 1px solid var(--vh-hairline); }
+.vh .fp-items h4 { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: var(--vh-ink); }
+.vh .fp-items p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--vh-ink-soft); }
+
+.vh .fp-spots {
+  list-style: none; margin: 14px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+}
+.vh .fp-spot {
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: 220px; border-radius: 22px;
+  background: var(--vh-surface); border: 1px solid var(--vh-hairline);
+  padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px;
+}
+.vh .fp-spot-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
+  opacity: var(--fp-photo-opacity, 0.3); filter: grayscale(0.2); transition: transform 0.6s ease;
+}
+.vh .fp-spot:hover .fp-spot-photo { transform: scale(1.04); }
+/* darken toward the text at the bottom */
+.vh .fp-spot:has(.fp-spot-photo)::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, transparent 20%, color-mix(in oklab, var(--vh-surface) 92%, transparent) 78%);
+}
+.vh .fp-spot h3 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: 1.5rem; line-height: 1.05; letter-spacing: -0.02em; color: var(--vh-ink); }
+.vh .fp-spot p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--vh-ink-soft); }
+
+@media (max-width: 960px) {
+  .vh .fp-panels { grid-template-columns: 1fr; }
+  .vh .fp-spots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .vh .fp-items { grid-template-columns: 1fr; }
+  .vh .fp-spots { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vh .fp-panel-media img, .vh .fp-spot-photo { transition: none; }
+}
+
+/* the two-hands print, centred under the heading (thread art from
+   components/thread-art.tsx; the night band colours it red and ink) */
+.vh .fp-handoff { max-width: 300px; margin: clamp(8px, 2vw, 20px) auto 0; }
+.vh .fp-handoff::before {
+  content: ""; position: absolute; inset: -10% -18%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, #e0483c22, transparent 75%);
+}
+.vh .fp-handoff + .fp-panels { margin-top: clamp(12px, 2vw, 24px); }
+@media (max-width: 560px) { .vh .fp-handoff { max-width: 220px; } }
