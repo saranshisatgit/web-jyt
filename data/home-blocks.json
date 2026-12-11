@@ -241,6 +241,7 @@
       {
         "label": "Make your range",
         "art": "designer",
+        "mock": "production",
         "items": [
           {
             "title": "Designs to tech packs",
@@ -264,6 +265,7 @@
         "label": "Run your store",
         "art": "online-shop",
         "photo": "/storefront-previews/gof-asia.png",
+        "mock": "orders",
         "items": [
           {
             "title": "A storefront on your domain",

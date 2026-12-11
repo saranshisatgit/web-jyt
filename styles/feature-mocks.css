@@ -1,0 +1,147 @@
+/* Feature mockups (components/feature-mocks.tsx): glassy mini UIs over the
+   features band photos. One 8s loop per mockup; items enter in sequence
+   (keyframes per position, generated), hold, then all clear and replay.
+   Started by .is-seen; final frame shown under reduced motion. */
+
+.vh .fm { --fm-cycle: 8s; position: absolute; z-index: 2; pointer-events: none; color: #f3eeec;
+  font-family: var(--font-sans); font-size: 12px; line-height: 1.35; }
+.vh .fm-panel, .vh .fm-toast {
+  background: rgba(18, 15, 15, 0.74); backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+.vh .fm-panel { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.vh .fm b { font-weight: 600; }
+
+/* placement: panels sit lower-left over the big photos; spots float top */
+.vh .fp-panel-media { position: relative; }
+.vh .fm--production { left: 20px; bottom: 20px; width: min(300px, 70%); }
+.vh .fm--orders { right: 20px; bottom: 20px; width: min(290px, 72%); }
+.vh .fp-spot .fm { left: 16px; right: 16px; top: 16px; }
+
+/* production tracker */
+.vh .fm-head { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+.vh .fm-live { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: #f2b84b; display: inline-flex; align-items: center; gap: 5px; }
+.vh .fm-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #f2b84b; animation: vh-pulse 2s ease-in-out infinite; }
+.vh .fm-production ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.vh .fm-production li { display: grid; grid-template-columns: 18px 76px 1fr; align-items: center; gap: 8px; opacity: .45; }
+.vh .fm-dot { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.35); display: grid; place-items: center; color: transparent; }
+.vh .fm-bar { height: 4px; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; }
+.vh .fm-bar span { display: block; height: 100%; width: 0; background: #f2b84b; border-radius: 4px; }
+
+/* toasts */
+.vh .fm-stack { display: flex; flex-direction: column; gap: 8px; }
+.vh .fm-toast { display: flex; align-items: center; gap: 10px; padding: 9px 11px; opacity: 0; transform: translateY(10px) scale(.97); }
+.vh .fm-toast-icon { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: rgba(255,255,255,.1); font-size: 14px; flex: none; }
+.vh .fm-toast-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.vh .fm-toast-text span { color: rgba(243,238,236,.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vh .fm-toast-value { font-weight: 600; white-space: nowrap; }
+.vh .fm-plus { color: #7fd3a0; }
+
+/* chat */
+.vh .fm-chat { gap: 6px; }
+.vh .fm-bubble { max-width: 86%; padding: 7px 10px; border-radius: 12px; opacity: 0; transform: translateY(6px); }
+.vh .fm-in { align-self: flex-start; background: rgba(255,255,255,.12); border-bottom-left-radius: 4px; }
+.vh .fm-out { align-self: flex-end; background: #e0483c; color: #fff; border-bottom-right-radius: 4px; }
+.vh .fm-photo { display: flex; gap: 4px; padding: 5px; }
+.vh .fm-photo span { width: 34px; height: 26px; border-radius: 6px; background: linear-gradient(135deg, #3a4f8a, #6c7fc4); }
+.vh .fm-photo span:nth-child(2) { background: linear-gradient(135deg, #2f4377, #5367a8); }
+.vh .fm-photo span:nth-child(3) { background: linear-gradient(135deg, #263764, #49609e); }
+.vh .fm-typing { align-self: flex-end; display: flex; gap: 3px; padding: 8px 10px; border-radius: 12px; background: rgba(224,72,60,.35); opacity: 0; }
+.vh .fm-typing i { width: 5px; height: 5px; border-radius: 50%; background: #fff; animation: fm-dots 1s ease-in-out infinite; }
+.vh .fm-typing i:nth-child(2) { animation-delay: .15s; } .vh .fm-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes fm-dots { 0%, 100% { opacity: .3; transform: none; } 50% { opacity: 1; transform: translateY(-2px); } }
+
+/* own: hosting switch */
+.vh .fm-label { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: rgba(243,238,236,.6); }
+.vh .fm-seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 10px; background: rgba(255,255,255,.08); }
+.vh .fm-seg > span:not(.fm-seg-knob) { position: relative; z-index: 1; text-align: center; padding: 5px 0; font-weight: 500; }
+.vh .fm-seg-knob { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 8px; background: #e0483c; }
+.vh .fm-own-row { display: flex; align-items: center; gap: 6px; color: #7fd3a0; opacity: 0; }
+.vh .fm-own-row svg { flex: none; }
+
+/* plugins */
+.vh .fm-plugin { display: flex; justify-content: space-between; align-items: center; }
+.vh .fm-switch { width: 28px; height: 16px; border-radius: 10px; background: rgba(255,255,255,.18); position: relative; }
+.vh .fm-switch span { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+.vh .fm-price { border-top: 1px solid rgba(255,255,255,.12); padding-top: 7px; opacity: 0; }
+.vh .fm-price b { font-size: 15px; color: #f2b84b; }
+
+/* the spot cards make room for their mockup above the copy */
+.vh .fp-spot { min-height: 300px; }
+
+@keyframes fm-stage-0 { 0%, 8% { opacity: .45; } 10%, 92% { opacity: 1; } 98%, 100% { opacity: .45; } }
+@keyframes fm-fill-0 { 0%, 8% { width: 0; } 26%, 92% { width: 100%; } 98%, 100% { width: 0; } }
+@keyframes fm-done-0 { 0%, 26% { background: transparent; color: transparent; border-color: rgba(255,255,255,.35); } 28%, 92% { background: #7fd3a0; color: #0d0b0b; border-color: #7fd3a0; } 98%, 100% { background: transparent; color: transparent; border-color: rgba(255,255,255,.35); } }
+.vh .fm-production.is-seen li:nth-child(1), .vh .fm.is-seen .fm-production li:nth-child(1) { animation: fm-stage-0 var(--fm-cycle) ease infinite; }
+.vh .fm.is-seen .fm-production li:nth-child(1) .fm-bar span { animation: fm-fill-0 var(--fm-cycle) ease-in-out infinite; }
+.vh .fm.is-seen .fm-production li:nth-child(1) .fm-dot { animation: fm-done-0 var(--fm-cycle) ease infinite; }
+@keyframes fm-stage-1 { 0%, 26% { opacity: .45; } 28%, 92% { opacity: 1; } 98%, 100% { opacity: .45; } }
+@keyframes fm-fill-1 { 0%, 26% { width: 0; } 44%, 92% { width: 100%; } 98%, 100% { width: 0; } }
+@keyframes fm-done-1 { 0%, 44% { background: transparent; color: transparent; border-color: rgba(255,255,255,.35); } 46%, 92% { background: #7fd3a0; color: #0d0b0b; border-color: #7fd3a0; } 98%, 100% { background: transparent; color: transparent; border-color: rgba(255,255,255,.35); } }
+.vh .fm-production.is-seen li:nth-child(2), .vh .fm.is-seen .fm-production li:nth-child(2) { animation: fm-stage-1 var(--fm-cycle) ease infinite; }
+.vh .fm.is-seen .fm-production li:nth-child(2) .fm-bar span { animation: fm-fill-1 var(--fm-cycle) ease-in-out infinite; }
+.vh .fm.is-seen .fm-production li:nth-child(2) .fm-dot { animation: fm-done-1 var(--fm-cycle) ease infinite; }
+@keyframes fm-stage-2 { 0%, 44% { opacity: .45; } 46%, 92% { opacity: 1; } 98%, 100% { opacity: .45; } }
+@keyframes fm-fill-2 { 0%, 44% { width: 0; } 62%, 92% { width: 100%; } 98%, 100% { width: 0; } }
+@keyframes fm-done-2 { 0%, 62% { background: transparent; color: transparent; border-color: rgba(255,255,255,.35); } 64%, 92% { background: #7fd3a0; color: #0d0b0b; border-color: #7fd3a0; } 98%, 100% { background: transparent; color: transparent; border-color: rgba(255,255,255,.35); } }
+.vh .fm-production.is-seen li:nth-child(3), .vh .fm.is-seen .fm-production li:nth-child(3) { animation: fm-stage-2 var(--fm-cycle) ease infinite; }
+.vh .fm.is-seen .fm-production li:nth-child(3) .fm-bar span { animation: fm-fill-2 var(--fm-cycle) ease-in-out infinite; }
+.vh .fm.is-seen .fm-production li:nth-child(3) .fm-dot { animation: fm-done-2 var(--fm-cycle) ease infinite; }
+@keyframes fm-stage-3 { 0%, 62% { opacity: .45; } 64%, 92% { opacity: 1; } 98%, 100% { opacity: .45; } }
+@keyframes fm-fill-3 { 0%, 62% { width: 0; } 80%, 92% { width: 100%; } 98%, 100% { width: 0; } }
+@keyframes fm-done-3 { 0%, 80% { background: transparent; color: transparent; border-color: rgba(255,255,255,.35); } 82%, 92% { background: #7fd3a0; color: #0d0b0b; border-color: #7fd3a0; } 98%, 100% { background: transparent; color: transparent; border-color: rgba(255,255,255,.35); } }
+.vh .fm-production.is-seen li:nth-child(4), .vh .fm.is-seen .fm-production li:nth-child(4) { animation: fm-stage-3 var(--fm-cycle) ease infinite; }
+.vh .fm.is-seen .fm-production li:nth-child(4) .fm-bar span { animation: fm-fill-3 var(--fm-cycle) ease-in-out infinite; }
+.vh .fm.is-seen .fm-production li:nth-child(4) .fm-dot { animation: fm-done-3 var(--fm-cycle) ease infinite; }
+@keyframes fm-toast-0 { 0%, 6% { opacity: 0; transform: translateY(8px) scale(.97); } 11%, 88% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: translateY(8px) scale(.97); } }
+.vh .fm.is-seen .fm-stack .fm-toast:nth-child(1) { animation: fm-toast-0 var(--fm-cycle) cubic-bezier(.2,.8,.2,1) infinite; }
+@keyframes fm-toast-1 { 0%, 28% { opacity: 0; transform: translateY(8px) scale(.97); } 33%, 88% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: translateY(8px) scale(.97); } }
+.vh .fm.is-seen .fm-stack .fm-toast:nth-child(2) { animation: fm-toast-1 var(--fm-cycle) cubic-bezier(.2,.8,.2,1) infinite; }
+@keyframes fm-toast-2 { 0%, 50% { opacity: 0; transform: translateY(8px) scale(.97); } 55%, 88% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: translateY(8px) scale(.97); } }
+.vh .fm.is-seen .fm-stack .fm-toast:nth-child(3) { animation: fm-toast-2 var(--fm-cycle) cubic-bezier(.2,.8,.2,1) infinite; }
+@keyframes fm-chat-0 { 0%, 4% { opacity: 0; transform: translateY(8px) scale(.97); } 9%, 88% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: translateY(8px) scale(.97); } }
+@keyframes fm-chat-1 { 0%, 18% { opacity: 0; transform: translateY(8px) scale(.97); } 23%, 88% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: translateY(8px) scale(.97); } }
+@keyframes fm-chat-typing { 0%, 32% { opacity: 0; } 35%, 50% { opacity: 1; } 53%, 100% { opacity: 0; } }
+@keyframes fm-chat-3 { 0%, 52% { opacity: 0; transform: translateY(8px) scale(.97); } 57%, 88% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: translateY(8px) scale(.97); } }
+.vh .fm.is-seen .fm-chat > :nth-child(1) { animation: fm-chat-0 var(--fm-cycle) ease infinite; }
+.vh .fm.is-seen .fm-chat > :nth-child(2) { animation: fm-chat-1 var(--fm-cycle) ease infinite; }
+.vh .fm.is-seen .fm-chat > :nth-child(3) { animation: fm-chat-typing var(--fm-cycle) ease infinite; }
+.vh .fm.is-seen .fm-chat > :nth-child(4) { animation: fm-chat-3 var(--fm-cycle) ease infinite; }
+.vh .fm-chat { position: relative; min-height: 118px; }
+.vh .fm-chat .fm-typing { position: absolute; right: 12px; bottom: 12px; }
+@keyframes fm-knob { 0%, 15% { transform: none; } 24%, 90% { transform: translateX(100%); } 97%, 100% { transform: none; } }
+.vh .fm.is-seen .fm-seg-knob { animation: fm-knob var(--fm-cycle) cubic-bezier(.5,0,.2,1) infinite; }
+@keyframes fm-own-0 { 0%, 32% { opacity: 0; transform: translateY(8px) scale(.97); } 37%, 88% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: translateY(8px) scale(.97); } }
+@keyframes fm-own-1 { 0%, 46% { opacity: 0; transform: translateY(8px) scale(.97); } 51%, 88% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: translateY(8px) scale(.97); } }
+.vh .fm.is-seen .fm-own-row:nth-of-type(3) { animation: fm-own-0 var(--fm-cycle) ease infinite; }
+.vh .fm.is-seen .fm-own-row:nth-of-type(4) { animation: fm-own-1 var(--fm-cycle) ease infinite; }
+@keyframes fm-sw-0 { 0%, 10% { background: rgba(255,255,255,.18); } 14%, 90% { background: #7fd3a0; } 96%, 100% { background: rgba(255,255,255,.18); } }
+@keyframes fm-knob-0 { 0%, 10% { transform: none; } 14%, 90% { transform: translateX(12px); } 96%, 100% { transform: none; } }
+.vh .fm.is-seen .fm-plugin:nth-child(1) .fm-switch { animation: fm-sw-0 var(--fm-cycle) ease infinite; }
+.vh .fm.is-seen .fm-plugin:nth-child(1) .fm-switch span { animation: fm-knob-0 var(--fm-cycle) cubic-bezier(.5,0,.2,1) infinite; }
+@keyframes fm-sw-1 { 0%, 26% { background: rgba(255,255,255,.18); } 30%, 90% { background: #7fd3a0; } 96%, 100% { background: rgba(255,255,255,.18); } }
+@keyframes fm-knob-1 { 0%, 26% { transform: none; } 30%, 90% { transform: translateX(12px); } 96%, 100% { transform: none; } }
+.vh .fm.is-seen .fm-plugin:nth-child(2) .fm-switch { animation: fm-sw-1 var(--fm-cycle) ease infinite; }
+.vh .fm.is-seen .fm-plugin:nth-child(2) .fm-switch span { animation: fm-knob-1 var(--fm-cycle) cubic-bezier(.5,0,.2,1) infinite; }
+@keyframes fm-sw-2 { 0%, 42% { background: rgba(255,255,255,.18); } 46%, 90% { background: #7fd3a0; } 96%, 100% { background: rgba(255,255,255,.18); } }
+@keyframes fm-knob-2 { 0%, 42% { transform: none; } 46%, 90% { transform: translateX(12px); } 96%, 100% { transform: none; } }
+.vh .fm.is-seen .fm-plugin:nth-child(3) .fm-switch { animation: fm-sw-2 var(--fm-cycle) ease infinite; }
+.vh .fm.is-seen .fm-plugin:nth-child(3) .fm-switch span { animation: fm-knob-2 var(--fm-cycle) cubic-bezier(.5,0,.2,1) infinite; }
+@keyframes fm-price { 0%, 60% { opacity: 0; } 65%, 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
+.vh .fm.is-seen .fm-price { animation: fm-price var(--fm-cycle) ease infinite; }
+
+@media (max-width: 560px) {
+  .vh .fm--production, .vh .fm--orders { left: 12px; right: 12px; bottom: 12px; width: auto; }
+}
+/* reduced motion: no loops, the finished frame */
+@media (prefers-reduced-motion: reduce) {
+  .vh .fm * { animation: none !important; }
+  .vh .fm .fm-toast, .vh .fm .fm-bubble, .vh .fm .fm-own-row, .vh .fm .fm-price { opacity: 1; transform: none; }
+  .vh .fm .fm-typing { display: none; }
+  .vh .fm .fm-production li { opacity: 1; }
+  .vh .fm .fm-bar span { width: 100%; }
+  .vh .fm .fm-dot { background: #7fd3a0; color: #0d0b0b; border-color: #7fd3a0; }
+  .vh .fm .fm-seg-knob { transform: translateX(100%); }
+  .vh .fm .fm-switch { background: #7fd3a0; } .vh .fm .fm-switch span { transform: translateX(12px); }
+}

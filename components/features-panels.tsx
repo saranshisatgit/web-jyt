@@ -4,6 +4,7 @@ import '@/styles/features-panels.css'
 
 import type { CSSProperties } from 'react'
 import type { HomeContent } from '@/lib/home-content'
+import { FeatureMock, MOCK_KINDS, type MockKind } from '@/components/feature-mocks'
 
 /**
  * The features band, photo-led: the two groups ("Make your range", "Run
@@ -13,6 +14,13 @@ import type { HomeContent } from '@/lib/home-content'
  * order, from the media-library album the block names.
  */
 type Features = HomeContent['features']
+
+/** A group's or feature's mockup: its own `mock`, else its key when that names one. */
+function mockOf(x: unknown): MockKind | null {
+  const r = x as Record<string, any>
+  const k = r?.mock ?? r?.key
+  return MOCK_KINDS.includes(k) ? (k as MockKind) : null
+}
 
 export function FeaturesPanels({ features, photos = [] }: { features: Features; photos?: string[] }) {
   const groups = features.groups ?? []
@@ -29,7 +37,10 @@ export function FeaturesPanels({ features, photos = [] }: { features: Features; 
       <div className="fp-panels">
         {groups.map((g, i) => (
           <article className="fp-panel" key={g.label}>
-            <div className="fp-panel-media">{groupPhotos[i] ? <img src={groupPhotos[i]} alt="" loading="lazy" /> : null}</div>
+            <div className="fp-panel-media">
+              {groupPhotos[i] ? <img src={groupPhotos[i]} alt="" loading="lazy" /> : null}
+              {mockOf(g) ? <FeatureMock kind={mockOf(g)!} /> : null}
+            </div>
             <div className="fp-panel-body">
               <h3 className="fp-panel-title">{g.label}</h3>
               <ul className="fp-items">
@@ -58,6 +69,7 @@ export function FeaturesPanels({ features, photos = [] }: { features: Features; 
                 style={opacity != null ? ({ '--fp-photo-opacity': opacity } as CSSProperties) : undefined}
               />
             ) : null}
+            {mockOf(f) ? <FeatureMock kind={mockOf(f)!} /> : null}
             <h3>{f.title}</h3>
             <p>{f.line}</p>
           </li>
