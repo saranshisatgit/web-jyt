@@ -149,9 +149,7 @@ receipt.
 ![Awaiting shipping, with the Mark as shipped button](/img/guides/shipping-with-our-courier/10-self-ship-awaiting-shipment.png)
 
 **4. Skip the Carrier step.** That step is for our couriers. Click
-**Continue**.
-
-![The Carrier step: click Continue](/img/guides/shipping-with-our-courier/11-mark-shipped-carrier-step.png)
+**Continue** at the bottom right.
 
 **5. Add the tracking number.** Click **Add tracking number**, type the
 courier's tracking number, and paste its tracking link if you have one.
