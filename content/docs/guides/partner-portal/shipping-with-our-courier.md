@@ -22,9 +22,9 @@ charge comes off your payout.**
 
 | You pick | Who books the parcel | Who pays the courier |
 |---|---|---|
-| **Delhivery, booked for you** | JYT, on our Delhivery account | You, from your payout |
-| **Shiprocket, cheapest courier booked for you** | JYT, on our Shiprocket account | You, from your payout |
-| **Self-ship: you book the courier** | You | You, directly |
+| **Delhivery** | JYT, on our Delhivery account | You, from your payout |
+| **Shiprocket** (the cheapest courier) | JYT, on our Shiprocket account | You, from your payout |
+| **Self-ship** | You | You, directly |
 
 The buyer's shipping charge is a flat price at checkout. The real courier
 price depends on the weight and where the parcel goes, so the two are rarely
@@ -39,11 +39,16 @@ In the partner app, open **Orders**, open the order, and click
 
 ## 2. Choose how it ships
 
-The **Shipping method** list names who ships, not only what the buyer saw.
-The buyer's own pick is marked **(buyer's choice)**. You can choose another
-one. Return options are not in this list.
+The **Shipping method** list names the carrier: **Delhivery**, **Shiprocket**
+or **Self-ship**. The buyer's own pick is marked **(buyer's choice)**. You
+can choose another one. Return options are not in this list.
 
-![The shipping method list names who ships](/img/guides/shipping-with-our-courier/01-method-list-carrier-names.png)
+![The shipping method list names the carrier](/img/guides/shipping-with-our-courier/01-method-list-carrier-names.png)
+
+Hover over the **ⓘ** beside the list to see who books the parcel, who pays
+for it, and the option's name in your store.
+
+![The ⓘ explains the chosen method](/img/guides/shipping-with-our-courier/01b-method-tooltip.png)
 
 ## 3. Weigh the packed box (when we book the courier)
 
@@ -67,7 +72,8 @@ A guessed weight means a wrong charge, and the courier can bill the
 difference later.
 
 When you choose **Self-ship**, there is no parcel step. You give the courier
-the weight yourself.
+the weight yourself. See [Self-ship: add the tracking number](#self-ship-add-the-tracking-number)
+for what comes next.
 
 ![Self-ship has no parcel step](/img/guides/shipping-with-our-courier/04-self-ship-no-parcel-step.png)
 
@@ -123,6 +129,45 @@ On Self-ship, nothing is taken for shipping: you pay your courier directly.
 
 ---
 
+## Self-ship: add the tracking number
+
+On **Self-ship** you book any courier yourself (India Post, DTDC, a local
+courier). Then you tell us the tracking number, so the buyer can follow the
+parcel.
+
+**1. Create the fulfillment.** Pick **Self-ship** and click
+**Create fulfillment**. No weight is asked.
+
+![Self-ship chosen](/img/guides/shipping-with-our-courier/09-self-ship-form.png)
+
+**2. Book your courier**, and keep the tracking number (AWB) from the
+receipt.
+
+**3. Click "Mark as shipped".** The order now shows the fulfillment as
+**Awaiting shipping**, with no tracking yet.
+
+![Awaiting shipping, with the Mark as shipped button](/img/guides/shipping-with-our-courier/10-self-ship-awaiting-shipment.png)
+
+**4. Skip the Carrier step.** That step is for our couriers. Click
+**Continue**.
+
+![The Carrier step: click Continue](/img/guides/shipping-with-our-courier/11-mark-shipped-carrier-step.png)
+
+**5. Add the tracking number.** Click **Add tracking number**, type the
+courier's tracking number, and paste its tracking link if you have one.
+Click **Mark as shipped**.
+
+![The tracking number entered](/img/guides/shipping-with-our-courier/12-tracking-number-entered.png)
+
+The fulfillment shows **Shipped** with the tracking number, and the buyer
+gets an email with it (unless you turned **Send notification** off).
+
+![Shipped, with the tracking number](/img/guides/shipping-with-our-courier/13-self-ship-shipped-with-tracking.png)
+
+When the buyer has the parcel, click **Mark as delivered**.
+
+---
+
 ## Common questions
 
 **The buyer paid ₹68.94 for shipping but I was charged ₹85. Why?**
@@ -137,6 +182,10 @@ from the buyer's pick.
 **My product has a weight. Do I still need to weigh the box?**
 No. The weight is filled in from your products. Check it against the packed
 box, which is usually a little heavier.
+
+**I shipped it myself but forgot the tracking number. Can I add it later?**
+Yes, as long as you have not clicked **Mark as shipped** yet. Book first,
+then do step 5 with the number in hand.
 
 **Where do I fix a buyer's phone or address?**
 Tell us on WhatsApp or by email with the order number. We update the order's
