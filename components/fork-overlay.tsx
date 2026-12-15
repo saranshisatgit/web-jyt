@@ -67,6 +67,8 @@ export function ForkOverlay() {
   if (pathname === '/seller-terms' || pathname === '/terms-of-service' || pathname === '/privacy-policy') return null
   // The Melbourne stand posters are opened from a QR or a link at the stand — no gate.
   if (pathname?.startsWith('/melbourne')) return null
+  // The partner app page is opened from a store listing, a QR or a link we send — no gate.
+  if (pathname === '/partner/mobile') return null
   // The House of Hands kit showcase is an internal reference page.
   if (pathname?.startsWith('/design')) return null
 

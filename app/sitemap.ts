@@ -15,6 +15,7 @@ const staticPages: Array<{ path: string; priority: number; changeFrequency: 'mon
   { path: '/contact', priority: 0.7, changeFrequency: 'yearly' },
   { path: '/map', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/partner', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/partner/mobile', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/pricing', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/solutions', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/login', priority: 0.3, changeFrequency: 'yearly' },
