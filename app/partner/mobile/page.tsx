@@ -277,7 +277,8 @@ export default function PartnerMobilePage() {
           <p className="muted" style={{ fontSize: '16px', lineHeight: 1.6, marginTop: '32px', maxWidth: '640px' }}>
             Sign in with the same email you use on the{' '}
             <a className="kt-link" href={PORTAL_URL}>partner portal</a>. Prices, stock per option and longer edits stay on
-            the portal; the app is for the things you do every day.
+            the portal; the app is for the things you do every day. Read the{' '}
+            <Link className="kt-link" href="/privacy-policy/mobile">app&rsquo;s privacy policy</Link>.
           </p>
         </div>
       </section>

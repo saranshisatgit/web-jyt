@@ -64,7 +64,7 @@ export function ForkOverlay() {
   if (pathname?.startsWith('/stakeholders/grievance')) return null
   // Legal pages are read from a signup form or a link in an email: the terms
   // must be readable straight away, with nothing in front of them.
-  if (pathname === '/seller-terms' || pathname === '/terms-of-service' || pathname === '/privacy-policy') return null
+  if (pathname === '/seller-terms' || pathname === '/terms-of-service' || pathname?.startsWith('/privacy-policy')) return null
   // The Melbourne stand posters are opened from a QR or a link at the stand — no gate.
   if (pathname?.startsWith('/melbourne')) return null
   // The partner app page is opened from a store listing, a QR or a link we send — no gate.
