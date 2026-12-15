@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+.vercel
+.env*
+dry-run
+*.html
+!public/**/*.html
+notes
+docs
