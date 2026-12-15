@@ -2,7 +2,9 @@ import {withSentryConfig} from '@sentry/nextjs';
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Self-hosted on Oracle (deploy/origin): the Docker build sets
+  // NEXT_OUTPUT=standalone. Vercel builds leave it unset and are unchanged.
+  ...(process.env.NEXT_OUTPUT === "standalone" ? { output: "standalone" as const } : {}),
   images: {
     remotePatterns: [
       {

@@ -1,0 +1,11 @@
+# Tunnel jyt-web-mel (locally managed). The credentials file is copied to the
+# box by hand (root-only, never in git): /opt/web/tunnel-credentials.json.
+tunnel: d7f04da2-497a-4c9c-b623-36c4b18cf55d
+credentials-file: /etc/cloudflared/credentials.json
+no-autoupdate: true
+ingress:
+  - hostname: www.jaalyantra.com
+    service: http://web:3000
+  - hostname: web-origin.jaalyantra.com
+    service: http://web:3000
+  - service: http_status:404

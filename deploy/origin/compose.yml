@@ -1,0 +1,20 @@
+# jaalyantra.com origin. Lives at /opt/web on the Oracle Melbourne box
+# (OCI profile CELIA, ap-melbourne-1). No inbound ports: visitors reach it only
+# through the Cloudflare tunnel.
+services:
+  web:
+    image: ${WEB_IMAGE:-ghcr.io/saranshisatgit/web-jyt:latest-arm64}
+    restart: unless-stopped
+    env_file: .env
+    # Loopback only; cloudflared is the way in.
+    ports: ["127.0.0.1:3000:3000"]
+    mem_limit: 1500m
+
+  cloudflared:
+    image: cloudflare/cloudflared:2025.11.1
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --config /etc/cloudflared/config.yml run
+    volumes:
+      - ./cloudflared.yml:/etc/cloudflared/config.yml:ro
+      - ./tunnel-credentials.json:/etc/cloudflared/credentials.json:ro
+    depends_on: [web]
