@@ -22,7 +22,7 @@ quote, and the producer accepts one in their app and pays.**
 |---|---|---|
 | 1. Post the request | JYT | The producer and the invited suppliers can see it. Suppliers get an email |
 | 2. Send a quote, or decline | Supplier | Prices come from the supplier's own store, freight included |
-| 3. Compare and accept | Producer | Every quote shows a landed total: items plus freight |
+| 3. Compare and accept | Producer | Every quote shows items plus freight, the GST, and the total you pay |
 | 4. Pay | Producer | At the supplier's shop, or by a payment link JYT emails |
 
 A supplier only ever sees their own quote, never anyone else's.
@@ -102,7 +102,17 @@ shows how many quotes came in and the best landed total.
 ![The producer's buying requests](/img/guides/buying-requests/08-producer-list.png)
 
 Open a request to see every quote: the items, the freight, the **landed
-total**, and how long the quote is valid.
+total**, the **GST**, the **total to pay**, and how long the quote is valid.
+
+The GST line reads one of these:
+
+- **+ ₹ amount:** the supplier's prices are before GST, so it is added. The
+  total to pay is the landed total plus GST.
+- **GST (included):** the prices already include GST. Nothing is added; the
+  total to pay is the landed total.
+- **None (export):** no GST on an export.
+- **Added when you pay:** the quote has no GST figure yet. The payment page
+  adds it.
 
 ![Quotes for the producer](/img/guides/buying-requests/09-producer-quotes.png)
 
@@ -119,7 +129,7 @@ What happens next depends on the supplier:
 
 ![Accepted, waiting for the payment link](/img/guides/buying-requests/11-producer-link-coming.png)
 
-GST is added when you pay, on top of the landed total.
+The amount you accept is the **total to pay**, GST included. The payment page asks for the same amount.
 
 ---
 
