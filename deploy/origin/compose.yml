@@ -6,8 +6,10 @@ services:
     image: ${WEB_IMAGE:-ghcr.io/saranshisatgit/web-jyt:latest-arm64}
     restart: unless-stopped
     env_file: .env
-    # Loopback only; cloudflared is the way in.
-    ports: ["127.0.0.1:3000:3000"]
+    # Loopback for cloudflared (jaalyantra.com). The private address is for the
+    # bare-domain box jyt-apex (10.20.2.21), which serves kindhealth.tech behind
+    # Anubis; the OCI security list allows 3000 from 10.20.2.0/24 only.
+    ports: ["127.0.0.1:3000:3000", "10.20.1.212:3000:3000"]
     mem_limit: 1500m
 
   cloudflared:
