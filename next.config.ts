@@ -56,6 +56,14 @@ const nextConfig: NextConfig = {
   // page loads its images and PDF by relative path, so the address must be /booklet/.
   async redirects() {
     return [
+      // Self-hosted (Melbourne box): the apex reaches us through the tunnel, so
+      // the apex → www redirect Vercel used to do lives here now.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "jaalyantra.com" }],
+        destination: "https://www.jaalyantra.com/:path*",
+        permanent: true,
+      },
       { source: "/melbourne", destination: "/booklet/melbourne-2026.html", permanent: false },
       // The three stand posters (A1) are React pages at /melbourne/posters/<slug>, built
       // from data/melbourne-posters.ts. The short links on the printed matter still work.
