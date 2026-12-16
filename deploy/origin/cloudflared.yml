@@ -6,6 +6,8 @@ no-autoupdate: true
 ingress:
   - hostname: www.jaalyantra.com
     service: http://web:3000
+  - hostname: jaalyantra.com
+    service: http://web:3000
   - hostname: web-origin.jaalyantra.com
     service: http://web:3000
   - service: http_status:404
