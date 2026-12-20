@@ -20,7 +20,7 @@ This guide has two parts:
 
 - **For the seller:** turn on **Ships from the maker** on a product and set
   the **maker's pay**.
-- **For the maker:** find the order under **Ship for sellers**, accept it, book
+- **For the maker:** find the order in **Orders** (Type **Ship for sellers**), accept it, book
   the courier label and hand the parcel over.
 
 ---
@@ -34,7 +34,7 @@ workshop.**
 |---|---|---|
 | 1. Switch it on | Seller | Product → **Ships from the maker** → choose the maker → set **Maker's pay** → **Ship from this maker** |
 | 2. A buyer orders | Buyer | Pays on the seller's store as usual |
-| 3. Accept | Maker | **Ship for sellers** → open the order → **Accept order** |
+| 3. Accept | Maker | **Orders**, Type **Ship for sellers** → open the order → **Accept order** |
 | 4. Book the label | Maker | Pack, weigh, **Create shipment** → **Book label** |
 | 5. Hand over | Maker | Print the label, stick it on, the courier collects |
 | 6. Shipped | Courier | The courier collects it; the order shows **Shipped** |
@@ -70,7 +70,7 @@ From now on, for this product:
 
 - **Delivery at checkout is priced from the maker's pincode**, because that is
   where the parcel starts.
-- **New orders show up for the maker** under **Ship for sellers**. You do not
+- **New orders show up for the maker** in **Orders**, Type **Ship for sellers**. You do not
   have to forward anything.
 - **Stock comes off the maker's count**, not yours.
 - **The courier collects from the maker's workshop.**
@@ -92,27 +92,25 @@ When the maker ships it, they are paid ₹10,000. You keep ₹2,500.
 
 ## For the maker: where your drop-ship orders are
 
-In the left menu, open **Orders → Ship for sellers**.
+Open **Orders** in the left menu and pick **Ship for sellers** in the Type
+filter at the top. Your drop-ship orders are rows of the one Orders list (see
+[Your orders](./your-orders.md)); the filter shows just them.
 
-![Ship for sellers in the menu](/img/guides/dropship/08-nav.png)
+![The Type filter on Orders](/img/guides/orders/01-orders-one-list.png)
 
-This list shows every order another seller made for one of your products. Each
-row shows the order number, which seller it is for, what to pack and the
-buyer's city and pincode.
+Each row says which seller it is for and how many pieces to pack.
 
-![The Ship for sellers list](/img/guides/dropship/03-ship-for-sellers-list.png)
+The status on each row tells you what to do next:
 
-The badge on each row tells you what to do next:
-
-| Badge | What it means | What you do |
+| Status | What it means | What you do |
 |---|---|---|
-| **New — accept it** | A buyer just ordered | Open it and accept |
-| **To ship** | You accepted it | Pack it and create the shipment |
+| **New** | A buyer just ordered | Open it and accept |
+| **Accepted** | You accepted it | Pack it and create the shipment |
 | **Label booked** | The courier label is ready | Print it, stick it on, hand it over |
 | **Shipped** | The courier collected it | Nothing, tracking does the rest |
 | **Delivered** | The buyer has it | Nothing |
 
-If the list says **Nothing to ship right now**, there are no open drop-ship
+If the list is empty with **Ship for sellers** picked, there are no drop-ship
 orders for you.
 
 You never see the price the buyer paid. The seller and JYT handle that. You
