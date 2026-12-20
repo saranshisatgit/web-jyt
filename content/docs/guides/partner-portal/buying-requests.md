@@ -57,8 +57,9 @@ suppliers later.
 
 ## 2. Send a quote (supplier)
 
-In the partner app, open **Orders**, then **Buying requests**, and choose
-**Sent to you**. Requests still waiting for you say so.
+In the partner portal, open **Orders › Quotes & requests**, then
+**Buying requests**, and choose **Sent to you** (in the phone app: **Orders**,
+then the **Requests** switch). Requests still waiting for you say so.
 
 ![Requests sent to a supplier](/img/guides/buying-requests/03-supplier-list.png)
 
@@ -96,7 +97,8 @@ tab that field is on.
 
 ## 3. Compare and accept (producer)
 
-In the partner app, open **Orders**, then **Buying requests**. Each request
+In the partner portal, open **Orders › Quotes & requests**, then
+**Buying requests** (in the phone app: **Orders**, then **Requests**). Each request
 shows how many quotes came in and the best landed total.
 
 ![The producer's buying requests](/img/guides/buying-requests/08-producer-list.png)
