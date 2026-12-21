@@ -21,9 +21,9 @@ Go to **Products** and click **Create**. Pick **Advanced**.
 
 ![Quick add or Advanced](/img/guides/add-products/01-create-choice.png)
 
-The form has five steps along the top: **Details**, **Organize**, **Options**,
-**Variants** and **Spec**. You can click **Save as draft** at any point and
-finish later.
+The form has six steps along the top: **Details**, **Organize**, **Options**,
+**Variants**, **Spec** and **How it will sell**. You can click **Save as draft**
+at any point and finish later.
 
 ---
 
@@ -101,6 +101,8 @@ You now see one row per variant, like a spreadsheet. Double-click a cell to type
 |---|---|
 | SKU | Your own short code, e.g. `IL-KALA-NAT`. It is what you will see on orders |
 | Managed inventory | Tick it, so the store counts down your stock as orders come in |
+| Allow backorder | Tick it if you make to order: buyers can still order at 0 stock |
+| Has inventory kit | Tick it if one sale uses stock you already keep, like a 12 m pack cut from your 1 m fabric |
 | Price INR | Your price in rupees |
 
 ![Variants grid with SKU, stock tracking and prices](/img/guides/add-products/05-prices-and-sku.png)
@@ -108,6 +110,26 @@ You now see one row per variant, like a spreadsheet. Double-click a cell to type
 > **Type your price in the "Price INR" column**, not in a region column like
 > "Price India Region". The INR column is your price everywhere in rupees and is
 > the one converted for buyers abroad.
+
+### What each stock choice means for your buyer
+
+We tried each choice with a real test order.
+
+| Your choice | What the buyer sees | What happens to your stock |
+|---|---|---|
+| Managed inventory **off** | Always **Add to cart** | Nothing is counted |
+| Managed inventory **on**, backorder off | **Sold out** until you add stock. New products start at **0** | Each order takes one off. At 0 it shows Sold out again |
+| Managed inventory **on**, backorder **on** | Always **Add to cart** | Each order takes one off, and the count can go below 0 |
+| **Has inventory kit**, with an item and a quantity | **Add to cart** while you hold enough for one sale | One sale reserves the full quantity, e.g. 12 m. With 30 m you can sell 2 |
+| **Has inventory kit** ticked, no item picked | **Sold out** | It gets its own stock item at 0, like the second row |
+
+> **Two versions using the same kit item share it.** If one allows backorder,
+> its orders can use up the stock the other one needs, and that one shows
+> Sold out.
+
+If you ticked **Has inventory kit**, an extra step **Inventory kits** appears
+after Variants. Pick the item from your own warehouse and how many of it one
+sale uses. An item with no quantity is left out when you save.
 
 Click **Continue**.
 
@@ -121,14 +143,35 @@ you work in, and the choices you offer.
 
 ![Production spec](/img/guides/add-products/06-production-spec.png)
 
-Fill in what you know and click **Publish**. Your product is now live in your
-web store.
+Fill in what you know and click **Continue**.
+
+---
+
+## 7. How it will sell
+
+The last step shows what a buyer will see before you save. Nothing to fill in.
+
+- **Check before you save** lists anything that will stop a sale: a version that
+  will show Sold out, a missing price, a kit with nothing picked, no photo. Click
+  **Fix in ...** to jump back to that step.
+- **Each variant** shows its price and, in one line, what happens when someone
+  buys it.
+- **Shop preview** is a simple version of your product page. Click the colours
+  and sizes to see which ones can be added to the cart.
+- **Where it sells** shows your store and the shipping profile it will use.
+
+![How it will sell](/img/guides/add-products/09-how-it-sells.png)
+
+![Shop preview with Sold out](/img/guides/add-products/09a-shop-preview.png)
+
+Click **Publish** to put it in your store now, or **Save as draft** to keep it
+hidden.
 
 ![The published product](/img/guides/add-products/07-product-page.png)
 
 ---
 
-## 7. Enter how many you have
+## 8. Enter how many you have
 
 Advanced products start with zero in stock. Open the product, and in the
 **Variants** section click the **⋯** menu, then **Edit stock levels**. You see one
