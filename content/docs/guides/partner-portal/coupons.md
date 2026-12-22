@@ -89,6 +89,20 @@ Open the coupon from the list.
 
 ---
 
+## Coupons from JYT
+
+JYT sometimes gives out its own discount codes. These do **not** work in your
+store unless you say so, because the discount comes out of your sale.
+
+To allow them, open **Settings**, then **Store**, and switch on
+**Let JYT coupons work in my store**. Switch it off again any time. While it
+is off, a JYT code typed at your checkout is refused.
+
+Coupons you make yourself always work in your store, whatever this switch
+says.
+
+---
+
 ## Good to know
 
 - A coupon reduces what the buyer pays, so it also reduces what you earn on
